@@ -1,0 +1,93 @@
+{
+  "episode_id": "ep13_tol_jogja_solo_spklu_green",
+  "episode_number": 13,
+  "date": "2026-12-20",
+  "schedule_wib": "Minggu, 20 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "TOL RAMAH LINGKUNGAN",
+  "title": "Mobil Listrik Makin Aman! Tol Jogja-Solo Siapkan SPKLU & Green Corridor",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#22C55E",
+      "signBg": "#15803D",
+      "signTop": "⚡ TOL HIJAU JOGJA – SOLO (EV READY)",
+      "signBottom": "PROGRAM SPKLU & GREEN CORRIDOR 2026",
+      "headline": "PENGGUNA MOBIL LISTRIK MERAPAT!",
+      "subheadline": "Tol Jogja–Solo Makin Ramah Lingkungan",
+      "narration": "Buat kamu yang berencana liburan ke Jogja atau Solo pakai mobil listrik, ada kabar keren nih! Tol Jogja Solo terus dikembangkan jadi jalan tol ramah lingkungan dengan dukungan SPKLU."
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#22C55E",
+      "headline": "KONSEP GREEN CORRIDOR",
+      "subheadline": "PT Jasamarga Jogja–Solo & Infrastruktur Hijau",
+      "bigStat": "GREEN TOL",
+      "statLabel": "SPKLU REST AREA + KORIDOR POHON TEDUH",
+      "stampText": "RAMAH EV!",
+      "stampColor": "#16A34A",
+      "rows": [
+        { "left": "Fasilitas Mobil Listrik", "right": "SPKLU di Rest Area" },
+        { "left": "Penghijauan Koridor", "right": "Trembesi & Asem Jawa" }
+      ],
+      "narration": "PT Jasamarga Jogja Solo mengintegrasikan penyediaan SPKLU di area istirahat sekaligus menanam pohon khas seperti trembesi, tanjung, dan asem jawa di koridor tol untuk mengurangi emisi dan bikin suasana adem."
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#38BDF8",
+      "headline": "ROAD TRIP EV JOGJA–SOLO",
+      "subheadline": "Jarak Pendek, Makin Nyaman Tanpa Cemas!",
+      "cards": [
+        { "icon": "🔋", "title": "CEK PLN MOBILE", "sub": "Pantau Titik SPKLU Aktif", "color": "#22C55E" },
+        { "icon": "☕", "title": "CAS SAMBIL NGOPI", "sub": "Istirahat Aman Tiap 2 Jam", "color": "#38BDF8" }
+      ],
+      "narration": "Karena jarak Solo ke Jogja sekitar 60 kilometer saja, sekali pengisian penuh sebenarnya sudah sangat cukup buat pulang pergi. Apalagi titik pengisian di rest area dan pusat kota makin mudah ditemukan."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#2EC4B6",
+      "headline": "3 TIPS ROAD TRIP MOBIL LISTRIK",
+      "subheadline": "Biar Liburan Nataru Bebas Was-Was",
+      "items": [
+        { "badge": "1", "badgeColor": "#22C55E", "title": "Isi Baterai di Atas 80% Sebelum Jalan", "sub": "Antisipasi antrean padat saat puncak liburan Nataru" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Siapkan Aplikasi PLN Mobile & Travoy", "sub": "Cek ketersediaan konektor fast charging sebelum mampir" },
+        { "badge": "3", "badgeColor": "#F59E0B", "title": "Jaga Kecepatan Stabil di Tol", "sub": "Kecepatan konstan bikin konsumsi baterai jauh lebih irit" }
+      ],
+      "narration": "Tipsnya, isi baterai minimal delapan puluh persen sebelum berangkat, pantau status SPKLU lewat aplikasi PLN Mobile, dan jaga kecepatan stabil agar baterai lebih hemat selama perjalanan."
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "TIM MOBIL BENSIN ATAU LISTRIK?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "⚡ TIM MOBIL LISTRIK",
+      "leftSub": "Hemat & Ramah Lingkungan",
+      "rightTitle": "⛽ TIM BENSIN / HYBRID",
+      "rightSub": "Isi Cepat Tanpa Antre Cas",
+      "narration": "Kalau buat perjalanan luar kota Jogja Solo, kamu sudah siap pindah ke mobil listrik atau masih setia sama bensin dan hybrid? Tulis di komentar dan follow POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Road trip Jogja–Solo pakai mobil listrik makin tenang! Tol Jogja–Solo kembangkan SPKLU & Green Corridor! ⚡🌿",
+    "body": "PT Jasamarga Jogja–Solo terus mendorong konsep jalan tol ramah lingkungan (Green Corridor) lewat penyediaan fasilitas SPKLU di rest area, pengendalian emisi, serta penanaman pohon teduh (trembesi, tanjung, asem jawa) di sepanjang koridor.\n\n⚡ Tips liburan Nataru pakai EV ke Jogja–Solo:\n• Pastikan baterai >80% sebelum berangkat\n• Cek titik SPKLU aktif via PLN Mobile & pantau arus via Travoy\n• Jaga kecepatan stabil biar baterai makin irit!\n\nKamu sendiri udah pernah coba road trip Jogja–Solo pakai mobil listrik, atau masih tim bensin/hybrid nih? 👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #mobillistrik #spklu #evindonesia #greencorridor #infojogja #infosolo #roadtripjogja #fypjogja #fypsolo",
+    "pinned_comment": "Yang sudah pernah bawa mobil listrik lewat Tol Jogja–Solo, spill pengalamannya dong! Irit banget nggak sih? ⚡👇"
+  }
+}

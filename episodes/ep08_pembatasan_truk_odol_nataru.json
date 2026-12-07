@@ -1,0 +1,93 @@
+{
+  "episode_id": "ep08_pembatasan_truk_odol_nataru",
+  "episode_number": 8,
+  "date": "2026-12-15",
+  "schedule_wib": "Selasa, 15 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "INFO NATARU",
+  "title": "Pembatasan Truk Barang 18 Des–5 Jan & Penertiban ODOL di Tol Jogja-Solo",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#F59E0B",
+      "signBg": "#B45309",
+      "signTop": "🚛 ATURAN TRUK NATARU 2026/2027",
+      "signBottom": "BERLAKU DI TOL & ARTERI JOGJA – SOLO",
+      "headline": "KABAR LEGA PEJUANG JALAN!",
+      "subheadline": "Pembatasan Truk Barang & Razia ODOL",
+      "narration": "Kabar lega buat kamu yang mau lewat Jalan Jogja Solo saat libur Natal dan Tahun Baru! Pemerintah resmi memberlakukan pembatasan truk angkutan barang di jalan tol maupun jalur arteri."
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#2EC4B6",
+      "headline": "CATAT TANGGAL BERLAKUNYA!",
+      "subheadline": "SKB Kemenhub, Kemen PU & Korlantas Polri",
+      "bigStat": "18 DES–5 JAN",
+      "statLabel": "PEMBATASAN TRUK BARANG TANPA JEDA WAKTU",
+      "stampText": "RESMI SKB!",
+      "stampColor": "#0284C7",
+      "rows": [
+        { "left": "Tol & Jalan Arteri", "right": "18 Des – 5 Jan" },
+        { "left": "Ruas Tol Fungsional", "right": "07.00 – 17.00" }
+      ],
+      "narration": "Sesuai Surat Keputusan Bersama, pembatasan berlaku penuh mulai 18 Desember 2026 sampai 5 Januari 2027. Khusus ruas tol fungsional, pembatasan berlaku dari jam tujuh pagi sampai jam lima sore."
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "caution",
+      "mood": "warning",
+      "accent": "#EF4444",
+      "headline": "PENERTIBAN ODOL DI KM 19A",
+      "subheadline": "Menuju Target Zero ODOL 2027",
+      "cards": [
+        { "icon": "⚖️", "title": "RAZIA KM 19A", "sub": "Belasan Truk Langgar Aturan", "color": "#EF4444" },
+        { "icon": "🛡️", "title": "ZERO ODOL", "sub": "Jaga Jalan & Keselamatan", "color": "#22C55E" }
+      ],
+      "narration": "Selain itu, Jasa Marga bersama Dishub dan Kepolisian juga rutin menertibkan truk kelebihan muatan di Rest Area Kilometer 19 A Tol Jogja Solo, karena belasan truk sempat kedapatan melanggar."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#38BDF8",
+      "headline": "TIPS AMAN SAAT KETEMU TRUK",
+      "subheadline": "Biar Perjalanan Jogja–Solo Makin Tenang",
+      "items": [
+        { "badge": "1", "badgeColor": "#F59E0B", "title": "Hindari Blind Spot Truk Besar", "sub": "Jangan menempel terlalu dekat di belakang atau samping" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Beri Ruang Saat Menyalip", "sub": "Pastikan jarak pandang cukup di jalur arteri Klaten" },
+        { "badge": "3", "badgeColor": "#22C55E", "title": "Truk Sembako & BBM Tetap Boleh", "sub": "Angkutan logistik pokok tetap mendapat pengecualian" }
+      ],
+      "narration": "Perlu diingat, truk pengangkut sembako dan BBM tetap dikecualikan. Jadi tetap jaga jarak aman dan hindari titik buta kendaraan besar saat melintas ya."
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "SETUJU PEMBATASAN TRUK?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "✅ SETUJU BANGET",
+      "leftSub": "Jalan Lebih Lancar & Aman",
+      "rightTitle": "⚖️ PERLU SOLUSI",
+      "rightSub": "Biar Logistik Tetap Jalan",
+      "narration": "Kalau menurutmu, pembatasan truk saat Nataru ini bikin Jalan Jogja Solo makin nyaman nggak? Tulis pendapatmu di komentar dan follow POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Kabar lega buat yang mau melintas Jalan & Tol Jogja–Solo saat Nataru! Truk angkutan barang resmi dibatasi 🚛✅",
+    "body": "Berdasarkan SKB Kemenhub, Kemen PU, dan Korlantas Polri:\n📅 Pembatasan operasional truk barang di tol & arteri berlaku mulai 18 Desember 2026 hingga 5 Januari 2027 (pengecualian untuk angkutan BBM, sembako & kebutuhan pokok).\n⏰ Di ruas tol fungsional berlaku pukul 07.00–17.00 WIB sesuai diskresi petugas.\n⚖️ PT Jasamarga Jogja–Solo bersama Dishub & Polisi juga gencar melakukan pengawasan truk ODOL di Rest Area KM 19A menuju Zero ODOL 2027.\n\nMenurutmu aturan ini bikin perjalanan libur akhir tahun di jalur Jogja–Solo makin aman nggak, dab? 👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #jalanjogjasolo #nataru2026 #infollalin #zeroodol #infojogja #infosolo #klaten #tipsperjalanan #fypjogja #fypsolo",
+    "pinned_comment": "Setuju nggak kalau pengawasan truk ODOL di jalur Jogja–Solo diperketat terus bahkan di luar musim liburan? Komen di bawah ya! 👇"
+  }
+}

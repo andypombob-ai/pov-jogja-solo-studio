@@ -30,22 +30,32 @@ OUTRO_PAD_SEC = 0.65
 
 
 async def synthesize_scene_tts(text: str, voice: str, rate: str, pitch: str, out_mp3: str):
-    """Generate TTS MP3 and extract exact word boundary timestamps (ms)."""
-    comm = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch, boundary="WordBoundary")
-    words = []
-    with open(out_mp3, "wb") as f:
-        async for chunk in comm.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                start_ms = chunk["offset"] / 10000.0
-                dur_ms = chunk["duration"] / 10000.0
-                words.append({
-                    "text": chunk["text"],
-                    "start_ms": start_ms,
-                    "end_ms": start_ms + dur_ms,
-                })
-    return words
+    """Generate TTS MP3 and extract exact word boundary timestamps (ms) with automatic retry."""
+    last_err = None
+    for attempt in range(1, 5):
+        try:
+            comm = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+            words = []
+            with open(out_mp3, "wb") as f:
+                async for chunk in comm.stream():
+                    if chunk["type"] == "audio":
+                        f.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        start_ms = chunk["offset"] / 10000.0
+                        dur_ms = chunk["duration"] / 10000.0
+                        words.append({
+                            "text": chunk["text"],
+                            "start_ms": start_ms,
+                            "end_ms": start_ms + dur_ms,
+                        })
+            if os.path.getsize(out_mp3) > 1000:
+                return words
+            raise RuntimeError("Empty audio received from edge-tts")
+        except Exception as e:
+            last_err = e
+            print(f"  [TTS retry {attempt}/4] {e}", flush=True)
+            await asyncio.sleep(1.5 * attempt)
+    raise last_err
 
 
 def decode_mp3_to_float(mp3_path: str, sr: int = SAMPLE_RATE) -> np.ndarray:

@@ -16,6 +16,13 @@ on:
           - episodes/ep05_panduan_gerbang_tol_jogja_solo.json
           - episodes/ep06_titik_macet_jam_berangkat.json
           - episodes/ep07_spot_wisata_dekat_jogja_solo.json
+          - episodes/ep08_pembatasan_truk_odol_nataru.json
+          - episodes/ep09_gt_trihanggo_siluet_ratu_boko.json
+          - episodes/ep10_krl_vs_tol_jogja_solo.json
+          - episodes/ep11_tol_jogja_solo_upn_ringroad.json
+          - episodes/ep12_bahaya_bahu_jalan_tol.json
+          - episodes/ep13_tol_jogja_solo_spklu_green.json
+          - episodes/ep14_diskon_tol_30_persen_nataru.json
       voice_rate:
         description: 'Kecepatan suara narator (+0% = normal santai, -5% = lebih pelan)'
         required: false

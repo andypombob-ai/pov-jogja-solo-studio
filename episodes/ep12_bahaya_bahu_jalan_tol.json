@@ -1,0 +1,93 @@
+{
+  "episode_id": "ep12_bahaya_bahu_jalan_tol",
+  "episode_number": 12,
+  "date": "2026-12-19",
+  "schedule_wib": "Sabtu, 19 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "EDUKASI KESELAMATAN",
+  "title": "WAJIB TAHU! Bahaya Ganti Ban di Bahu Jalan Tol Jogja-Solo & Cara Amannya",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "caution",
+      "mood": "warning",
+      "accent": "#EF4444",
+      "signBg": "#991B1B",
+      "signTop": "🚨 INFO KESELAMATAN TOL JOGJA–SOLO",
+      "signBottom": "WAJIB SAVE SEBELUM PERJALANAN NATARU!",
+      "headline": "JANGAN ASAL STOP DI BAHU TOL!",
+      "subheadline": "Pelajaran Penting Bagi Semua Pengendara",
+      "narration": "Tolong jangan skip video ini ya! Belajar dari insiden tragis pasutri yang tertabrak truk saat mengganti ban di bahu Jalan Tol Jogja Solo, ada aturan keselamatan yang wajib banget kita semua tahu."
+    },
+    {
+      "id": "s2",
+      "type": "dual_cards",
+      "pose": "caution",
+      "mood": "warning",
+      "accent": "#EF4444",
+      "headline": "KENAPA BAHU TOL SANGAT RAWAN?",
+      "subheadline": "Banyak Pengemudi Lengah & Menyalip Kiri",
+      "cards": [
+        { "icon": "⚠️", "title": "TITIK RAWAN", "sub": "Kendaraan Melaju 80–100 Km/Jam", "color": "#EF4444" },
+        { "icon": "📞", "title": "CALL CENTER", "sub": "Jasa Marga 14080 / 133", "color": "#22C55E" }
+      ],
+      "narration": "Bahu jalan tol bukan tempat aman untuk berhenti lama atau mengganti ban sendirian, apalagi di sisi kanan mobil yang berdekatan dengan lajur kendaraan berkecepatan tinggi."
+    },
+    {
+      "id": "s3",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "focused",
+      "accent": "#F59E0B",
+      "headline": "LANGKAH DARURAT JIKA BAN KEMPES",
+      "subheadline": "Lakukan Urutan Ini Supaya Tetap Selamat!",
+      "items": [
+        { "badge": "1", "badgeColor": "#EF4444", "title": "Tepikan Mobil & Nyalakan Hazard", "sub": "Pasang segitiga pengaman minimal 50 meter di belakang" },
+        { "badge": "2", "badgeColor": "#F59E0B", "title": "Penumpang WAJIB ke Balik Pagar", "sub": "Jangan duduk di dalam mobil atau berdiri di aspal bahu tol!" },
+        { "badge": "3", "badgeColor": "#22C55E", "title": "Telepon Petugas Tol (14080)", "sub": "Minta pengawalan patroli & derek resmi Jasa Marga" }
+      ],
+      "narration": "Kalau terpaksa berhenti darurat, segera nyalakan lampu hazard, pasang segitiga pengaman jauh di belakang, semua penumpang wajib keluar ke balik pagar pembatas, lalu hubungi call center Jasa Marga 14080."
+    },
+    {
+      "id": "s4",
+      "type": "fact_cards",
+      "pose": "drive_wheel",
+      "mood": "happy",
+      "accent": "#2EC4B6",
+      "headline": "CEGAH SEBELUM MASUK TOL!",
+      "subheadline": "5 Menit Cek Kendaraan Selamatkan Nyawa",
+      "bigStat": "14080",
+      "statLabel": "SIMPAN NOMOR DARURAT JASA MARGA 24 JAM",
+      "stampText": "WAJIB SAVE!",
+      "stampColor": "#16A34A",
+      "rows": [
+        { "left": "Cek Tekanan & Alur Ban", "right": "Termasuk Ban Serep" },
+        { "left": "Cek Segitiga Pengaman", "right": "Wajib Ada di Bagasi" }
+      ],
+      "narration": "Simpan nomor 14080 di HP sekarang juga! Sebelum masuk Tol Jogja Solo, pastikan kondisi ban, tekanan angin, dan segitiga pengaman di bagasi sudah lengkap."
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "SUDAH SIMPAN NOMOR 14080?",
+      "subheadline": "Share ke Keluarga & Follow @pov_jogja_solo!",
+      "leftTitle": "✅ SUDAH SIMPAN",
+      "leftSub": "Siap Aman di Jalan Tol",
+      "rightTitle": "📲 BARU SIMPAN",
+      "rightSub": "Langsung Catat Sekarang!",
+      "narration": "Sudah simpan nomor darurat Jasa Marga belum? Yuk bagikan video ini ke keluarga yang sering lewat tol biar sama sama selamat sampai tujuan, dan follow POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "WAJIB SAVE & SHARE ke keluarga sebelum masuk Tol Jogja–Solo! Jangan pernah asal ganti ban di bahu jalan tol! 🚨🛑",
+    "body": "Belajar dari tragedi di bahu Jalan Tol Jogja–Solo, lakukan 3 langkah darurat ini kalau mobil tiba-tiba bermasalah di tol:\n1️⃣ Tepikan mobil serapat mungkin ke kiri & nyalakan lampu hazard\n2️⃣ Pasang segitiga pengaman minimal 50 meter di belakang mobil\n3️⃣ SEMUA penumpang wajib turun dan menunggu di balik pagar pembatas (guardrail), JANGAN diam di dalam mobil atau berdiri di aspal!\n4️⃣ Hubungi Call Center Jasa Marga 24 Jam di 14080 (atau Call Center 133) untuk pengawalan petugas patroli\n\nSemoga kita semua selalu diberi keselamatan di perjalanan Jogja–Solo ya, dab! 🙏",
+    "hashtags": "#povjogjasolo #toljogjasolo #safetydriving #keselamatanberkendara #jasamarga #tipsberkendara #infojogja #infosolo #nataru2026 #fypjogja #fypsolo",
+    "pinned_comment": "Bagikan video ini ke grup keluarga atau teman yang sering nyetir lewat tol ya — info kecil ini bisa menyelamatkan nyawa 🙏🚗"
+  }
+}

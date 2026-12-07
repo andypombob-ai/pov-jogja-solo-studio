@@ -1,0 +1,93 @@
+{
+  "episode_id": "ep14_diskon_tol_30_persen_nataru",
+  "episode_number": 14,
+  "date": "2026-12-21",
+  "schedule_wib": "Senin, 21 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "PROMO NATARU",
+  "title": "HARI INI! Diskon Tarif Tol 30% Nataru 21–22 Des & Persiapan Arus Natal",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#22C55E",
+      "signBg": "#15803D",
+      "signTop": "🎉 DISKON TARIF TOL 30% NATARU!",
+      "signBottom": "BERLAKU 21 – 22 DESEMBER 2026 • CEK SYARATNYA!",
+      "headline": "JANGAN LEWATKAN DISKON 30%!",
+      "subheadline": "Kabar Gembira Pemudik Arah Jogja–Solo",
+      "narration": "Catat sekarang juga buat kamu yang berangkat liburan ke arah Jogja dan Solo lewat Tol Trans Jawa! Ada diskon tarif tol 30 persen yang berlaku pada tanggal 21 sampai 22 Desember 2026!"
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#22C55E",
+      "headline": "27 RUAS TOL DAPAT DISKON 30%",
+      "subheadline": "Termasuk Jaringan Tol Jasa Marga Nataru",
+      "bigStat": "DISKON 30%",
+      "statLabel": "BERLAKU 21–22 DESEMBER 2026 (NON-TUNAI)",
+      "stampText": "HEMAT E-TOLL!",
+      "stampColor": "#16A34A",
+      "rows": [
+        { "left": "Total Ruas Diskon Nasional", "right": "27 Ruas Tol" },
+        { "left": "Plus Tol Fungsional Jogja–Solo", "right": "Gratis 14,73 Km" }
+      ],
+      "narration": "Sebanyak 27 ruas tol di Indonesia termasuk jaringan Jasa Marga memberikan diskon tarif 30 persen untuk memecah kepadatan puncak Natal. Ditambah lagi ruas fungsional Tol Jogja Solo tetap gratis!"
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#38BDF8",
+      "headline": "WASPADA MUSIM HUJAN JOGJA–SOLO",
+      "subheadline": "Cek Wiper, Rem & Kondisi Jalan",
+      "cards": [
+        { "icon": "🌧️", "title": "MUSIM HUJAN", "sub": "Jaga Jarak & Nyalakan Lampu", "color": "#38BDF8" },
+        { "icon": "💳", "title": "1 KARTU E-TOLL", "sub": "Syarat Wajib Diskon Tarif", "color": "#F59E0B" }
+      ],
+      "narration": "Penting diingat, diskon tarif berlaku jika kamu memakai satu kartu uang elektronik yang sama dengan saldo mencukupi! Selain itu, karena sudah masuk musim hujan, pastikan wiper dan rem mobil dalam kondisi prima."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#FF6B1A",
+      "headline": "CHECKLIST BERANGKAT LIBUR NATAL",
+      "subheadline": "Biar Liburan Bareng Keluarga Lancar Jaya",
+      "items": [
+        { "badge": "1", "badgeColor": "#22C55E", "title": "Cek Daftar Ruas Diskon di App Travoy", "sub": "Pastikan jam masuk gerbang sesuai jadwal promo" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Top Up Saldo Lebih Sebelum Masuk", "sub": "Hindari antrean tap gagal di gerbang keluar" },
+        { "badge": "3", "badgeColor": "#FF6B1A", "title": "Istirahat Tiap 2–3 Jam di Rest Area", "sub": "Jangan paksakan nyetir saat mengantuk di tol!" }
+      ],
+      "narration": "Cek rincian ruas diskonnya di aplikasi Travoy sebelum berangkat, top up saldo lebih awal, dan jangan pernah memaksakan menyetir kalau mulai mengantuk ya!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "JADI LIBURAN KE JOGJA–SOLO?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "🚗 BERANGKAT!",
+      "leftSub": "Siap Gas ke Jogja–Solo!",
+      "rightTitle": "🏠 DI RUMAH AJA",
+      "rightSub": "Hindari Ramai Akhir Tahun",
+      "narration": "Kamu sendiri jadi berangkat liburan ke Jogja atau Solo minggu ini, atau santai di rumah aja? Tulis di kolom komentar, dan follow POV Jogja Solo untuk update perjalanan setiap hari!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "CATAT! Diskon Tarif Tol 30% berlaku 21–22 Desember 2026 + ruas fungsional Tol Jogja–Solo tetap GRATIS! 🎉🛣️",
+    "body": "Kabar gembira buat yang mau mudik atau liburan Natal lewat Tol Trans Jawa menuju Solo & Yogyakarta:\n✅ Diskon tarif tol 30% di 27 ruas tol (termasuk jaringan Jasa Marga) berlaku 21–22 Desember 2026\n✅ Wajib transaksi non-tunai pakai 1 kartu e-toll yang sama dengan saldo mencukupi\n✅ Plus ruas fungsional Tol Jogja–Solo (Prambanan–Purwomartani & Trihanggo–Junction Sleman) dibuka GRATIS!\n\n🌧️ Jangan lupa cek wiper, ban, rem karena sudah musim hujan, dan cek jadwal di aplikasi Travoy sebelum berangkat.\n\nJadi gas liburan ke Jogja–Solo minggu ini nggak, dab? Tulis di bawah! 👇",
+    "hashtags": "#povjogjasolo #diskontol #toljogjasolo #nataru2026 #liburnatal #infojogja #infosolo #jasamarga #tipsperjalanan #jalanjogjasolo #fypjogja #fypsolo",
+    "pinned_comment": "Tag pasangan atau teman yang sudah janjian liburan ke Jogja–Solo minggu ini biar nggak ketinggalan diskon tol 30%! 🚗🎉👇"
+  }
+}

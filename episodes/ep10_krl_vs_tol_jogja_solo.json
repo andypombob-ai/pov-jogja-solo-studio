@@ -1,0 +1,93 @@
+{
+  "episode_id": "ep10_krl_vs_tol_jogja_solo",
+  "episode_number": 10,
+  "date": "2026-12-17",
+  "schedule_wib": "Kamis, 17 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "TIPS HEMAT",
+  "title": "KRL Jogja-Solo Rp8.000 vs Mobil Lewat Tol Rp57.000: Pilih Mana Pas Nataru?",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#2EC4B6",
+      "signBg": "#0D6E48",
+      "signTop": "🚆 KRL Rp8.000  VS  🚗 TOL Rp57.000",
+      "signBottom": "BANDINGKAN BIAYA & WAKTU JOGJA – SOLO!",
+      "headline": "PILIH KRL ATAU MOBIL TOL?",
+      "subheadline": "Hitung-Hitungan Jujur Buat Liburan Nataru",
+      "narration": "Mau main dari Jogja ke Solo atau sebaliknya pas libur Nataru? Bingung mending naik KRL Jogja Solo atau bawa mobil lewat tol baru? Yuk kita bandingkan jujur biayanya!"
+    },
+    {
+      "id": "s2",
+      "type": "dual_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#2EC4B6",
+      "headline": "PERBANDINGAN TARIF RESMI 2026",
+      "subheadline": "Sama-Sama Bebas Macet Jalur Arteri!",
+      "cards": [
+        { "icon": "🚆", "title": "KRL Rp 8.000", "sub": "Flat Semua Stasiun (1 Org)", "color": "#22C55E" },
+        { "icon": "🚗", "title": "TOL Rp 57.000", "sub": "Kartasura–Prambanan (1 Mobil)", "color": "#38BDF8" }
+      ],
+      "narration": "Tarif KRL Jogja Solo cuma delapan ribu rupiah flat sekali jalan, dan sudah punya jadwal baru sejak 1 Desember 2026! Sementara Tol Jogja Solo Kartasura sampai Prambanan lima puluh tujuh ribu rupiah per mobil."
+    },
+    {
+      "id": "s3",
+      "type": "fact_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#F59E0B",
+      "headline": "KAPAN LEBIH UNTUNG MASING-MASING?",
+      "subheadline": "Sesuaikan Dengan Jumlah Penumpang!",
+      "bigStat": "1–2 vs 4+",
+      "statLabel": "JUMLAH PENUMPANG MENENTUKAN PILIHAN",
+      "stampText": "ANTI RUGI!",
+      "stampColor": "#16A34A",
+      "rows": [
+        { "left": "Solo / Berdua + Tujuan Tengah Kota", "right": "KRL Juara!" },
+        { "left": "Keluarga 4–6 Orang + Banyak Barang", "right": "Mobil Tol!" }
+      ],
+      "narration": "Kalau pergi sendiri atau berdua dengan tujuan Malioboro atau Solo Balapan, KRL jauh lebih hemat dan anti pusing cari parkir! Tapi kalau ramai ramai sekeluarga bawa banyak oleh oleh, lewat tol lebih fleksibel."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#818CF8",
+      "headline": "TIPS SEBELUM BERANGKAT",
+      "subheadline": "Biar Nggak Ketinggalan Jadwal",
+      "items": [
+        { "badge": "1", "badgeColor": "#22C55E", "title": "Cek Jadwal Baru KRL di Access by KAI", "sub": "Jadwal terbaru berlaku sejak 1 Desember 2026" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Siapkan KMT / Kartu E-Money", "sub": "Saldo cukup untuk tap masuk stasiun atau gerbang tol" },
+        { "badge": "3", "badgeColor": "#F59E0B", "title": "Datang 15 Menit Lebih Awal", "sub": "Saat libur Nataru antrean penumpang KRL cukup ramai" }
+      ],
+      "narration": "Apa pun pilihanmu, jangan lupa cek jadwal terbaru KRL di aplikasi resmi, siapkan kartu uang elektronik dengan saldo cukup, dan berangkat sedikit lebih awal pas akhir pekan!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "TIM KRL ATAU TIM MOBIL?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "🚆 TIM KRL Rp8.000",
+      "leftSub": "Hemat & Anti Cari Parkir",
+      "rightTitle": "🚗 TIM MOBIL TOL",
+      "rightSub": "Bebas Mampir Mana Aja",
+      "narration": "Kalau kamu sendiri pas liburan Jogja Solo lebih nyaman naik KRL delapan ribu atau nyetir sendiri lewat tol? Tulis di kolom komentar dan follow POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Jogja–Solo pas libur Nataru enaknya naik KRL Rp8.000 atau bawa mobil lewat Tol Rp57.000? Ini hitungan jujurnya! 🚆🚗",
+    "body": "Biar nggak bingung pilih transportasi antara Yogyakarta & Solo:\n🚆 KRL Jogja–Solo:\n• Tarif: Rp8.000 flat sekali jalan (jadwal baru berlaku mulai 1 Desember 2026)\n• Paling cocok buat: pergi 1–2 orang, tujuan pusat kota (Tugu/Malioboro/Solo Balapan), anti ribet parkir!\n\n🚗 Mobil lewat Tol Jogja–Solo:\n• Tarif: Rp57.000 (Kartasura–Prambanan, Golongan I) + BBM\n• Paling cocok buat: keluarga 4–6 orang, bawa koper/oleh-oleh, mau mampir wisata pinggir kota (Prambanan/Umbul/Gunungkidul)\n\nKalau kamu sendiri lebih sering jadi tim KRL atau tim mobil nih, dab? 👇",
+    "hashtags": "#povjogjasolo #krljogjasolo #toljogjasolo #wisatajogja #wisatasolo #tipsliburan #nataru2026 #infojogja #infosolo #jalanjogjasolo #fypjogja #fypsolo",
+    "pinned_comment": "Jujur, pas libur panjang lebih enak naik KRL Rp8.000 santai atau bawa mobil sendiri biar bebas mampir? Komen di bawah! 👇"
+  }
+}

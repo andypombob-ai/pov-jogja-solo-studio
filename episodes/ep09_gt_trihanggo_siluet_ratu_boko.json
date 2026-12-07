@@ -1,0 +1,93 @@
+{
+  "episode_id": "ep09_gt_trihanggo_siluet_ratu_boko",
+  "episode_number": 9,
+  "date": "2026-12-16",
+  "schedule_wib": "Rabu, 16 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "IKON BARU JOGJA",
+  "title": "Keren! Gerbang Tol Trihanggo Sleman Usung Siluet Keraton Ratu Boko",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#FF6B1A",
+      "signBg": "#0F766E",
+      "signTop": "🏛️ GERBANG TOL TRIHANGGO, SLEMAN",
+      "signBottom": "DESAIN UNIK SILUET KERATON RATU BOKO!",
+      "headline": "GERBANG TOL PALING ESTETIK?",
+      "subheadline": "Sentuhan Budaya Khas Yogyakarta di Sleman",
+      "narration": "Sudah tahu belum, kalau Gerbang Tol Trihanggo di ruas Tol Jogja Solo bakal jadi salah satu gerbang tol paling ikonik di Indonesia? Desainnya unik banget, khas budaya Jogja!"
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#FF6B1A",
+      "headline": "USULAN KERATON YOGYAKARTA",
+      "subheadline": "Menghadirkan Siluet Candi Ratu Boko",
+      "bigStat": "3,25 KM",
+      "statLabel": "RUAS GT TRIHANGGO – JUNCTION SLEMAN",
+      "stampText": "IKON SLEMAN!",
+      "stampColor": "#EA580C",
+      "rows": [
+        { "left": "Konsep Arsitektur", "right": "Siluet Ratu Boko" },
+        { "left": "Status Libur Nataru", "right": "Fungsional Gratis" }
+      ],
+      "narration": "Atas usulan Keraton Yogyakarta, Gerbang Tol Trihanggo dihiasi siluet megah Keraton Ratu Boko! Ruas Trihanggo menuju Junction Sleman sepanjang 3 koma 25 kilometer ini juga disiapkan fungsional saat Nataru."
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#2EC4B6",
+      "headline": "KENAPA RUAS INI PENTING?",
+      "subheadline": "Simpul Utama Jogja Utara & Ringroad",
+      "cards": [
+        { "icon": "🏛️", "title": "CIRI KHAS DIY", "sub": "Modern Tapi Tetap Berbudaya", "color": "#FF6B1A" },
+        { "icon": "🔀", "title": "JUNCTION SLEMAN", "sub": "Temu Tol Jogja–Solo & Bawen", "color": "#2EC4B6" }
+      ],
+      "narration": "Nantinya Junction Sleman bakal jadi titik pertemuan besar antara Tol Jogja Solo, Tol Jogja Bawen, hingga jalur menuju Bandara YIA Kulonprogo. Akses ke Sleman dan utara Jogja jadi makin cepat!"
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#818CF8",
+      "headline": "ATURAN MELINTAS FUNGSIONAL",
+      "subheadline": "Wajib Diingat Pemudik Nataru",
+      "items": [
+        { "badge": "1", "badgeColor": "#EF4444", "title": "Batas Kecepatan Maks 40 Km/Jam", "sub": "Karena masih jalur fungsional, tetap santai & waspada" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Khusus Golongan I Non-Bus", "sub": "Untuk mobil pribadi, ikuti rambu petugas di lokasi" },
+        { "badge": "3", "badgeColor": "#22C55E", "title": "Dilarang Berhenti Foto di Gerbang", "sub": "Demi keselamatan bersama, jangan stop di badan tol ya!" }
+      ],
+      "narration": "Ingat ya, meski gerbang tolnya estetik banget, dilarang berhenti sembarangan untuk berfoto di area tol. Tetap patuhi batas kecepatan 40 kilometer per jam saat melintas fungsional!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "NILAI DESAINNYA 1–10?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "🔥 10/10 KEREN",
+      "leftSub": "Bangga Budaya Jogja!",
+      "rightTitle": "👀 PENASARAN",
+      "rightSub": "Pengin Lewat Langsung!",
+      "narration": "Menurutmu ide gerbang tol bersiluet Ratu Boko ini keren banget nggak? Kasih nilai di komentar, dan follow POV Jogja Solo untuk update tol terbaru!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Bukan gerbang tol biasa! Gerbang Tol Trihanggo Sleman bakal dihiasi siluet Keraton Ratu Boko! 🏛️🛣️",
+    "body": "Atas usulan Keraton Yogyakarta, Gerbang Tol Trihanggo di ruas Tol Jogja–Solo Seksi 2.2B mengusung konsep arsitektur siluet ikonik Candi/Keraton Ratu Boko.\n\nRuas GT Trihanggo – Junction Sleman (3,25 km) ini juga masuk daftar jalur yang disiapkan beroperasi fungsional GRATIS saat libur Nataru 2026/2027!\n⚠️ Ingat saat melintas: khusus Golongan I non-bus, kecepatan maks 40 km/jam, dan jangan berhenti foto di badan jalan tol ya, dab!\n\nDari 1 sampai 10, berapa nilai desain gerbang tol khas Jogja ini menurutmu? 👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #gerbangtoltrihanggo #sleman #ratuboko #infojogja #jogjaistimewa #nataru2026 #jalanjogjasolo #fypjogja #fypsolo",
+    "pinned_comment": "Warga Sleman mana suaranya?! Bakal jadi gerbang tol paling estetik di Indonesia nggak nih? 🏛️✨👇"
+  }
+}

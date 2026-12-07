@@ -1,0 +1,93 @@
+{
+  "episode_id": "ep11_tol_jogja_solo_upn_ringroad",
+  "episode_number": 11,
+  "date": "2026-12-18",
+  "schedule_wib": "Jumat, 18 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "UPDATE RINGROAD",
+  "title": "Dampak Tol Jogja-Solo di Ringroad Utara: Patung Perjuangan UPN Dipindah!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#FF6B1A",
+      "signBg": "#1E3A8A",
+      "signTop": "🎓 RINGROAD UTARA • UPN VETERAN YOGYA",
+      "signBottom": "PERUBAHAN WAJAH JALUR TOL JOGJA – SOLO",
+      "headline": "ALUMNI UPN PASTI KAGET!",
+      "subheadline": "Patung Perjuangan Dipindah Imbas Tol",
+      "narration": "Alumni atau mahasiswa UPN Veteran Yogyakarta yang sering lewat Ringroad Utara pasti sadar ada pemandangan yang berubah! Bagian depan kampus ternyata ikut terdampak proyek Tol Jogja Solo."
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#38BDF8",
+      "headline": "AREA DEPAN KAMPUS TERDAMPAK",
+      "subheadline": "Proyek Tol Jogja–Solo Seksi 2 Ringroad Utara",
+      "bigStat": "3.016 m²",
+      "statLabel": "LAHAN KAMPUS UPN VETERAN TERDAMPAK TOL",
+      "stampText": "UPDATE 2026",
+      "stampColor": "#1D4ED8",
+      "rows": [
+        { "left": "Ikon Patung Perjuangan", "right": "Dipindah ke Dalam" },
+        { "left": "Area Terdampak", "right": "Pos Satpam & Menwa" }
+      ],
+      "narration": "Pembangunan Tol Jogja Solo Seksi 2 memangkas sekitar tiga ribu meter persegi lahan bagian depan kampus, termasuk pos satpam, markas Menwa, dan ATM Center. Patung Perjuangan pun sudah dipindahkan ke dalam kampus."
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#22C55E",
+      "headline": "RENCANA WAJAH BARU KAMPUS",
+      "subheadline": "Kompromi Demi Kepentingan Umum",
+      "cards": [
+        { "icon": "🚧", "title": "DUKUNG PROYEK", "sub": "Kampus Siap Berkompromi", "color": "#2EC4B6" },
+        { "icon": "🚪", "title": "SMART GATE", "sub": "Rencana Gerbang Otomatis", "color": "#F59E0B" }
+      ],
+      "narration": "Meski begitu, pihak kampus menyatakan siap mendukung proyek demi kepentingan umum, sekaligus merancang pintu masuk otomatis atau smart gate baru agar aktivitas mahasiswa tetap aman dan tertib."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#F59E0B",
+      "headline": "HATI-HATI LEWAT RINGROAD UTARA",
+      "subheadline": "Kawasan Condongcatur – UPN – Maguwoharjo",
+      "items": [
+        { "badge": "1", "badgeColor": "#EF4444", "title": "Perhatikan Pengalihan Jalur Lambat", "sub": "Beberapa titik depan kampus & Ringroad menyempit" },
+        { "badge": "2", "badgeColor": "#F59E0B", "title": "Jam Padat Mahasiswa 07.00 & 16.30", "sub": "Berangkat lebih awal jika melintasi Ringroad Utara" },
+        { "badge": "3", "badgeColor": "#22C55E", "title": "Patuhi Rambu & Petugas Proyek", "sub": "Kurangi kecepatan saat hujan agar jalan tidak licin" }
+      ],
+      "narration": "Buat pengendara yang setiap hari melintasi Ringroad Utara dari arah Maguwoharjo sampai Condongcatur, tetap perhatikan rambu penyempitan jalur lambat dan hati hati saat jam padat kuliah ya!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "ALUMNI & WARGA RINGROAD HADIR?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "🎓 ANAK RINGROAD",
+      "leftSub": "Tiap Hari Lewat Sini!",
+      "rightTitle": "🏛️ KANGEN JOGJA",
+      "rightSub": "Lama Nggak Lewat UPN",
+      "narration": "Siapa nih yang tiap hari lewat depan UPN Ringroad Utara atau alumni yang kangen suasana kampus dulu? Absen di kolom komentar dan follow POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Alumni & mahasiswa UPN Veteran Jogja pasti sadar perubahan besar di Ringroad Utara ini! 🎓🛣️",
+    "body": "Pembangunan Tol Jogja–Solo Seksi 2 di kawasan Ringroad Utara berdampak pada sekitar 3.016 m² lahan depan kampus UPN \"Veteran\" Yogyakarta:\n• Patung Perjuangan ikonik telah dipindahkan ke bagian dalam lingkungan kampus\n• Area terdampak meliputi Pos Satpam, Markas Menwa, ATM Center, hingga sisi timur kampus\n• Pihak kampus mendukung kepentingan umum sekaligus menyiapkan rencana pintu masuk otomatis (smart gate)\n\nBuat yang tiap hari lewat Ringroad Utara (Maguwoharjo–UPN–Condongcatur), tetap hati-hati di area penyempitan jalur lambat ya, dab!\n\nAlumni atau pejuang Ringroad Utara absen di komentar dong! 👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #upnveteranyogyakarta #ringroadutara #ringroadjogja #infojogja #sleman #mahasiswajogja #jalanjogjasolo #fypjogja #fypsolo",
+    "pinned_comment": "Warga Condongcatur, Maguwoharjo, dan alumni UPN hadir! Kaget nggak lihat perubahan Ringroad Utara sekarang? 👇"
+  }
+}
