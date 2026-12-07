@@ -25,8 +25,8 @@ FPS = 24
 WIDTH = 1080
 HEIGHT = 1920
 SAMPLE_RATE = 44100
-SCENE_GAP_SEC = 0.28
-OUTRO_PAD_SEC = 0.55
+SCENE_GAP_SEC = 0.42
+OUTRO_PAD_SEC = 0.65
 
 
 async def synthesize_scene_tts(text: str, voice: str, rate: str, pitch: str, out_mp3: str):
@@ -192,7 +192,7 @@ def build_caption_chunks(words: list, max_words: int = 5, max_chars: int = 34):
     return chunks
 
 
-def render_episode(episode_json_path: str):
+def render_episode(episode_json_path: str, rate_override: str = None):
     ep_path = Path(episode_json_path).resolve()
     base_dir = ep_path.parent.parent
     out_dir = base_dir / "output"
@@ -205,8 +205,8 @@ def render_episode(episode_json_path: str):
 
     ep_id = ep["episode_id"]
     voice = ep.get("voice", "id-ID-ArdiNeural")
-    voice_rate = ep.get("voice_rate", "+6%")
-    voice_pitch = ep.get("voice_pitch", "+2Hz")
+    voice_rate = rate_override if rate_override else ep.get("voice_rate", "+0%")
+    voice_pitch = ep.get("voice_pitch", "+0Hz")
     scenes = ep["scenes"]
 
     print(f"[1/4] Synthesizing Indonesian Neural Voiceover ({voice}) for {len(scenes)} scenes...")
@@ -415,6 +415,7 @@ def render_episode(episode_json_path: str):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python3 render_video.py episodes/<episode>.json")
+        print("Usage: python3 render_video.py episodes/<episode>.json [voice_rate]")
         sys.exit(1)
-    render_episode(sys.argv[1])
+    rate_arg = sys.argv[2] if len(sys.argv) >= 3 and sys.argv[2].strip() else None
+    render_episode(sys.argv[1], rate_override=rate_arg)

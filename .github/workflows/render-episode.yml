@@ -16,6 +16,15 @@ on:
           - episodes/ep05_panduan_gerbang_tol_jogja_solo.json
           - episodes/ep06_titik_macet_jam_berangkat.json
           - episodes/ep07_spot_wisata_dekat_jogja_solo.json
+      voice_rate:
+        description: 'Kecepatan suara narator (+0% = normal santai, -5% = lebih pelan)'
+        required: false
+        default: '+0%'
+        type: choice
+        options:
+          - '+0%'
+          - '-5%'
+          - '+5%'
 
 jobs:
   render:
@@ -37,7 +46,7 @@ jobs:
 
       - name: Render Video Animasi Mas POV (1080x1920)
         run: |
-          python3 -u render_video.py "${{ github.event.inputs.episode_file }}"
+          python3 -u render_video.py "${{ github.event.inputs.episode_file }}" "${{ github.event.inputs.voice_rate }}"
 
       - name: Upload Video & Caption Artifact
         uses: actions/upload-artifact@v4
