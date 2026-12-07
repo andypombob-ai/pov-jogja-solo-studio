@@ -1,0 +1,94 @@
+{
+  "episode_id": "ep07_spot_wisata_dekat_jogja_solo",
+  "episode_number": 7,
+  "date": "2026-12-14",
+  "schedule_wib": "Senin, 14 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "WISATA JOGJA - SOLO",
+  "title": "Capek Nyetir? 3 Spot Wisata & Sunset Keren Dekat Jalan Jogja-Solo",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+10%",
+  "voice_pitch": "+2Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#FF6B1A",
+      "signBg": "#0F766E",
+      "signTop": "🌅 SPOT SINGGAH JALUR JOGJA – SOLO",
+      "signBottom": "CUMA BEBERAPA MENIT DARI JALAN UTAMA!",
+      "headline": "CAPEK NYETIR JOGJA–SOLO?",
+      "subheadline": "3 Spot Healing Dekat Jalur Utama",
+      "narration": "Capek perjalanan Jogja Solo dan pengin istirahat di tempat yang pemandangannya juara? Mampir bentar ke 3 spot wisata keren yang jaraknya dekat banget dari Jalan Jogja Solo!"
+    },
+    {
+      "id": "s2",
+      "type": "checklist_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "sky": "sunset",
+      "accent": "#FFD166",
+      "headline": "3 SPOT WAJIB MAMPIR",
+      "subheadline": "Akses Mudah dari Arteri maupun Tol!",
+      "items": [
+        { "badge": "1", "badgeColor": "#FF6B1A", "title": "Kawasan Candi Prambanan", "sub": "Persis di tepi Jalan Jogja–Solo, megah banget pas sore!" },
+        { "badge": "2", "badgeColor": "#8B5CF6", "title": "Obelix Hills / Perbukitan Prambanan", "sub": "Spot sunset dari ketinggian & resto estetik dekat Bokoharjo" },
+        { "badge": "3", "badgeColor": "#0EA5E9", "title": "Wisata Umbul Klaten (Polanharjo)", "sub": "Mata air jernih super segar, dekat Exit Tol Polanharjo!" }
+      ],
+      "narration": "Pertama, Candi Prambanan yang berdiri megah persis di tepi Jalan Jogja Solo! Kedua, perbukitan Prambanan seperti Obelix Hills buat berburu sunset cantik. Ketiga, wisata mata air umbul di Polanharjo Klaten yang airnya sejernih kaca!"
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#FF6B1A",
+      "headline": "WAKTU TERBAIK BERKUNJUNG",
+      "subheadline": "Dapat Cahaya Foto Paling Cakep!",
+      "cards": [
+        { "icon": "💧", "title": "PAGI 07–09 WIB", "sub": "Umbul Klaten Masih Bening", "color": "#0EA5E9" },
+        { "icon": "🌅", "title": "SORE 16–17.30", "sub": "Golden Hour Prambanan", "color": "#FF6B1A" }
+      ],
+      "narration": "Kalau mau main air di Umbul Klaten, datanglah pagi jam tujuh sampai sembilan saat airnya masih super bening dan belum ramai. Kalau ke area Prambanan, datang jam empat sore buat dapat cahaya sunset keemasan!"
+    },
+    {
+      "id": "s4",
+      "type": "fact_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#10B981",
+      "headline": "MAKIN DEKAT LEWAT TOL!",
+      "subheadline": "Akses Praktis Wisatawan Solo & Jogja",
+      "bigStat": "10–15 MNT",
+      "statLabel": "DARI EXIT TOL POLANHARJO & PRAMBANAN",
+      "stampText": "ANTI RIBET!",
+      "stampColor": "#059669",
+      "rows": [
+        { "left": "Ke Wisata Umbul Klaten", "right": "Via GT Polanharjo" },
+        { "left": "Ke Candi & Sunset Hills", "right": "Via GT Prambanan" }
+      ],
+      "narration": "Enaknya sekarang, keluar Gerbang Tol Polanharjo atau Prambanan tinggal sepuluh sampai lima belas menit sudah sampai lokasi wisata. Jadi perjalanan Jogja Solo makin seru bareng keluarga!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "MINGGU DEPAN BAHAS APA?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "💧 WISATA UMBUL",
+      "leftSub": "Segar & Bening Banget",
+      "rightTitle": "🌅 SUNSET PRAMBANAN",
+      "rightSub": "Estetik & Romantis",
+      "narration": "Kamu lebih tertarik mampir ke Umbul Klaten atau berburu sunset di Prambanan? Tulis di komentar, dan request topik Jalan Jogja Solo buat minggu depan di POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Capek nyetir Jogja–Solo? Mampir bentar ke 3 spot healing keren yang cuma beberapa menit dari jalan utama! 🌅💧",
+    "body": "Rekomendasi spot singgah dekat Jalan Jogja–Solo (gampang diakses dari arteri maupun Tol Jogja–Solo):\n1️⃣ Candi Prambanan — ikon megah persis tepi Jalan Jogja–Solo, wajib foto pas golden hour!\n2️⃣ Perbukitan Prambanan / Obelix Hills — spot sunset dari ketinggian & tempat nongkrong santai\n3️⃣ Wisata Umbul Polanharjo Klaten — mata air alami sebening kaca, dekat banget dari GT Polanharjo!\n\n⏰ Tips jam terbaik:\n• Umbul Klaten: pagi 07.00–09.00 WIB\n• Area Prambanan: sore 16.00–17.30 WIB\n\nMinggu depan kamu pengin Mas POV bahas tempat atau berita apa lagi di sepanjang Jalan Jogja–Solo? Request di komentar ya! 👇",
+    "hashtags": "#povjogjasolo #wisatajogja #wisataklaten #candiprambanan #umbulklaten #obelixhills #jalanjogjasolo #infojogja #infosolo #healingjogja #fypjogja #fypsolo",
+    "pinned_comment": "Dari 3 spot di atas, mana yang paling pengin kamu datangi pas liburan nanti? Atau ada hidden gem lain di jalur Jogja–Solo? 👇✨"
+  }
+}

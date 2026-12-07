@@ -1,0 +1,94 @@
+{
+  "episode_id": "ep04_kuliner_legendaris_jogja_solo",
+  "episode_number": 4,
+  "date": "2026-12-11",
+  "schedule_wib": "Jumat, 11 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "KULINER JOGJA - SOLO",
+  "title": "3 Kuliner Legendaris Wajib Singgah di Jalur Jalan Jogja-Solo",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+10%",
+  "voice_pitch": "+2Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#F59E0B",
+      "signBg": "#B45309",
+      "signTop": "🍜 KULINER JALUR JOGJA – SOLO",
+      "signBottom": "WAJIB SAVE BIAR NGGAK CUMA LEWAT!",
+      "headline": "RUGI KALAU CUMA LEWAT!",
+      "subheadline": "3 Kuliner Legendaris Jalur Jogja–Solo",
+      "narration": "Lewat Jalan Jogja Solo tapi cuma lewat doang? Rugi banget dab! Wajib save 3 kuliner legendaris di jalur Klaten sampai Solo yang selalu bikin kangen pengendara!"
+    },
+    {
+      "id": "s2",
+      "type": "checklist_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "sky": "afternoon",
+      "accent": "#F59E0B",
+      "headline": "3 KULINER LEGEND WAJIB COBA",
+      "subheadline": "Ikonik Puluhan Tahun di Sepanjang Jalur",
+      "items": [
+        { "badge": "1", "badgeColor": "#EF4444", "title": "Sop Ayam Pak Min Klaten", "sub": "Kuah bening gurih & ayam kampung empuk sejak puluhan tahun!" },
+        { "badge": "2", "badgeColor": "#F59E0B", "title": "Soto Bebek & Soto Garing Klaten", "sub": "Soto kuah gurih hingga soto kering khas yang unik banget!" },
+        { "badge": "3", "badgeColor": "#10B981", "title": "Ayam Panggang Khas Klaten", "sub": "Bumbu santan rempah medok, cocok buat makan keluarga!" }
+      ],
+      "narration": "Pertama, Sop Ayam Pak Min Klaten dengan kuah bening gurih dan potongan ayam kampung yang super empuk! Kedua, Soto Bebek dan Soto Garing khas Klaten yang unik banget. Ketiga, Ayam Panggang Klaten berbumbu rempah santan yang medok!"
+    },
+    {
+      "id": "s3",
+      "type": "fact_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#FF6B1A",
+      "headline": "RAMAH DI KANTONG PELANCONG!",
+      "subheadline": "Cocok Buat Istirahat di Tengah Perjalanan",
+      "bigStat": "15–25 RB",
+      "statLabel": "ESTIMASI HARGA PER PORSI SOP & SOTO",
+      "stampText": "WAJIB SAVE!",
+      "stampColor": "#EA580C",
+      "rows": [
+        { "left": "Waktu Terbaik Mampir", "right": "Pagi & Makan Siang" },
+        { "left": "Lokasi Strategis", "right": "Dekat Arteri Klaten" }
+      ],
+      "narration": "Harganya juga ramah banget di kantong, mulai belasan sampai dua puluhan ribu rupiah per porsi! Paling pas mampir pagi untuk sarapan hangat atau jam makan siang sekalian istirahatkan mesin."
+    },
+    {
+      "id": "s4",
+      "type": "dual_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#2EC4B6",
+      "headline": "TIPS SINGGAH NYAMAN",
+      "subheadline": "Biar Perjalanan Makin Asyik",
+      "cards": [
+        { "icon": "🅿️", "title": "PARKIR AMAN", "sub": "Jangan Makan Bahu Jalan", "color": "#2EC4B6" },
+        { "icon": "🕒", "title": "DATANG AWAL", "sub": "Sebelum Jam 12 Biar Nggak Antre", "color": "#F59E0B" }
+      ],
+      "narration": "Tipsnya, kalau akhir pekan datang sedikit lebih awal sebelum jam dua belas siang biar nggak antre panjang, dan selalu pilih warung yang punya area parkir aman biar nggak mengganggu arus arteri!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "FAVORITMU YANG MANA?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "🍲 TIM SOP & SOTO",
+      "leftSub": "Kuah Segar Hangat",
+      "rightTitle": "🍗 TIM AYAM PANGGANG",
+      "rightSub": "Bumbu Rempah Medok",
+      "narration": "Kalau lewat Klaten, kamu lebih milih mampir Sop Ayam, Soto, atau Ayam Panggang? Atau punya rekomendasi warung rahasia di jalur Jogja Solo? Tulis di komentar ya!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Lewat Jalan Jogja–Solo tapi cuma lewat doang? Save dulu 3 kuliner legendaris jalur Klaten ini! 🍜🍗",
+    "body": "Sekalian istirahat nyetir di tengah rute Jogja–Solo, 3 kuliner legendaris ini wajib masuk daftar mampir:\n1️⃣ Sop Ayam Pak Min Klaten — kuah bening gurih & ayam kampung empuk\n2️⃣ Soto Bebek & Soto Garing khas Klaten — rasa otentik & unik\n3️⃣ Ayam Panggang Klaten — bumbu rempah santan medok, cocok bareng keluarga\n\nHarganya ramah kantong (mulai Rp15–25 ribuan untuk sop/soto) dan aksesnya gampang dari jalur arteri! Kamu punya rekomendasi warung favorit lain di sepanjang Jalan Jogja–Solo? Share di komentar dong! 👇",
+    "hashtags": "#povjogjasolo #kulinerklaten #kulinerjogja #kulinersolo #sopayampakmin #jalanjogjasolo #wisatakuliner #infojogja #infosolo #klaten #fypjogja #fypsolo",
+    "pinned_comment": "Spill warung makan paling enak tapi jarang orang tahu di sepanjang Jalan Jogja–Solo dong! Nanti kita bahas di episode berikutnya 👇🍜"
+  }
+}

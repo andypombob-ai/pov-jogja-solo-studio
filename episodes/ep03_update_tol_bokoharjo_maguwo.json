@@ -1,0 +1,93 @@
+{
+  "episode_id": "ep03_update_tol_bokoharjo_maguwo",
+  "episode_number": 3,
+  "date": "2026-12-10",
+  "schedule_wib": "Kamis, 10 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "UPDATE TOL JOGJA",
+  "title": "Update Mega Proyek Tol Jogja-Solo: Purwomartani, Maguwoharjo & Akses Bokoharjo",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+10%",
+  "voice_pitch": "+2Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#38BDF8",
+      "signBg": "#0369A1",
+      "signTop": "🏗️ UPDATE PROYEK TOL JOGJA–SOLO",
+      "signBottom": "PURWOMARTANI • MAGUWOHARJO • BOKOHARJO",
+      "headline": "WAJAH BARU JALAN JOGJA!",
+      "subheadline": "Progres Tol Melayang & Akses Gunungkidul",
+      "narration": "Yang jarang lewat Ringroad Timur Jogja pasti kaget lihat wajah baru Jalan Jogja Solo sekarang! Yuk intip update terbaru proyek Tol Jogja Solo yang makin mendekati kota!"
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#2EC4B6",
+      "headline": "KABAR BAIK WARGA GUNUNGKIDUL!",
+      "subheadline": "Akses Exit Tol Purwomartani – Bokoharjo",
+      "bigStat": "3 KM",
+      "statLabel": "JALUR PENGHUBUNG BOKOHARJO – GUNUNGKIDUL",
+      "stampText": "TARGET 2027!",
+      "stampColor": "#0284C7",
+      "rows": [
+        { "left": "Sudah Terbangun", "right": "1,9 km" },
+        { "left": "Target Fungsional", "right": "Lebaran 2027" }
+      ],
+      "narration": "Selain ruas Prambanan ke Purwomartani yang hampir rampung, akses tambahan menuju Bokoharjo sepanjang 3 kilometer terus dikebut! Dari total 3 kilometer, 1 koma 9 kilometer sudah terbangun."
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#FF6B1A",
+      "headline": "MANFAAT BESAR BAGI PENGENDARA",
+      "subheadline": "Urai Kepadatan Adisutjipto & Piyungan",
+      "cards": [
+        { "icon": "🛣️", "title": "RINGROAD TIMUR", "sub": "Pilar Tol Layang Berdiri", "color": "#FF6B1A" },
+        { "icon": "⛰️", "title": "AKSES WONOSARI", "sub": "Bantul & Gunungkidul Dekat", "color": "#10B981" }
+      ],
+      "narration": "Nantinya akses Bokoharjo ini menyambungkan Tol Jogja Solo langsung ke jalur tembus Sleman Gunungkidul, jadi arus kendaraan tidak menumpuk di Adisutjipto dan Jalan Piyungan."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#818CF8",
+      "headline": "TIPS LEWAT AREA PROYEK TOL",
+      "subheadline": "Maguwoharjo – Kalasan – Ringroad Timur",
+      "items": [
+        { "badge": "1", "badgeColor": "#F59E0B", "title": "Waspada Penyempitan Lajur", "sub": "Ikuti water barrier & petugas proyek di Ringroad" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Jaga Jarak dengan Truk Proyek", "sub": "Hindari menyalip mendadak di area keluar masuk alat berat" },
+        { "badge": "3", "badgeColor": "#22C55E", "title": "Siapkan Rute Alternatif Sore", "sub": "Jam pulang kerja 16.30–18.30 biasanya paling padat" }
+      ],
+      "narration": "Selama proses konstruksi berlangsung di sekitar Maguwoharjo dan Ringroad, tetap jaga jarak dengan kendaraan proyek dan sabar saat terjadi penyempitan lajur ya!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "SOLO–JOGJA JADI 30 MENIT?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "🚀 SETUJU BANGET",
+      "leftSub": "Makin Cepat & Lancar!",
+      "rightTitle": "🌾 KANGEN SANTAI",
+      "rightSub": "Lebih Suka Jalur Lama",
+      "narration": "Menurutmu kalau tol layang Jogja Solo dan akses Bokoharjo sudah jadi penuh, perjalanan makin asyik atau malah kangen suasana jalan lama? Komen dan follow POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Wajah baru Jalan Jogja–Solo & Ringroad Timur! Warga Bantul–Gunungkidul juga bakal kebagian akses tol baru! 🏗️🛣️",
+    "body": "Update progres proyek Tol Jogja–Solo:\n✅ Ruas Prambanan – Purwomartani makin mendekati rampung\n✅ Pilar tol layang ruas Purwomartani – Maguwoharjo terus dikebut\n✅ Akses Bokoharjo (total 3 km, sudah terbangun ±1,9 km) disiapkan untuk menyambung ke jalur Sleman–Gunungkidul dan ditarget fungsional Lebaran 2027\n\nKalau sudah tersambung semua, arus ke Bantul dan Gunungkidul nggak perlu numpuk lagi di simpang Adisutjipto & Piyungan! Menurutmu bakal seberapa membantu nih, dab? 👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #ringroadjogja #maguwoharjo #bokoharjo #gunungkidul #infojogja #sleman #jalanjogjasolo #infrastruktur #fypjogja #fypsolo",
+    "pinned_comment": "Warga Sleman, Bantul, dan Gunungkidul hadir! Nungguin banget akses tol Bokoharjo selesai nggak nih? 👇"
+  }
+}

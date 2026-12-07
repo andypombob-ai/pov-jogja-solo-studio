@@ -1,0 +1,72 @@
+{
+  "episode_id": "ep01_tol_jogja_solo_nataru",
+  "episode_number": 1,
+  "date": "2026-12-07",
+  "account": "@pov_jogja_solo",
+  "badge": "INFO JOGJA - SOLO",
+  "title": "Tol Jogja-Solo Gratis Nataru & Rekayasa Lalin Kalasan",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+10%",
+  "voice_pitch": "+2Hz",
+  "scenes": [
+    {
+      "id": "scene1",
+      "type": "prambanan_sunset_hook",
+      "pose": "wave",
+      "mood": "excited",
+      "headline": "STOP SCROLL DULU!",
+      "subheadline": "Update Penting Jalan Jogja–Solo",
+      "narration": "Warga Jogja Solo, stop scroll dulu! Ada kabar gembira sekaligus info penting buat kamu yang lewat Jalan Jogja Solo jelang libur Nataru!"
+    },
+    {
+      "id": "scene2",
+      "type": "tol_gratis_nataru",
+      "pose": "point_up",
+      "mood": "happy",
+      "headline": "TOL FUNGSIONAL GRATIS!",
+      "subheadline": "Total 14,73 Km Siap Dibuka Nataru",
+      "narration": "Pertama, Tol Jogja Solo bakal dibuka fungsional gratis sepanjang 14 koma 73 kilometer! Mulai ruas Prambanan sampai Purwomartani, plus Trihanggo ke Junction Sleman."
+    },
+    {
+      "id": "scene3",
+      "type": "rekayasa_kalasan",
+      "pose": "caution",
+      "mood": "warning",
+      "headline": "CATAT YA, DAB!",
+      "subheadline": "Rekayasa Lalin Depan Pasar Kalasan",
+      "narration": "Kedua, catat ya dab! Ada rekayasa lalu lintas dan putar balik sementara di depan Pasar Kalasan dekat Rumah Sakit Panti Rini untuk akses keluar masuk tol."
+    },
+    {
+      "id": "scene4",
+      "type": "aturan_40_rest_area",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "headline": "ATURAN WAJIB MELINTAS",
+      "subheadline": "Maks 40 Km/Jam • Golongan I Non-Bus",
+      "narration": "Nah, pas lewat jalur fungsional, wajib ingat aturannya! Khusus kendaraan golongan satu non bus, kecepatan maksimal empat puluh kilometer per jam, dan sudah ada rest area di kilometer 19 A."
+    },
+    {
+      "id": "scene5",
+      "type": "tips_cek_jadwal",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "headline": "TIPS SEBELUM BERANGKAT",
+      "subheadline": "Cek Jadwal & Kondisi Arus Dulu!",
+      "narration": "Karena jam bukanya situasional sesuai cuaca dan arus lalu lintas, jangan lupa cek jadwal lewat aplikasi Travoy sebelum berangkat, pastikan kendaraan prima, dan tetap sabar di jalan ya!"
+    },
+    {
+      "id": "scene6",
+      "type": "outro_cta",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "TIM TOL BARU VS ARTERI?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "narration": "Kira-kira kamu tim lewat tol baru atau tetap setia jalur arteri Jogja Solo? Tulis di komentar, dan follow POV Jogja Solo buat update perjalanan setiap hari!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Warga Jogja–Solo wajib save video ini sebelum jalan pas libur Nataru! 🚗✨",
+    "body": "Kabar gembira buat pejuang Jalan Jogja–Solo! Jelang Nataru 2026/2027, Tol Jogja–Solo bakal dibuka fungsional GRATIS total 14,73 km:\n✅ Prambanan – Purwomartani (11,48 km)\n✅ Trihanggo – Junction Sleman (3,25 km)\n\n⚠️ Catatan penting buat yang melintas:\n• Ada rekayasa lalin & U-turn sementara di depan Pasar Kalasan (dekat RS Panti Rini)\n• Khusus kendaraan Golongan I non-bus\n• Batas kecepatan maksimal 40 km/jam\n• Rest area fungsional tersedia di KM 19A\n• Jam buka bersifat situasional (pantau terus via aplikasi Travoy & info petugas)\n\nMenurutmu libur akhir tahun ini enaknya lewat tol baru atau tetap jalur arteri sambil kulineran di Klaten? Komen di bawah ya, dab! 👇",
+    "hashtags": "#povjogjasolo #jalanjogjasolo #toljogjasolo #infojogja #infosolo #klaten #kalasan #prambanan #nataru2026 #tipsperjalanan #infollalin #jogja #solo #fypjogja #fypsolo"
+  }
+}

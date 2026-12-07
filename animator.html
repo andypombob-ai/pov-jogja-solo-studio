@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>POV Jogja-Solo Animator Engine (1080x1920)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; overflow: hidden; width: 1080px; height: 1920px; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920;
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+
+const FONT_HEAD = '"Noto Sans", "DejaVu Sans", "Liberation Sans", sans-serif';
+const FONT_BODY = '"Noto Sans", "DejaVu Sans", "Liberation Sans", sans-serif';
+
+// Easing helpers
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+const easeOutBack = t => {
+  t = clamp(t, 0, 1);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+};
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const easeInOutSine = t => -(Math.cos(Math.PI * clamp(t, 0, 1)) - 1) / 2;
+
+function roundRectPath(c, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+
+function drawRoundedBox(x, y, w, h, r, fill, stroke = null, lw = 0, shadow = null) {
+  ctx.save();
+  if (shadow) {
+    ctx.shadowColor = shadow.color || 'rgba(0,0,0,0.35)';
+    ctx.shadowBlur = shadow.blur || 24;
+    ctx.shadowOffsetX = shadow.x || 0;
+    ctx.shadowOffsetY = shadow.y || 10;
+  }
+  roundRectPath(ctx, x, y, w, h, r);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  ctx.shadowColor = 'transparent';
+  if (stroke && lw > 0) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lw;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// =========================================================================
+// REUSABLE JOGJA-SOLO SCENERY ELEMENTS
+// =========================================================================
+
+function drawSunsetSky(t, variant = 'sunset') {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  if (variant === 'sunset') {
+    g.addColorStop(0.0, '#1D2047');
+    g.addColorStop(0.22, '#6A2C5D');
+    g.addColorStop(0.45, '#E0533C');
+    g.addColorStop(0.68, '#FF8C32');
+    g.addColorStop(0.84, '#FFD166');
+    g.addColorStop(1.0, '#2B2338');
+  } else if (variant === 'day_gold') {
+    g.addColorStop(0.0, '#164B8A');
+    g.addColorStop(0.32, '#2D82C9');
+    g.addColorStop(0.62, '#86C9F0');
+    g.addColorStop(0.82, '#FFE4A3');
+    g.addColorStop(1.0, '#2A3342');
+  } else if (variant === 'afternoon') {
+    g.addColorStop(0.0, '#1B3A6B');
+    g.addColorStop(0.35, '#3E72A8');
+    g.addColorStop(0.66, '#F4A261');
+    g.addColorStop(0.84, '#FFD89B');
+    g.addColorStop(1.0, '#27293D');
+  } else if (variant === 'twilight') {
+    g.addColorStop(0.0, '#0E1330');
+    g.addColorStop(0.35, '#1F2559');
+    g.addColorStop(0.65, '#4A3163');
+    g.addColorStop(0.82, '#C85A4B');
+    g.addColorStop(1.0, '#191C30');
+  }
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // Twinkling stars for twilight/sunset top
+  if (variant === 'twilight' || variant === 'sunset') {
+    const starCount = variant === 'twilight' ? 45 : 18;
+    for (let i = 0; i < starCount; i++) {
+      const sx = ((i * 239 + 73) % (W - 60)) + 30;
+      const sy = ((i * 157 + 41) % 620) + 40;
+      const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.2 + i * 1.7));
+      const r = (i % 3 === 0) ? 3.2 : 2.0;
+      ctx.fillStyle = `rgba(255, 248, 220, ${twinkle * (variant === 'twilight' ? 0.85 : 0.45)})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Glowing sun (matching @pov_jogja_solo orange-yellow sunset avatar!)
+  if (variant !== 'twilight') {
+    const sunX = variant === 'day_gold' ? 840 : 540;
+    const sunY = variant === 'day_gold' ? 420 : 1080;
+    const sunR = variant === 'day_gold' ? 110 : 210;
+    const glow = ctx.createRadialGradient(sunX, sunY, sunR * 0.2, sunX, sunY, sunR * 2.6);
+    glow.addColorStop(0, 'rgba(255, 240, 165, 0.95)');
+    glow.addColorStop(0.35, 'rgba(255, 195, 80, 0.45)');
+    glow.addColorStop(1, 'rgba(255, 130, 50, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR * 2.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#FFF1B8';
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR * 0.62, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Soft drifting stylized clouds
+  const clouds = [
+    { x: 160, y: 310, s: 1.15, sp: 14 },
+    { x: 760, y: 260, s: 0.95, sp: 10 },
+    { x: 450, y: 520, s: 0.8, sp: 18 },
+  ];
+  for (const cl of clouds) {
+    const cx = ((cl.x + t * cl.sp) % (W + 360)) - 180;
+    ctx.save();
+    ctx.translate(cx, cl.y);
+    ctx.scale(cl.s, cl.s);
+    ctx.fillStyle = variant === 'twilight'
+      ? 'rgba(130, 110, 180, 0.16)'
+      : 'rgba(255, 238, 210, 0.24)';
+    ctx.beginPath();
+    ctx.arc(0, 0, 48, 0, Math.PI * 2);
+    ctx.arc(48, -12, 58, 0, Math.PI * 2);
+    ctx.arc(105, 0, 44, 0, Math.PI * 2);
+    ctx.arc(52, 16, 46, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Gliding birds silhouette (nod to @pov_jogja_solo profile picture!)
+  if (variant === 'sunset' || variant === 'afternoon') {
+    for (let i = 0; i < 4; i++) {
+      const bx = ((120 + i * 95 + t * (28 + i * 5)) % (W + 160)) - 80;
+      const by = 430 + i * 38 + Math.sin(t * 2.5 + i) * 10;
+      const flap = Math.sin(t * 7 + i * 1.4) * 8;
+      ctx.strokeStyle = 'rgba(35, 22, 48, 0.65)';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(bx - 16, by + flap);
+      ctx.quadraticCurveTo(bx - 6, by - 10, bx, by);
+      ctx.quadraticCurveTo(bx + 6, by - 10, bx + 16, by + flap);
+      ctx.stroke();
+    }
+  }
+}
+
+function drawMerapiAndHills(baseY, colorFar, colorNear) {
+  // Distant Mount Merapi silhouette
+  ctx.fillStyle = colorFar;
+  ctx.beginPath();
+  ctx.moveTo(0, baseY + 120);
+  ctx.lineTo(0, baseY - 20);
+  ctx.quadraticCurveTo(180, baseY - 60, 340, baseY - 190);
+  ctx.lineTo(410, baseY - 265); // Merapi peak
+  ctx.lineTo(455, baseY - 250);
+  ctx.lineTo(540, baseY - 170);
+  ctx.quadraticCurveTo(740, baseY - 80, W, baseY - 30);
+  ctx.lineTo(W, baseY + 140);
+  ctx.closePath();
+  ctx.fill();
+
+  // Rolling Javanese hills
+  ctx.fillStyle = colorNear;
+  ctx.beginPath();
+  ctx.moveTo(0, baseY + 180);
+  ctx.lineTo(0, baseY + 15);
+  ctx.quadraticCurveTo(270, baseY - 55, 560, baseY + 10);
+  ctx.quadraticCurveTo(830, baseY - 40, W, baseY + 20);
+  ctx.lineTo(W, baseY + 180);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawCandiPrambanan(cx, baseY, scale = 1, color = '#2A1D3D') {
+  ctx.save();
+  ctx.translate(cx, baseY);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = color;
+
+  function spire(x, w, h) {
+    // Stepped Hindu candi silhouette
+    const tiers = 5;
+    for (let i = 0; i < tiers; i++) {
+      const frac = i / tiers;
+      const tw = w * (1 - frac * 0.72);
+      const th = h / tiers + 4;
+      const ty = -h * (frac + 1 / tiers);
+      roundRectPath(ctx, x - tw / 2, ty, tw, th, 4);
+      ctx.fill();
+    }
+    // Pinnacle tip
+    ctx.beginPath();
+    ctx.moveTo(x - w * 0.14, -h);
+    ctx.lineTo(x, -h - 32);
+    ctx.lineTo(x + w * 0.14, -h);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Platform
+  ctx.fillRect(-195, -24, 390, 35);
+  // Three iconic Prambanan spires (Vishnu, Shiva center tall, Brahma) + smaller side shrines
+  spire(-145, 52, 115);
+  spire(-78, 76, 175);
+  spire(0, 102, 240);
+  spire(78, 76, 175);
+  spire(145, 52, 115);
+  ctx.restore();
+}
+
+function drawPalmTree(x, baseY, h = 170, lean = 18, color = '#1F1A33') {
+  ctx.save();
+  ctx.translate(x, baseY);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 14;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.quadraticCurveTo(lean * 0.4, -h * 0.5, lean, -h);
+  ctx.stroke();
+
+  // Palm fronds
+  ctx.translate(lean, -h);
+  const angles = [-2.6, -2.0, -1.3, -0.5, 0.2, 0.75];
+  for (const a of angles) {
+    ctx.save();
+    ctx.rotate(a);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(38, -22, 82, 8);
+    ctx.quadraticCurveTo(38, -4, 0, 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawStylizedCar(x, y, scale, color, dir = 1, t = 0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale * dir, scale);
+  const bounce = Math.sin(t * 18) * 1.4;
+  ctx.translate(0, bounce);
+
+  // Ground shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.32)';
+  ctx.beginPath();
+  ctx.ellipse(0, 32, 74, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Car body (modern Indonesian MPV/hatchback)
+  ctx.fillStyle = color;
+  ctx.strokeStyle = '#191C2B';
+  ctx.lineWidth = 4;
+  roundRectPath(ctx, -68, -12, 136, 40, 14);
+  ctx.fill();
+  ctx.stroke();
+
+  // Cabin roof
+  ctx.beginPath();
+  ctx.moveTo(-42, -12);
+  ctx.lineTo(-22, -40);
+  ctx.lineTo(30, -40);
+  ctx.lineTo(50, -12);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Windows
+  ctx.fillStyle = '#B8E4FF';
+  ctx.beginPath();
+  ctx.moveTo(-34, -15);
+  ctx.lineTo(-18, -34);
+  ctx.lineTo(25, -34);
+  ctx.lineTo(40, -15);
+  ctx.closePath();
+  ctx.fill();
+
+  // Window divider
+  ctx.strokeStyle = '#191C2B';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(4, -34);
+  ctx.lineTo(4, -15);
+  ctx.stroke();
+
+  // Headlight & taillight
+  ctx.fillStyle = '#FFF4A3';
+  roundRectPath(ctx, 56, -4, 13, 12, 4);
+  ctx.fill();
+  ctx.fillStyle = '#FF4D4D';
+  roundRectPath(ctx, -69, -4, 10, 12, 3);
+  ctx.fill();
+
+  // Wheels
+  for (const wx of [-40, 40]) {
+    ctx.fillStyle = '#1D1E26';
+    ctx.beginPath();
+    ctx.arc(wx, 26, 17, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#C9D2E3';
+    ctx.beginPath();
+    ctx.arc(wx, 26, 8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawHighwayRoad(topY, t, style = 'arteri') {
+  // Grass / shoulder strip
+  ctx.fillStyle = style === 'tol' ? '#364152' : '#2D5A3F';
+  ctx.fillRect(0, topY, W, H - topY);
+
+  // Asphalt road
+  const roadTop = topY + 28;
+  const roadH = H - roadTop;
+  const rg = ctx.createLinearGradient(0, roadTop, 0, H);
+  rg.addColorStop(0, style === 'tol' ? '#3B4252' : '#2D313D');
+  rg.addColorStop(1, '#1A1C26');
+  ctx.fillStyle = rg;
+  ctx.fillRect(0, roadTop, W, roadH);
+
+  // Concrete barrier / edge lines
+  ctx.fillStyle = style === 'tol' ? '#D5DCE6' : '#F4F4F4';
+  ctx.fillRect(0, roadTop, W, 10);
+
+  // Animated scrolling road dashes
+  const dashW = 90, gap = 70, period = dashW + gap;
+  const offset = (t * 280) % period;
+  ctx.fillStyle = '#FFD166';
+  for (let x = -period; x < W + period; x += period) {
+    roundRectPath(ctx, x - offset, roadTop + 95, dashW, 12, 6);
+    ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  for (let x = -period; x < W + period; x += period) {
+    roundRectPath(ctx, x - offset * 1.15, roadTop + 215, dashW * 1.1, 10, 5);
+    ctx.fill();
+  }
+}
+
+// =========================================================================
+// 100% CONSISTENT CHARACTER: "MAS POV" (NEVER CHANGES ACROSS SCENES/DAYS!)
+// =========================================================================
+
+function drawMasPOV(cx, cy, scale, t, amp, pose = 'wave', mood = 'happy') {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+
+  // Gentle breathing & lively talking bounce
+  const breath = Math.sin(t * 3.4) * 4.5;
+  const talkBounce = amp * 5.0;
+  ctx.translate(0, breath - talkBounce);
+
+  const OUTLINE = '#1B1B2F';
+  const SKIN = '#E2A77C';
+  const SKIN_SHADE = '#CC8D63';
+  const JACKET = '#FF6B1A';       // Signature @pov_jogja_solo sunset orange!
+  const JACKET_DARK = '#D9500B';
+  const NAVY = '#1C284B';
+  const HAIR = '#1D1E2C';
+
+  // Soft ground/backdrop aura glow behind Mas POV so he always pops crisply
+  const aura = ctx.createRadialGradient(0, -40, 30, 0, -40, 260);
+  aura.addColorStop(0, 'rgba(255, 209, 102, 0.25)');
+  aura.addColorStop(1, 'rgba(255, 209, 102, 0)');
+  ctx.fillStyle = aura;
+  ctx.beginPath();
+  ctx.arc(0, -40, 260, 0, Math.PI * 2);
+  ctx.fill();
+
+  // ---- BACK ARM (Right side of viewer = Character's Left Arm) ----
+  function drawArm(side, angle, gesture = 'rest') {
+    ctx.save();
+    const sx = side * 88;
+    const sy = 56;
+    ctx.translate(sx, sy);
+    ctx.rotate(angle);
+
+    // Sleeve (Orange jacket + two crisp white racing stripes!)
+    ctx.fillStyle = JACKET;
+    ctx.strokeStyle = OUTLINE;
+    ctx.lineWidth = 6;
+    roundRectPath(ctx, -26, -16, 52, 132, 24);
+    ctx.fill();
+    ctx.stroke();
+
+    // Two signature white racing stripes on sleeve
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(-22, 42, 44, 11);
+    ctx.fillRect(-22, 60, 44, 11);
+
+    // Navy cuff
+    ctx.fillStyle = NAVY;
+    roundRectPath(ctx, -24, 96, 48, 22, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    // Hand
+    ctx.fillStyle = SKIN;
+    ctx.strokeStyle = OUTLINE;
+    ctx.lineWidth = 5;
+    if (gesture === 'wave') {
+      ctx.beginPath();
+      ctx.arc(0, 134, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Little friendly fingers
+      for (let f = -1; f <= 1; f++) {
+        roundRectPath(ctx, f * 12 - 5, 148, 10, 22, 5);
+        ctx.fill();
+        ctx.stroke();
+      }
+    } else if (gesture === 'point') {
+      ctx.beginPath();
+      ctx.arc(0, 132, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Pointing index finger
+      roundRectPath(ctx, -7, 146, 14, 34, 7);
+      ctx.fill();
+      ctx.stroke();
+    } else if (gesture === 'thumbs_up') {
+      ctx.beginPath();
+      ctx.arc(0, 132, 23, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Thumb sticking out
+      ctx.save();
+      ctx.translate(side * 16, 126);
+      ctx.rotate(side * -0.4);
+      roundRectPath(ctx, -8, -28, 16, 32, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    } else if (gesture === 'phone') {
+      // Glowing smartphone held upright in hand!
+      ctx.save();
+      ctx.translate(0, 136);
+      ctx.rotate(-angle - 0.08);
+      drawRoundedBox(-32, -52, 64, 108, 12, '#1A2238', '#0D111D', 5);
+      drawRoundedBox(-25, -42, 50, 86, 6, '#3CC4FF');
+      // Mini green route line on phone screen
+      ctx.strokeStyle = '#FFE066';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-12, 32);
+      ctx.quadraticCurveTo(12, 4, -6, -24);
+      ctx.stroke();
+      ctx.fillStyle = '#FF4D4D';
+      ctx.beginPath();
+      ctx.arc(-6, -26, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      // Fingers gripping phone
+      ctx.fillStyle = SKIN;
+      ctx.beginPath();
+      ctx.arc(0, 136, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 132, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Compute arm angles per pose
+  let leftAngle = 0.28, rightAngle = -0.28;
+  let leftGest = 'rest', rightGest = 'rest';
+  if (pose === 'wave') {
+    rightAngle = -2.45 + Math.sin(t * 9.0) * 0.24;
+    rightGest = 'wave';
+    leftAngle = 0.35 + Math.sin(t * 2.5) * 0.05;
+  } else if (pose === 'point_up') {
+    rightAngle = -2.65 + Math.sin(t * 5.0) * 0.08;
+    rightGest = 'point';
+    leftAngle = 0.42;
+  } else if (pose === 'caution') {
+    leftAngle = 2.55 + Math.sin(t * 5.5) * 0.1;
+    leftGest = 'point';
+    rightAngle = -0.55 + Math.sin(t * 4) * 0.08;
+    rightGest = 'wave';
+  } else if (pose === 'hold_phone') {
+    rightAngle = -1.65 + Math.sin(t * 3.0) * 0.06;
+    rightGest = 'phone';
+    leftAngle = 0.55 + Math.sin(t * 4.5) * 0.08;
+    leftGest = 'point';
+  } else if (pose === 'thumbs_up') {
+    rightAngle = -2.25 + Math.sin(t * 6.0) * 0.12;
+    rightGest = 'thumbs_up';
+    leftAngle = 2.25 - Math.sin(t * 6.0) * 0.12;
+    leftGest = 'thumbs_up';
+  } else if (pose === 'drive_wheel') {
+    leftAngle = 0.65;
+    rightAngle = -0.65;
+  }
+
+  // Draw arms behind torso if resting
+  if (pose !== 'drive_wheel') {
+    drawArm(-1, leftAngle, leftGest);
+    drawArm(1, rightAngle, rightGest);
+  }
+
+  // ---- TORSO (Signature Sunset-Orange Riding Jacket + Navy Collar + Grey Tee) ----
+  ctx.save();
+  ctx.fillStyle = JACKET;
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(-92, 200);
+  ctx.quadraticCurveTo(-98, 70, -76, 36);
+  ctx.lineTo(76, 36);
+  ctx.quadraticCurveTo(98, 70, 92, 200);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Jacket side shading for 2.5D depth
+  ctx.fillStyle = JACKET_DARK;
+  ctx.beginPath();
+  ctx.moveTo(-90, 198);
+  ctx.quadraticCurveTo(-94, 78, -74, 42);
+  ctx.lineTo(-48, 42);
+  ctx.quadraticCurveTo(-60, 100, -56, 198);
+  ctx.closePath();
+  ctx.fill();
+
+  // Inner heather grey t-shirt V-panel
+  ctx.fillStyle = '#E5E9F0';
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(-30, 34);
+  ctx.lineTo(30, 34);
+  ctx.lineTo(18, 200);
+  ctx.lineTo(-18, 200);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Dark navy jacket collar lapels
+  ctx.fillStyle = NAVY;
+  ctx.beginPath();
+  ctx.moveTo(-54, 34);
+  ctx.lineTo(-26, 34);
+  ctx.lineTo(-18, 76);
+  ctx.lineTo(-48, 62);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(54, 34);
+  ctx.lineTo(26, 34);
+  ctx.lineTo(18, 76);
+  ctx.lineTo(48, 62);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Small crisp signature "POV" chest patch on right chest
+  drawRoundedBox(32, 82, 44, 24, 6, NAVY, '#FFD166', 2.5);
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `900 13px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('POV', 54, 95);
+
+  // Diagonal seatbelt when driving in Scene 4!
+  if (pose === 'drive_wheel') {
+    ctx.strokeStyle = '#1E2436';
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    ctx.moveTo(-64, 36);
+    ctx.lineTo(66, 195);
+    ctx.stroke();
+    ctx.strokeStyle = '#4B5675';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-64, 36);
+    ctx.lineTo(66, 195);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // ---- NECK ----
+  ctx.fillStyle = SKIN_SHADE;
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = 5;
+  roundRectPath(ctx, -22, 4, 44, 42, 16);
+  ctx.fill();
+  ctx.stroke();
+
+  // ---- HEAD (Slight expressive tilt) ----
+  ctx.save();
+  const headTilt = Math.sin(t * 2.6) * 0.035 + (amp * 0.025 * Math.sin(t * 11));
+  ctx.translate(0, -68);
+  ctx.rotate(headTilt);
+
+  // Ears
+  for (const ex of [-84, 84]) {
+    ctx.fillStyle = SKIN;
+    ctx.strokeStyle = OUTLINE;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(ex, 8, 16, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeStyle = SKIN_SHADE;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(ex, 8, 7, 0.3, 2.7);
+    ctx.stroke();
+  }
+
+  // Face base (rounded warm stylized shape)
+  ctx.fillStyle = SKIN;
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(-82, -16);
+  ctx.quadraticCurveTo(-86, -98, 0, -100);
+  ctx.quadraticCurveTo(86, -98, 82, -16);
+  ctx.quadraticCurveTo(80, 74, 0, 82);
+  ctx.quadraticCurveTo(-80, 74, -82, -16);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Soft warm rosy cheeks
+  ctx.fillStyle = 'rgba(235, 110, 95, 0.28)';
+  ctx.beginPath();
+  ctx.ellipse(-48, 22, 18, 11, 0, 0, Math.PI * 2);
+  ctx.ellipse(48, 22, 18, 11, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // ---- SIGNATURE NEAT SHORT BLACK HAIR ----
+  ctx.fillStyle = HAIR;
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(-86, -12);
+  ctx.quadraticCurveTo(-96, -86, -52, -112);
+  ctx.quadraticCurveTo(-8, -134, 48, -114);
+  ctx.quadraticCurveTo(96, -96, 86, -12);
+  ctx.quadraticCurveTo(76, -42, 62, -52);
+  // Stylish front hair swoop
+  ctx.quadraticCurveTo(28, -32, -8, -48);
+  ctx.quadraticCurveTo(-48, -30, -72, -54);
+  ctx.quadraticCurveTo(-80, -34, -86, -12);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Subtle hair shine highlight
+  ctx.strokeStyle = 'rgba(130, 160, 220, 0.32)';
+  ctx.lineWidth = 8;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-42, -94);
+  ctx.quadraticCurveTo(0, -108, 38, -92);
+  ctx.stroke();
+
+  // ---- EXPRESSIVE EYES WITH AUTO-BLINK ----
+  const blinkCycle = t % 3.4;
+  const isBlinking = blinkCycle > 3.24 && blinkCycle < 3.38;
+
+  for (const side of [-1, 1]) {
+    const ex = side * 32;
+    const ey = -4;
+    if (isBlinking) {
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(ex - 14, ey);
+      ctx.quadraticCurveTo(ex, ey + 8, ex + 14, ey);
+      ctx.stroke();
+    } else {
+      // White sclera
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(ex, ey, 16, 19, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Dark brown expressive pupil
+      ctx.fillStyle = '#1E1A2B';
+      ctx.beginPath();
+      ctx.ellipse(ex + 2, ey + 1, 9.5, 11.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sparkle catchlights
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(ex + 6, ey - 5, 4.2, 0, Math.PI * 2);
+      ctx.arc(ex - 3, ey + 5, 2.0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Dynamic Eyebrows by mood
+    ctx.strokeStyle = HAIR;
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    if (mood === 'excited' || mood === 'happy') {
+      ctx.moveTo(ex - 17, ey - 28);
+      ctx.quadraticCurveTo(ex, ey - 37, ex + 17, ey - 28);
+    } else if (mood === 'warning') {
+      ctx.moveTo(ex - 16, ey - (side === -1 ? 30 : 25));
+      ctx.quadraticCurveTo(ex, ey - 33, ex + 16, ey - (side === -1 ? 25 : 30));
+    } else {
+      ctx.moveTo(ex - 16, ey - 26);
+      ctx.quadraticCurveTo(ex, ey - 31, ex + 16, ey - 26);
+    }
+    ctx.stroke();
+  }
+
+  // Cute stylized nose
+  ctx.strokeStyle = SKIN_SHADE;
+  ctx.lineWidth = 4.5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(0, 6);
+  ctx.quadraticCurveTo(7, 17, -2, 20);
+  ctx.stroke();
+
+  // ---- AUDIO-REACTIVE LIP-SYNC MOUTH ----
+  const open = clamp(amp * 1.45, 0, 1);
+  ctx.save();
+  ctx.translate(0, 40);
+  if (open < 0.14) {
+    // Warm confident smile
+    ctx.strokeStyle = OUTLINE;
+    ctx.lineWidth = 5.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-24, -2);
+    ctx.quadraticCurveTo(0, 16, 24, -2);
+    ctx.stroke();
+  } else {
+    const mh = lerp(10, 30, open);
+    const mw = lerp(22, 30, open);
+    // Dark inner mouth
+    ctx.fillStyle = '#5E1B28';
+    ctx.strokeStyle = OUTLINE;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(-mw, -4);
+    ctx.quadraticCurveTo(0, -8, mw, -4);
+    ctx.quadraticCurveTo(mw * 0.85, mh, 0, mh);
+    ctx.quadraticCurveTo(-mw * 0.85, mh, -mw, -4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Crisp upper teeth
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.rect(-mw * 0.72, -5, mw * 1.44, 9);
+    ctx.fill();
+
+    // Cute pink tongue when talking wide
+    if (open > 0.4) {
+      ctx.fillStyle = '#F2798F';
+      ctx.beginPath();
+      ctx.ellipse(0, mh - 5, mw * 0.45, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+
+  ctx.restore(); // end head
+
+  // ---- STEERING WHEEL IN FOREGROUND FOR DRIVING SCENE ----
+  if (pose === 'drive_wheel') {
+    ctx.save();
+    ctx.translate(0, 175);
+    const steer = Math.sin(t * 2.2) * 0.08;
+    ctx.rotate(steer);
+    // Wheel rim
+    ctx.strokeStyle = '#1E2233';
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    ctx.arc(0, 0, 86, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = '#3B425E';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(0, 0, 86, 0, Math.PI * 2);
+    ctx.stroke();
+    // Spokes
+    ctx.strokeStyle = '#1E2233';
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.moveTo(-80, 0); ctx.lineTo(80, 0);
+    ctx.moveTo(0, 0); ctx.lineTo(0, 80);
+    ctx.stroke();
+    // Center hub
+    ctx.fillStyle = '#2A3047';
+    ctx.beginPath();
+    ctx.arc(0, 0, 26, 0, Math.PI * 2);
+    ctx.fill();
+    // Hands gripping steering wheel at 10 & 2!
+    for (const hx of [-76, 76]) {
+      ctx.fillStyle = SKIN;
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.ellipse(hx, -32, 22, 18, hx < 0 ? -0.4 : 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+// =========================================================================
+// SCENE RENDERERS (6 RICH JOGJA-SOLO WORLDS + FALLBACK)
+// =========================================================================
+
+function drawSceneHeaderCard(headline, subheadline, localT, accent = '#FF6B1A') {
+  const pop = easeOutBack(localT * 2.6);
+  ctx.save();
+  ctx.translate(540, 285);
+  ctx.scale(0.85 + 0.15 * pop, 0.85 + 0.15 * pop);
+
+  // Main headline pill
+  drawRoundedBox(-430, -55, 860, 126, 28, 'rgba(18, 22, 44, 0.86)', accent, 5, { blur: 28, y: 12 });
+
+  // Accent bar on left
+  drawRoundedBox(-406, -34, 14, 84, 7, accent);
+
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `900 44px ${FONT_HEAD}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(headline, -372, -10);
+
+  ctx.fillStyle = '#F0F4FF';
+  ctx.font = `700 28px ${FONT_BODY}`;
+  ctx.fillText(subheadline, -372, 36);
+
+  ctx.restore();
+}
+
+function drawScene1_PrambananHook(scene, t, localT, amp) {
+  drawSunsetSky(t, 'sunset');
+  drawMerapiAndHills(1160, '#5A2D54', '#382043');
+  drawCandiPrambanan(540, 1145, 1.38, '#231536');
+  drawPalmTree(105, 1170, 220, 28, '#1B122C');
+  drawPalmTree(975, 1175, 240, -32, '#1B122C');
+
+  drawHighwayRoad(1170, t, 'arteri');
+
+  // Moving traffic along Jalan Jogja-Solo
+  const c1x = ((t * 195 + 100) % (W + 260)) - 130;
+  const c2x = W + 130 - ((t * 165 + 420) % (W + 260));
+  drawStylizedCar(c1x, 1255, 0.92, '#FFFFFF', 1, t);
+  drawStylizedCar(c2x, 1345, 0.85, '#FF6B1A', -1, t);
+
+  // Iconic floating road sign "JOGJA ◀ ▶ SOLO"
+  const signPop = easeOutBack((localT - 0.15) * 2.4);
+  ctx.save();
+  ctx.translate(540, 520);
+  ctx.scale(signPop, signPop);
+  drawRoundedBox(-340, -90, 680, 178, 24, '#0D6E48', '#FFFFFF', 7, { blur: 26, y: 12 });
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 42px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('◀ YOGYAKARTA   |   SOLO ▶', 0, -24);
+  ctx.fillStyle = '#FFE066';
+  ctx.font = `800 30px ${FONT_BODY}`;
+  ctx.fillText('JALUR ARTERI & TOL NATARU 2026', 0, 38);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, '#FF6B1A');
+  drawMasPOV(520, 1085, 1.32, t, amp, scene.pose, scene.mood);
+}
+
+function drawScene2_TolGratis(scene, t, localT, amp) {
+  drawSunsetSky(t, 'day_gold');
+  drawMerapiAndHills(1160, '#5E8AB4', '#396E5B');
+  drawCandiPrambanan(860, 1140, 0.85, '#2A4E4B');
+  drawHighwayRoad(1160, t, 'tol');
+
+  // Smooth flowing cars on gleaming new Tol Jogja-Solo
+  for (let i = 0; i < 3; i++) {
+    const cx = ((t * (220 + i * 25) + i * 380) % (W + 280)) - 140;
+    const cols = ['#FFFFFF', '#4CC9F0', '#FFD166'];
+    drawStylizedCar(cx, 1240 + (i % 2) * 85, 0.85, cols[i], 1, t);
+  }
+
+  // Infographic card: 14,73 KM GRATIS NATARU!
+  const cardPop = easeOutCubic((localT - 0.1) * 2.5);
+  ctx.save();
+  ctx.translate(540, 585 + (1 - cardPop) * 50);
+  ctx.globalAlpha = cardPop;
+
+  drawRoundedBox(-440, -195, 880, 385, 32, 'rgba(15, 25, 48, 0.90)', '#2EC4B6', 5, { blur: 32, y: 14 });
+
+  // Animated GRATIS badge stamping in!
+  const stampScale = easeOutBack((localT - 0.35) * 3.0);
+  ctx.save();
+  ctx.translate(250, -145);
+  ctx.rotate(0.08);
+  ctx.scale(stampScale, stampScale);
+  drawRoundedBox(-160, -40, 320, 80, 18, '#16A34A', '#FFFFFF', 5);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 34px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('GRATIS NATARU!', 0, 2);
+  ctx.restore();
+
+  // Big metric
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `900 72px ${FONT_HEAD}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('14,73 KM', -390, -110);
+
+  ctx.fillStyle = '#A8DADC';
+  ctx.font = `700 28px ${FONT_BODY}`;
+  ctx.fillText('RUAS TOL JOGJA – SOLO FUNGSIONAL', -390, -52);
+
+  // Route item 1
+  const r1 = easeOutCubic((localT - 0.6) * 2.8);
+  ctx.save();
+  ctx.globalAlpha = r1;
+  drawRoundedBox(-395, -10, 790, 82, 18, 'rgba(46, 196, 182, 0.18)', '#2EC4B6', 3);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `800 31px ${FONT_HEAD}`;
+  ctx.fillText('1. Prambanan  ➔  Purwomartani', -365, 32);
+  ctx.fillStyle = '#FFD166';
+  ctx.textAlign = 'right';
+  ctx.fillText('11,48 km', 368, 32);
+  ctx.restore();
+
+  // Route item 2
+  const r2 = easeOutCubic((localT - 1.3) * 2.8);
+  ctx.save();
+  ctx.globalAlpha = r2;
+  drawRoundedBox(-395, 88, 790, 82, 18, 'rgba(255, 107, 26, 0.20)', '#FF6B1A', 3);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `800 31px ${FONT_HEAD}`;
+  ctx.textAlign = 'left';
+  ctx.fillText('2. Trihanggo  ➔  Junction Sleman', -365, 130);
+  ctx.fillStyle = '#FFD166';
+  ctx.textAlign = 'right';
+  ctx.fillText('3,25 km', 368, 130);
+  ctx.restore();
+
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, '#2EC4B6');
+  drawMasPOV(500, 1095, 1.28, t, amp, scene.pose, scene.mood);
+}
+
+function drawScene3_RekayasaKalasan(scene, t, localT, amp) {
+  drawSunsetSky(t, 'afternoon');
+  drawMerapiAndHills(1170, '#4B6387', '#334E4C');
+  drawHighwayRoad(1170, t, 'arteri');
+
+  // Animated Kalasan U-Turn Map Showcase Card!
+  const pop = easeOutCubic((localT - 0.1) * 2.5);
+  ctx.save();
+  ctx.translate(540, 585 + (1 - pop) * 40);
+  ctx.globalAlpha = pop;
+
+  drawRoundedBox(-445, -195, 890, 390, 32, 'rgba(18, 22, 42, 0.92)', '#FFB703', 5, { blur: 30, y: 14 });
+
+  // Title inside map
+  ctx.fillStyle = '#FFB703';
+  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('SKEMA U-TURN SEMENTARA • KALASAN', 0, -148);
+
+  // Horizontal Jalan Jogja-Solo arterial road inside diagram
+  drawRoundedBox(-400, -45, 800, 130, 16, '#343A4A', '#6C758F', 3);
+  // Center median with red-white water barrier blocks
+  for (let bx = -320; bx <= 180; bx += 56) {
+    ctx.fillStyle = (Math.floor((bx + 400) / 56) % 2 === 0) ? '#E63946' : '#F8F9FA';
+    roundRectPath(ctx, bx, 12, 44, 16, 4);
+    ctx.fill();
+  }
+
+  // Exit Tol branch coming from top-left
+  ctx.fillStyle = '#343A4A';
+  ctx.beginPath();
+  ctx.moveTo(-250, -118);
+  ctx.lineTo(-175, -118);
+  ctx.lineTo(-125, -45);
+  ctx.lineTo(-200, -45);
+  ctx.closePath();
+  ctx.fill();
+
+  // Landmark badges
+  drawRoundedBox(-395, -118, 170, 44, 10, '#1D4ED8');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `800 20px ${FONT_HEAD}`;
+  ctx.fillText('EXIT TOL', -310, -90);
+
+  drawRoundedBox(-80, -116, 250, 44, 10, '#0F766E');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('🏥 RS PANTI RINI', 45, -88);
+
+  drawRoundedBox(190, 102, 215, 48, 10, '#B45309');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('🏪 PASAR KALASAN', 297, 132);
+
+  // Direction labels
+  ctx.fillStyle = '#A8DADC';
+  ctx.font = `800 22px ${FONT_BODY}`;
+  ctx.textAlign = 'left';
+  ctx.fillText('◀ ARAH JOGJA', -385, 132);
+  ctx.textAlign = 'right';
+  ctx.fillText('U-TURN ↺', 360, 26);
+
+  // Animated glowing U-turn path + moving mini dot/car!
+  ctx.strokeStyle = '#FFD166';
+  ctx.lineWidth = 8;
+  ctx.setLineDash([18, 12]);
+  ctx.lineDashOffset = -t * 90;
+  ctx.beginPath();
+  ctx.moveTo(-205, -112);
+  ctx.lineTo(-160, -12);
+  ctx.lineTo(255, -12);
+  ctx.arc(255, 22, 34, -Math.PI / 2, Math.PI / 2, false);
+  ctx.lineTo(-370, 56);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Arrowhead pointing to Jogja
+  ctx.fillStyle = '#FFD166';
+  ctx.beginPath();
+  ctx.moveTo(-388, 56);
+  ctx.lineTo(-358, 40);
+  ctx.lineTo(-358, 72);
+  ctx.closePath();
+  ctx.fill();
+
+  // Animated orange traffic cones pulsing
+  for (const cx of [-130, 110, 315]) {
+    ctx.fillStyle = '#FF6B1A';
+    ctx.beginPath();
+    ctx.moveTo(cx, -48);
+    ctx.lineTo(cx - 10, -24);
+    ctx.lineTo(cx + 10, -24);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(cx - 5, -36, 10, 5);
+  }
+
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, '#FFB703');
+  drawMasPOV(500, 1095, 1.28, t, amp, scene.pose, scene.mood);
+}
+
+function drawScene4_Aturan40(scene, t, localT, amp) {
+  drawSunsetSky(t, 'day_gold');
+  drawMerapiAndHills(960, '#5E8AB4', '#3C7A57');
+
+  // Lush Javanese green rice-field terrain beside the functional toll road
+  const terrainG = ctx.createLinearGradient(0, 960, 0, H);
+  terrainG.addColorStop(0, '#3C7A57');
+  terrainG.addColorStop(0.5, '#2A5C43');
+  terrainG.addColorStop(1, '#1A3B2D');
+  ctx.fillStyle = terrainG;
+  ctx.fillRect(0, 960, W, H - 960);
+
+  // Perspective forward-scrolling toll road (POV driving view!)
+  ctx.fillStyle = '#3B4252';
+  ctx.beginPath();
+  ctx.moveTo(470, 960);
+  ctx.lineTo(610, 960);
+  ctx.lineTo(W + 180, H);
+  ctx.lineTo(-180, H);
+  ctx.closePath();
+  ctx.fill();
+
+  // Crisp concrete edge guardrails along perspective toll road
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(470, 960); ctx.lineTo(-180, H);
+  ctx.moveTo(610, 960); ctx.lineTo(W + 180, H);
+  ctx.stroke();
+
+  // Perspective scrolling center lane dashes
+  for (let i = 0; i < 8; i++) {
+    const p = ((i / 8) + (t * 0.85)) % 1;
+    const p2 = p * p; // perspective acceleration
+    const y = lerp(970, H, p2);
+    const h = lerp(10, 120, p2);
+    const w = lerp(6, 26, p2);
+    ctx.fillStyle = '#FFD166';
+    roundRectPath(ctx, 540 - w / 2, y, w, h, 4);
+    ctx.fill();
+  }
+
+  // Two crisp animated rule cards side-by-side!
+  const p1 = easeOutBack((localT - 0.15) * 2.6);
+  ctx.save();
+  ctx.translate(310, 580);
+  ctx.scale(p1, p1);
+  drawRoundedBox(-205, -175, 410, 345, 30, 'rgba(18, 22, 42, 0.90)', '#EF4444', 5, { blur: 28, y: 12 });
+
+  // Crisp Indonesian Speed Limit 40 Sign
+  const pulse = 1 + Math.sin(t * 6) * 0.04;
+  ctx.save();
+  ctx.translate(0, -45);
+  ctx.scale(pulse, pulse);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeStyle = '#DC2626';
+  ctx.lineWidth = 20;
+  ctx.beginPath();
+  ctx.arc(0, 0, 82, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#111827';
+  ctx.font = `900 74px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('40', 0, 4);
+  ctx.restore();
+
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('MAKS 40 KM/JAM', 0, 88);
+  ctx.fillStyle = '#E5E7EB';
+  ctx.font = `700 24px ${FONT_BODY}`;
+  ctx.fillText('Golongan I Non-Bus', 0, 128);
+  ctx.restore();
+
+  // Right card: Rest Area KM 19A
+  const p2 = easeOutBack((localT - 0.75) * 2.6);
+  ctx.save();
+  ctx.translate(770, 580);
+  ctx.scale(p2, p2);
+  drawRoundedBox(-205, -175, 410, 345, 30, 'rgba(18, 22, 42, 0.90)', '#2EC4B6', 5, { blur: 28, y: 12 });
+
+  // Stylized Rest Area icon badge
+  drawRoundedBox(-78, -125, 156, 156, 28, '#0D9488', '#FFFFFF', 5);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 66px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('P', -26, -54);
+  ctx.font = `900 44px ${FONT_HEAD}`;
+  ctx.fillText('☕', 34, -44);
+
+  ctx.fillStyle = '#2EC4B6';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.fillText('REST AREA', 0, 76);
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `900 38px ${FONT_HEAD}`;
+  ctx.fillText('KM 19A', 0, 124);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, '#EF4444');
+  // Mas POV driving responsibly with seatbelt & steering wheel!
+  drawMasPOV(520, 1085, 1.32, t, amp, 'drive_wheel', scene.mood);
+}
+
+function drawScene5_TipsJadwal(scene, t, localT, amp) {
+  drawSunsetSky(t, 'twilight');
+  drawMerapiAndHills(1170, '#252652', '#1A1C3C');
+
+  // Warm glowing streetlamps along rest area
+  for (const lx of [160, 920]) {
+    ctx.strokeStyle = '#4B527A';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(lx, 1180);
+    ctx.lineTo(lx, 900);
+    ctx.stroke();
+    const lg = ctx.createRadialGradient(lx, 900, 6, lx, 900, 110);
+    lg.addColorStop(0, 'rgba(255, 224, 130, 0.9)');
+    lg.addColorStop(1, 'rgba(255, 224, 130, 0)');
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.arc(lx, 900, 110, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  drawHighwayRoad(1170, t, 'tol');
+
+  // Animated 3-Item Checklist Card!
+  const cardIn = easeOutCubic((localT - 0.1) * 2.5);
+  ctx.save();
+  ctx.translate(540, 585 + (1 - cardIn) * 40);
+  ctx.globalAlpha = cardIn;
+
+  drawRoundedBox(-435, -195, 870, 385, 32, 'rgba(15, 20, 44, 0.92)', '#818CF8', 5, { blur: 32, y: 14 });
+
+  const items = [
+    { delay: 0.2, title: 'Cek Jadwal Buka di App Travoy', sub: 'Jam buka fungsional bersifat situasional' },
+    { delay: 1.2, title: 'Pantau Cuaca & Kepadatan Arus', sub: 'Ikuti rambu & arahan petugas lapangan' },
+    { delay: 2.2, title: 'Pastikan Kendaraan Prima', sub: 'Cek rem, ban, BBM & tetap sabar ya!' },
+  ];
+
+  items.forEach((it, idx) => {
+    const y = -118 + idx * 116;
+    const p = easeOutBack((localT - it.delay) * 2.8);
+    ctx.save();
+    ctx.translate(0, y);
+    ctx.scale(0.92 + 0.08 * clamp(p, 0, 1), 0.92 + 0.08 * clamp(p, 0, 1));
+    ctx.globalAlpha = clamp(p, 0, 1);
+
+    drawRoundedBox(-395, -44, 790, 92, 20, 'rgba(255,255,255,0.07)', 'rgba(255,255,255,0.16)', 2);
+
+    // Green Checkmark Circle
+    ctx.fillStyle = '#22C55E';
+    ctx.beginPath();
+    ctx.arc(-340, 2, 28, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-354, 2);
+    ctx.lineTo(-343, 13);
+    ctx.lineTo(-324, -10);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `800 31px ${FONT_HEAD}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(it.title, -292, -11);
+
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = `600 23px ${FONT_BODY}`;
+    ctx.fillText(it.sub, -292, 23);
+
+    ctx.restore();
+  });
+
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, '#818CF8');
+  drawMasPOV(500, 1095, 1.28, t, amp, scene.pose, scene.mood);
+}
+
+function drawScene6_OutroCTA(scene, t, localT, amp) {
+  drawSunsetSky(t, 'sunset');
+  drawMerapiAndHills(1160, '#5A2D54', '#382043');
+  drawCandiPrambanan(540, 1145, 1.38, '#231536');
+  drawPalmTree(105, 1170, 220, 28, '#1B122C');
+  drawPalmTree(975, 1175, 240, -32, '#1B122C');
+  drawHighwayRoad(1170, t, 'arteri');
+
+  // Interactive Poll VS Card
+  const pop = easeOutBack((localT - 0.15) * 2.5);
+  ctx.save();
+  ctx.translate(540, 565);
+  ctx.scale(pop, pop);
+
+  drawRoundedBox(-435, -170, 870, 340, 32, 'rgba(18, 22, 44, 0.90)', '#FFD166', 5, { blur: 32, y: 14 });
+
+  // Left option
+  drawRoundedBox(-395, -130, 355, 155, 22, 'rgba(46, 196, 182, 0.22)', '#2EC4B6', 4);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 34px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('🛣️ TIM TOL', -218, -68);
+  ctx.fillStyle = '#2EC4B6';
+  ctx.font = `800 26px ${FONT_BODY}`;
+  ctx.fillText('Cepat & Bebas Macet', -218, -18);
+
+  // VS Circle
+  ctx.fillStyle = '#FF6B1A';
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.arc(0, -52, 42, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.fillText('VS', 0, -49);
+
+  // Right option
+  drawRoundedBox(40, -130, 355, 155, 22, 'rgba(255, 107, 26, 0.22)', '#FF6B1A', 4);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 34px ${FONT_HEAD}`;
+  ctx.fillText('🛵 TIM ARTERI', 218, -68);
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `800 26px ${FONT_BODY}`;
+  ctx.fillText('Sambil Kulineran!', 218, -18);
+
+  // Animated pulsing Follow CTA pill
+  const ctaPulse = 1 + Math.sin(t * 7) * 0.03;
+  ctx.save();
+  ctx.translate(0, 96);
+  ctx.scale(ctaPulse, ctaPulse);
+  drawRoundedBox(-340, -42, 680, 84, 42, '#FF6B1A', '#FFFFFF', 4);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.fillText('➕ FOLLOW @pov_jogja_solo', 0, 3);
+  ctx.restore();
+
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, '#FFD166');
+  drawMasPOV(520, 1090, 1.30, t, amp, scene.pose, scene.mood);
+}
+
+// =========================================================================
+// TIKTOK OVERLAYS: TOP BRANDING + KARAOKE SUBTITLES + PROGRESS BAR
+// =========================================================================
+
+function drawTopBranding(account, badge, globalProgress) {
+  // Subtle top progress bar (safely below status bar at y=108)
+  drawRoundedBox(70, 108, W - 140, 10, 5, 'rgba(255,255,255,0.22)');
+  drawRoundedBox(70, 108, Math.max(12, (W - 140) * clamp(globalProgress, 0, 1)), 10, 5, '#FFD166');
+
+  // Auto-measured compact signature pill badge matching @pov_jogja_solo avatar orange!
+  const label = `${account}  •  ${badge}`;
+  ctx.font = `900 25px ${FONT_HEAD}`;
+  const textW = ctx.measureText(label).width;
+  const pillW = Math.min(820, textW + 104);
+  const pillX = (W - pillW) / 2;
+
+  drawRoundedBox(pillX, 134, pillW, 58, 29, 'rgba(18, 22, 44, 0.82)', '#FF8C32', 3);
+  // Sunset dot icon
+  const dotX = pillX + 34;
+  ctx.fillStyle = '#FF6B1A';
+  ctx.beginPath();
+  ctx.arc(dotX, 163, 14, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#FFD166';
+  ctx.beginPath();
+  ctx.arc(dotX, 163, 7, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 25px ${FONT_HEAD}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, dotX + 26, 164);
+}
+
+function drawKaraokeSubtitles(captionChunk, currentTimeMs) {
+  if (!captionChunk || !captionChunk.words || captionChunk.words.length === 0) return;
+
+  // TikTok Safe Zone: y=1445 (above bottom TikTok UI), centered at x=495 (clear of right icons!)
+  const words = captionChunk.words;
+  const fontSize = 52;
+  ctx.font = `900 ${fontSize}px ${FONT_HEAD}`;
+
+  // Wrap into max 2 lines within maxW = 780px with generous word spacing
+  const maxW = 780;
+  const spaceW = 28;
+  const lines = [[]];
+  let lineW = 0;
+
+  for (const wObj of words) {
+    const label = wObj.text.toUpperCase();
+    const mw = ctx.measureText(label).width;
+    if (lines[lines.length - 1].length > 0 && lineW + spaceW + mw > maxW) {
+      lines.push([{ ...wObj, label, w: mw }]);
+      lineW = mw;
+    } else {
+      lines[lines.length - 1].push({ ...wObj, label, w: mw });
+      lineW += (lines[lines.length - 1].length > 1 ? spaceW : 0) + mw;
+    }
+  }
+
+  const lineH = 74;
+  const boxH = lines.length * lineH + 38;
+  const maxLineW = Math.max(...lines.map(ln => ln.reduce((s, x) => s + x.w, 0) + Math.max(0, ln.length - 1) * spaceW));
+  const boxW = Math.min(860, maxLineW + 78);
+  const centerX = 495;
+  const centerY = 1445;
+
+  // Clean dark translucent rounded pill for effortless readability
+  drawRoundedBox(centerX - boxW / 2, centerY - boxH / 2, boxW, boxH, 26, 'rgba(12, 15, 32, 0.80)', 'rgba(255, 209, 102, 0.48)', 3, { blur: 20, y: 8 });
+
+  lines.forEach((ln, li) => {
+    const totalW = ln.reduce((s, x) => s + x.w, 0) + Math.max(0, ln.length - 1) * spaceW;
+    let curX = centerX - totalW / 2;
+    const ly = centerY - ((lines.length - 1) * lineH) / 2 + li * lineH + 4;
+
+    for (const item of ln) {
+      const isActive = currentTimeMs >= item.start_ms && currentTimeMs <= item.end_ms + 80;
+      const isSpoken = currentTimeMs > item.end_ms + 80;
+
+      ctx.save();
+      ctx.translate(curX + item.w / 2, ly);
+      if (isActive) ctx.scale(1.06, 1.06);
+
+      ctx.font = `900 ${fontSize}px ${FONT_HEAD}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Thick dark outline
+      ctx.lineWidth = 10;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#0D0F1E';
+      ctx.strokeText(item.label, 0, 0);
+
+      // Active word pops in bright Sunset Gold!
+      ctx.fillStyle = isActive ? '#FFD166' : (isSpoken ? '#FFFFFF' : '#E2E8F0');
+      ctx.fillText(item.label, 0, 0);
+      ctx.restore();
+
+      curX += item.w + spaceW;
+    }
+  });
+}
+
+function drawFloatingParticles(t) {
+  ctx.save();
+  for (let i = 0; i < 16; i++) {
+    const px = ((i * 193 + t * (14 + (i % 4) * 6)) % W);
+    const py = ((i * 271 - t * (18 + (i % 3) * 8)) % H + H) % H;
+    const r = 3 + (i % 4) * 2;
+    const alpha = 0.14 + 0.14 * Math.sin(t * 2 + i);
+    ctx.fillStyle = `rgba(255, 232, 165, ${alpha})`;
+    ctx.beginPath();
+    ctx.arc(px, py, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+// =========================================================================
+// DATA-DRIVEN REUSABLE SCENE RENDERERS FOR DAILY EPISODES (EP 2..N)
+// =========================================================================
+
+function drawDynamicHookBanner(scene, t, localT, amp) {
+  const sky = scene.sky || 'sunset';
+  drawSunsetSky(t, sky);
+  drawMerapiAndHills(1160, sky === 'day_gold' ? '#5E8AB4' : '#5A2D54', sky === 'day_gold' ? '#396E5B' : '#382043');
+  drawCandiPrambanan(540, 1145, 1.35, sky === 'day_gold' ? '#2A4E4B' : '#231536');
+  drawPalmTree(105, 1170, 220, 28, '#1B122C');
+  drawPalmTree(975, 1175, 240, -32, '#1B122C');
+  drawHighwayRoad(1170, t, scene.roadStyle || 'arteri');
+
+  const c1x = ((t * 195 + 100) % (W + 260)) - 130;
+  const c2x = W + 130 - ((t * 165 + 420) % (W + 260));
+  drawStylizedCar(c1x, 1255, 0.90, '#FFFFFF', 1, t);
+  drawStylizedCar(c2x, 1345, 0.84, '#FF6B1A', -1, t);
+
+  const signPop = easeOutBack((localT - 0.12) * 2.5);
+  ctx.save();
+  ctx.translate(540, 520);
+  ctx.scale(signPop, signPop);
+  const bg = scene.signBg || '#0D6E48';
+  drawRoundedBox(-370, -90, 740, 180, 24, bg, '#FFFFFF', 7, { blur: 26, y: 12 });
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 38px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(scene.signTop || '◀ YOGYAKARTA  |  SOLO ▶', 0, -24);
+  ctx.fillStyle = '#FFE066';
+  ctx.font = `800 28px ${FONT_BODY}`;
+  ctx.fillText(scene.signBottom || 'INFO JALAN JOGJA – SOLO', 0, 38);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#FF6B1A');
+  drawMasPOV(520, 1085, 1.32, t, amp, scene.pose || 'wave', scene.mood || 'excited');
+}
+
+function drawDynamicFactCards(scene, t, localT, amp) {
+  const sky = scene.sky || 'day_gold';
+  drawSunsetSky(t, sky);
+  drawMerapiAndHills(1160, '#5E8AB4', '#396E5B');
+  drawCandiPrambanan(860, 1140, 0.85, '#2A4E4B');
+  drawHighwayRoad(1160, t, scene.roadStyle || 'tol');
+
+  for (let i = 0; i < 3; i++) {
+    const cx = ((t * (215 + i * 25) + i * 380) % (W + 280)) - 140;
+    const cols = ['#FFFFFF', '#4CC9F0', '#FFD166'];
+    drawStylizedCar(cx, 1240 + (i % 2) * 85, 0.85, cols[i], 1, t);
+  }
+
+  const cardPop = easeOutCubic((localT - 0.1) * 2.5);
+  const accent = scene.accent || '#2EC4B6';
+  ctx.save();
+  ctx.translate(540, 585 + (1 - cardPop) * 45);
+  ctx.globalAlpha = cardPop;
+
+  drawRoundedBox(-440, -195, 880, 385, 32, 'rgba(15, 25, 48, 0.90)', accent, 5, { blur: 32, y: 14 });
+
+  if (scene.stampText) {
+    const stampScale = easeOutBack((localT - 0.3) * 3.0);
+    ctx.save();
+    ctx.translate(250, -145);
+    ctx.rotate(0.07);
+    ctx.scale(stampScale, stampScale);
+    drawRoundedBox(-165, -40, 330, 80, 18, scene.stampColor || '#16A34A', '#FFFFFF', 5);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 30px ${FONT_HEAD}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(scene.stampText, 0, 2);
+    ctx.restore();
+  }
+
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `900 62px ${FONT_HEAD}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(scene.bigStat || '', -390, -110);
+
+  ctx.fillStyle = '#A8DADC';
+  ctx.font = `700 26px ${FONT_BODY}`;
+  ctx.fillText(scene.statLabel || '', -390, -52);
+
+  const rows = scene.rows || [];
+  rows.slice(0, 2).forEach((row, idx) => {
+    const ry = -10 + idx * 98;
+    const rp = easeOutCubic((localT - (0.5 + idx * 0.65)) * 2.8);
+    const rc = idx === 0 ? '#2EC4B6' : '#FF6B1A';
+    const rbg = idx === 0 ? 'rgba(46, 196, 182, 0.18)' : 'rgba(255, 107, 26, 0.20)';
+    ctx.save();
+    ctx.globalAlpha = rp;
+    drawRoundedBox(-395, ry, 790, 82, 18, rbg, rc, 3);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `800 29px ${FONT_HEAD}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(row.left || '', -368, ry + 42);
+    ctx.fillStyle = '#FFD166';
+    ctx.textAlign = 'right';
+    ctx.fillText(row.right || '', 368, ry + 42);
+    ctx.restore();
+  });
+
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, accent);
+  drawMasPOV(500, 1095, 1.28, t, amp, scene.pose || 'point_up', scene.mood || 'happy');
+}
+
+function drawDynamicDualCards(scene, t, localT, amp) {
+  const sky = scene.sky || 'day_gold';
+  drawSunsetSky(t, sky);
+  drawMerapiAndHills(960, '#5E8AB4', '#3C7A57');
+
+  const terrainG = ctx.createLinearGradient(0, 960, 0, H);
+  terrainG.addColorStop(0, '#3C7A57');
+  terrainG.addColorStop(0.5, '#2A5C43');
+  terrainG.addColorStop(1, '#1A3B2D');
+  ctx.fillStyle = terrainG;
+  ctx.fillRect(0, 960, W, H - 960);
+
+  ctx.fillStyle = '#3B4252';
+  ctx.beginPath();
+  ctx.moveTo(470, 960);
+  ctx.lineTo(610, 960);
+  ctx.lineTo(W + 180, H);
+  ctx.lineTo(-180, H);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(470, 960); ctx.lineTo(-180, H);
+  ctx.moveTo(610, 960); ctx.lineTo(W + 180, H);
+  ctx.stroke();
+
+  for (let i = 0; i < 8; i++) {
+    const p = ((i / 8) + (t * 0.85)) % 1;
+    const p2 = p * p;
+    const y = lerp(970, H, p2);
+    const h = lerp(10, 120, p2);
+    const w = lerp(6, 26, p2);
+    ctx.fillStyle = '#FFD166';
+    roundRectPath(ctx, 540 - w / 2, y, w, h, 4);
+    ctx.fill();
+  }
+
+  const cards = scene.cards || [];
+  cards.slice(0, 2).forEach((card, idx) => {
+    const cx = idx === 0 ? 310 : 770;
+    const p = easeOutBack((localT - (0.15 + idx * 0.55)) * 2.6);
+    const border = card.color || (idx === 0 ? '#EF4444' : '#2EC4B6');
+    ctx.save();
+    ctx.translate(cx, 580);
+    ctx.scale(p, p);
+    drawRoundedBox(-205, -175, 410, 345, 30, 'rgba(18, 22, 42, 0.91)', border, 5, { blur: 28, y: 12 });
+
+    const pulse = 1 + Math.sin(t * 5.5 + idx) * 0.04;
+    ctx.save();
+    ctx.translate(0, -48);
+    ctx.scale(pulse, pulse);
+    drawRoundedBox(-78, -78, 156, 156, 30, border, '#FFFFFF', 5);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 62px ${FONT_HEAD}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(card.icon || '★', 0, 4);
+    ctx.restore();
+
+    ctx.fillStyle = '#FFD166';
+    ctx.font = `900 28px ${FONT_HEAD}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(card.title || '', 0, 82);
+    ctx.fillStyle = '#E5E7EB';
+    ctx.font = `700 22px ${FONT_BODY}`;
+    ctx.fillText(card.sub || '', 0, 122);
+    ctx.restore();
+  });
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#EF4444');
+  drawMasPOV(520, 1085, 1.32, t, amp, scene.pose || 'drive_wheel', scene.mood || 'focused');
+}
+
+function drawDynamicChecklist(scene, t, localT, amp) {
+  const sky = scene.sky || 'twilight';
+  drawSunsetSky(t, sky);
+  drawMerapiAndHills(1170, sky === 'twilight' ? '#252652' : '#4B6387', sky === 'twilight' ? '#1A1C3C' : '#334E4C');
+
+  if (sky === 'twilight') {
+    for (const lx of [160, 920]) {
+      ctx.strokeStyle = '#4B527A';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(lx, 1180); ctx.lineTo(lx, 900);
+      ctx.stroke();
+      const lg = ctx.createRadialGradient(lx, 900, 6, lx, 900, 110);
+      lg.addColorStop(0, 'rgba(255, 224, 130, 0.9)');
+      lg.addColorStop(1, 'rgba(255, 224, 130, 0)');
+      ctx.fillStyle = lg;
+      ctx.beginPath();
+      ctx.arc(lx, 900, 110, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  drawHighwayRoad(1170, t, scene.roadStyle || 'arteri');
+
+  const cardIn = easeOutCubic((localT - 0.1) * 2.5);
+  const accent = scene.accent || '#818CF8';
+  ctx.save();
+  ctx.translate(540, 585 + (1 - cardIn) * 40);
+  ctx.globalAlpha = cardIn;
+
+  drawRoundedBox(-435, -195, 870, 385, 32, 'rgba(15, 20, 44, 0.92)', accent, 5, { blur: 32, y: 14 });
+
+  const items = scene.items || [];
+  items.slice(0, 3).forEach((it, idx) => {
+    const y = -118 + idx * 116;
+    const p = easeOutBack((localT - (0.18 + idx * 0.85)) * 2.8);
+    ctx.save();
+    ctx.translate(0, y);
+    ctx.scale(0.92 + 0.08 * clamp(p, 0, 1), 0.92 + 0.08 * clamp(p, 0, 1));
+    ctx.globalAlpha = clamp(p, 0, 1);
+
+    drawRoundedBox(-395, -44, 790, 92, 20, 'rgba(255,255,255,0.07)', 'rgba(255,255,255,0.16)', 2);
+
+    ctx.fillStyle = it.badgeColor || '#22C55E';
+    ctx.beginPath();
+    ctx.arc(-340, 2, 28, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 28px ${FONT_HEAD}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(it.badge || String(idx + 1), -340, 3);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `800 29px ${FONT_HEAD}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(it.title || '', -292, -11);
+
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = `600 22px ${FONT_BODY}`;
+    ctx.fillText(it.sub || '', -292, 23);
+
+    ctx.restore();
+  });
+
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, accent);
+  drawMasPOV(500, 1095, 1.28, t, amp, scene.pose || 'hold_phone', scene.mood || 'cheerful');
+}
+
+function drawDynamicPollOutro(scene, t, localT, amp) {
+  drawSunsetSky(t, 'sunset');
+  drawMerapiAndHills(1160, '#5A2D54', '#382043');
+  drawCandiPrambanan(540, 1145, 1.38, '#231536');
+  drawPalmTree(105, 1170, 220, 28, '#1B122C');
+  drawPalmTree(975, 1175, 240, -32, '#1B122C');
+  drawHighwayRoad(1170, t, 'arteri');
+
+  const pop = easeOutBack((localT - 0.15) * 2.5);
+  ctx.save();
+  ctx.translate(540, 565);
+  ctx.scale(pop, pop);
+
+  drawRoundedBox(-435, -170, 870, 340, 32, 'rgba(18, 22, 44, 0.90)', '#FFD166', 5, { blur: 32, y: 14 });
+
+  drawRoundedBox(-395, -130, 355, 155, 22, 'rgba(46, 196, 182, 0.22)', '#2EC4B6', 4);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(scene.leftTitle || 'PILIHAN A', -218, -68);
+  ctx.fillStyle = '#2EC4B6';
+  ctx.font = `800 23px ${FONT_BODY}`;
+  ctx.fillText(scene.leftSub || '', -218, -18);
+
+  ctx.fillStyle = '#FF6B1A';
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.arc(0, -52, 42, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.fillText('VS', 0, -49);
+
+  drawRoundedBox(40, -130, 355, 155, 22, 'rgba(255, 107, 26, 0.22)', '#FF6B1A', 4);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.fillText(scene.rightTitle || 'PILIHAN B', 218, -68);
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `800 23px ${FONT_BODY}`;
+  ctx.fillText(scene.rightSub || '', 218, -18);
+
+  const ctaPulse = 1 + Math.sin(t * 7) * 0.03;
+  ctx.save();
+  ctx.translate(0, 96);
+  ctx.scale(ctaPulse, ctaPulse);
+  drawRoundedBox(-340, -42, 680, 84, 42, '#FF6B1A', '#FFFFFF', 4);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.fillText('➕ FOLLOW @pov_jogja_solo', 0, 3);
+  ctx.restore();
+
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, '#FFD166');
+  drawMasPOV(520, 1090, 1.30, t, amp, scene.pose || 'thumbs_up', scene.mood || 'excited');
+}
+
+function drawWrongWayDiagram(scene, t, localT, amp) {
+  drawSunsetSky(t, 'afternoon');
+  drawMerapiAndHills(1170, '#4B6387', '#334E4C');
+  drawHighwayRoad(1170, t, 'arteri');
+
+  const pop = easeOutCubic((localT - 0.1) * 2.5);
+  ctx.save();
+  ctx.translate(540, 585 + (1 - pop) * 40);
+  ctx.globalAlpha = pop;
+
+  drawRoundedBox(-445, -195, 890, 390, 32, 'rgba(18, 22, 42, 0.93)', '#EF4444', 5, { blur: 30, y: 14 });
+  ctx.fillStyle = '#F87171';
+  ctx.font = `900 29px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('⚠️ ILUSTRASI KM 26 CEPER, KLATEN (JALUR JOGJA–SOLO)', 0, -148);
+
+  // Wide two-lane divided road
+  drawRoundedBox(-400, -78, 800, 175, 16, '#343A4A', '#6C758F', 3);
+  // Center divider
+  drawRoundedBox(-400, 2, 800, 16, 4, '#94A3B8');
+
+  // Top lane: normal fast traffic heading WEST (to Jogja)
+  ctx.fillStyle = '#22C55E';
+  ctx.font = `800 22px ${FONT_BODY}`;
+  ctx.textAlign = 'left';
+  ctx.fillText('◀ ARUS BENAR ARAH JOGJA (CEPAT)', -375, -50);
+
+  // Animated oncoming cars moving left in top lane
+  const cx1 = 300 - ((t * 170) % 620);
+  drawRoundedBox(cx1, -30, 86, 26, 8, '#38BDF8', '#FFFFFF', 2);
+
+  // Wrong-way red flashing arrow moving RIGHT in the top lane!
+  const warnAlpha = 0.55 + 0.45 * Math.abs(Math.sin(t * 8));
+  ctx.strokeStyle = `rgba(239, 68, 68, ${warnAlpha})`;
+  ctx.lineWidth = 8;
+  ctx.setLineDash([16, 10]);
+  ctx.lineDashOffset = -t * 100;
+  ctx.beginPath();
+  ctx.moveTo(-340, -14);
+  ctx.lineTo(140, -14);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Flashing red danger badge
+  drawRoundedBox(-220, 40, 440, 44, 12, '#DC2626', '#FFFFFF', 3);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 23px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('🚫 LAWAN ARAH = BAHAYA & TILANG!', 0, 64);
+
+  ctx.fillStyle = '#CBD5E1';
+  ctx.font = `700 22px ${FONT_BODY}`;
+  ctx.fillText('Lajur arah Solo ada di sisi selatan (bawah) ▶', 0, 142);
+
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, '#EF4444');
+  drawMasPOV(500, 1095, 1.28, t, amp, scene.pose || 'caution', scene.mood || 'warning');
+}
+
+function drawTollExitsMap(scene, t, localT, amp) {
+  drawSunsetSky(t, 'day_gold');
+  drawMerapiAndHills(1160, '#5E8AB4', '#396E5B');
+  drawHighwayRoad(1160, t, 'tol');
+
+  const pop = easeOutCubic((localT - 0.1) * 2.5);
+  ctx.save();
+  ctx.translate(540, 585 + (1 - pop) * 40);
+  ctx.globalAlpha = pop;
+
+  drawRoundedBox(-445, -195, 890, 390, 32, 'rgba(15, 23, 46, 0.93)', '#38BDF8', 5, { blur: 30, y: 14 });
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = `900 29px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('🗺️ URUTAN GERBANG TOL JOGJA – SOLO (TIMUR ➔ BARAT)', 0, -146);
+
+  // Glowing horizontal highway route line
+  ctx.strokeStyle = '#FFD166';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(-360, -20);
+  ctx.lineTo(360, -20);
+  ctx.stroke();
+
+  const stops = [
+    { name: 'Kartasura', tag: 'Solo', x: -360, c: '#22C55E' },
+    { name: 'Banyudono', tag: 'Boyolali', x: -216, c: '#22C55E' },
+    { name: 'Polanharjo', tag: 'Umbul', x: -72, c: '#22C55E' },
+    { name: 'Klaten', tag: 'Kota', x: 72, c: '#22C55E' },
+    { name: 'Prambanan', tag: 'Candi', x: 216, c: '#22C55E' },
+    { name: 'Purwomartani', tag: 'Nataru*', x: 360, c: '#FF6B1A' },
+  ];
+
+  stops.forEach((st, idx) => {
+    const p = easeOutBack((localT - idx * 0.25) * 3.0);
+    ctx.save();
+    ctx.translate(st.x, -20);
+    ctx.scale(clamp(p, 0, 1.1), clamp(p, 0, 1.1));
+    ctx.fillStyle = st.c;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(0, 0, 18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    const up = idx % 2 === 0;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `800 21px ${FONT_HEAD}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(st.name, 0, up ? -44 : 44);
+    ctx.fillStyle = '#FFD166';
+    ctx.font = `700 18px ${FONT_BODY}`;
+    ctx.fillText(st.tag, 0, up ? -68 : 68);
+    ctx.restore();
+  });
+
+  drawRoundedBox(-395, 102, 790, 62, 16, 'rgba(56, 189, 248, 0.16)', '#38BDF8', 2);
+  ctx.fillStyle = '#E0F2FE';
+  ctx.font = `800 24px ${FONT_BODY}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('⏱️ Waktu tempuh Solo–Prambanan jadi cuma ±30–45 menit!', 0, 134);
+
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, '#38BDF8');
+  drawMasPOV(500, 1095, 1.28, t, amp, scene.pose || 'point_up', scene.mood || 'happy');
+}
+
+// =========================================================================
+// MAIN FRAME RENDER ENTRYPOINT (CALLED BY PYTHON PLAYWRIGHT ENGINE)
+// =========================================================================
+
+window.renderFrame = function(state) {
+  const { t, totalDuration, scene, sceneLocalT, sceneIndex, amp, account, badge, captionChunk, currentTimeMs } = state;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Dispatch to scene renderer
+  switch (scene.type) {
+    case 'prambanan_sunset_hook':
+      drawScene1_PrambananHook(scene, t, sceneLocalT, amp);
+      break;
+    case 'tol_gratis_nataru':
+      drawScene2_TolGratis(scene, t, sceneLocalT, amp);
+      break;
+    case 'rekayasa_kalasan':
+      drawScene3_RekayasaKalasan(scene, t, sceneLocalT, amp);
+      break;
+    case 'aturan_40_rest_area':
+      drawScene4_Aturan40(scene, t, sceneLocalT, amp);
+      break;
+    case 'tips_cek_jadwal':
+      drawScene5_TipsJadwal(scene, t, sceneLocalT, amp);
+      break;
+    case 'outro_cta':
+      drawScene6_OutroCTA(scene, t, sceneLocalT, amp);
+      break;
+    case 'hook_banner':
+      drawDynamicHookBanner(scene, t, sceneLocalT, amp);
+      break;
+    case 'fact_cards':
+      drawDynamicFactCards(scene, t, sceneLocalT, amp);
+      break;
+    case 'dual_cards':
+      drawDynamicDualCards(scene, t, sceneLocalT, amp);
+      break;
+    case 'checklist_cards':
+      drawDynamicChecklist(scene, t, sceneLocalT, amp);
+      break;
+    case 'poll_outro':
+      drawDynamicPollOutro(scene, t, sceneLocalT, amp);
+      break;
+    case 'wrong_way_diagram':
+      drawWrongWayDiagram(scene, t, sceneLocalT, amp);
+      break;
+    case 'toll_exits_map':
+      drawTollExitsMap(scene, t, sceneLocalT, amp);
+      break;
+    default:
+      drawDynamicHookBanner(scene, t, sceneLocalT, amp);
+      break;
+  }
+
+  drawFloatingParticles(t);
+  drawTopBranding(account, badge, t / Math.max(0.1, totalDuration));
+  drawKaraokeSubtitles(captionChunk, currentTimeMs);
+
+  // Smooth soft fade-in transition at start of each scene (0.22s)
+  if (sceneLocalT < 0.22 && sceneIndex > 0) {
+    const fade = 1 - (sceneLocalT / 0.22);
+    ctx.fillStyle = `rgba(255, 140, 50, ${fade * 0.28})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+  // Gentle fade-in at video start & fade-out at very end
+  if (t < 0.25) {
+    ctx.fillStyle = `rgba(12, 14, 28, ${1 - t / 0.25})`;
+    ctx.fillRect(0, 0, W, H);
+  } else if (totalDuration - t < 0.35) {
+    ctx.fillStyle = `rgba(12, 14, 28, ${1 - (totalDuration - t) / 0.35})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+};
+</script>
+</body>
+</html>

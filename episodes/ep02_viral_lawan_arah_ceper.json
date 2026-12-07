@@ -1,0 +1,84 @@
+{
+  "episode_id": "ep02_viral_lawan_arah_ceper",
+  "episode_number": 2,
+  "date": "2026-12-09",
+  "schedule_wib": "Rabu, 9 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "VIRAL JOGJA - SOLO",
+  "title": "Viral Pemotor Lawan Arah di Jalan Jogja-Solo Km 26 Ceper Klaten",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+10%",
+  "voice_pitch": "+2Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#EF4444",
+      "signBg": "#B91C1C",
+      "signTop": "⚠️ VIRAL KM 26 CEPER, KLATEN",
+      "signBottom": "JALAN JOGJA – SOLO RAMAI DIBAHAS!",
+      "headline": "PADAHAL JALANNYA LEBAR!",
+      "subheadline": "Aksi Lawan Arah Viral di Ceper Klaten",
+      "narration": "Pernah lihat yang nekat lawan arah di jalur cepat Jogja Solo? Baru saja viral banget kejadian di Kilometer 26 Ceper Klaten, dan akhirnya langsung ditilang polisi!"
+    },
+    {
+      "id": "s2",
+      "type": "wrong_way_diagram",
+      "pose": "caution",
+      "mood": "warning",
+      "headline": "KRONOLOGI DI DESA JAMBU KULON",
+      "subheadline": "Melaju ke Timur di Lajur Arah Jogja",
+      "narration": "Di video yang viral itu, seorang emak emak naik motor matik bawa tas belanja nekat melaju ke arah timur di tepi lajur kendaraan yang sedang melaju kencang ke arah Jogja."
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#F59E0B",
+      "headline": "KENAPA SANGAT BERBAHAYA?",
+      "subheadline": "Jalur Arteri Jogja–Solo Padat Bus & Truk",
+      "cards": [
+        { "icon": "🚛", "title": "JALUR CEPAT", "sub": "Banyak Bus & Truk Besar", "color": "#EF4444" },
+        { "icon": "🚨", "title": "LANGSUNG TILANG", "sub": "Ditindak Satlantas Klaten", "color": "#F59E0B" }
+      ],
+      "narration": "Padahal ruas Jalan Jogja Solo ini terkenal jadi jalur cepat bus antar kota dan truk besar! Untungnya tidak terjadi kecelakaan, dan pengendara tersebut langsung ditindak tilang supaya jadi pelajaran."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#22C55E",
+      "headline": "INGAT 3 ATURAN AMAN INI!",
+      "subheadline": "Biar Selamat Sampai Rumah, Dab!",
+      "items": [
+        { "badge": "1", "badgeColor": "#22C55E", "title": "Jangan Malas Putar Balik", "sub": "Mutar sedikit jauh lebih aman daripada lawan arus" },
+        { "badge": "2", "badgeColor": "#3B82F6", "title": "Pakai Lajur Kiri dengan Benar", "sub": "Selalu ikuti arah arus & marka jalan arteri" },
+        { "badge": "3", "badgeColor": "#F59E0B", "title": "Waspada di Titik U-Turn Ceper", "sub": "Kurangi kecepatan saat mendekati bukaan median" }
+      ],
+      "narration": "Buat kita semua yang sering lewat jalur Jogja Solo, jangan pernah malas cari putar balik resmi ya! Lebih baik mutar beberapa ratus meter daripada mempertaruhkan nyawa."
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "PERNAH KETEMU DI JALAN?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "😱 SERING BANGET",
+      "leftSub": "Bikin Jantungan!",
+      "rightTitle": "🙏 ALHAMDULILLAH",
+      "rightSub": "Belum Pernah Ketemu",
+      "narration": "Kamu sendiri sering ketemu pengendara nekat lawan arah di Jalan Jogja Solo nggak? Cerita di kolom komentar, dan follow POV Jogja Solo buat update harian!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Padahal Jalan Jogja–Solo udah lebar, kok masih ada yang nekat lawan arah di Km 26 Ceper Klaten?! 😱🛵",
+    "body": "Belajar dari kejadian viral akhir November kemarin di ruas Desa Jambu Kulon, Ceper, Klaten (Jl. Solo–Jogja Km 26), pengendara motor yang melawan arus akhirnya sudah ditindak tilang oleh polisi.\n\nRuas arteri Jogja–Solo ini ramai banget sama bus & truk besar yang melaju kencang. Jangan sampai cuma gara-gara malas mutar balik, keselamatan sendiri dan orang lain jadi taruhannya ya, dab!\n\nKamu paling sering lihat aksi lawan arah di titik mana sepanjang Jalan Jogja–Solo? Tulis di komentar! 👇",
+    "hashtags": "#povjogjasolo #jalanjogjasolo #klaten #ceperklaten #infoklaten #infojogja #infosolo #lalulintas #edukasilalin #viraljogja #viralklaten #fypjogja #fypsolo",
+    "pinned_comment": "Jujur, sepanjang Jogja–Solo titik mana yang menurutmu paling sering bikin deg-degan pas nyetir? Tulis di bawah ya! 👇"
+  }
+}

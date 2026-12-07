@@ -1,0 +1,94 @@
+{
+  "episode_id": "ep06_titik_macet_jam_berangkat",
+  "episode_number": 6,
+  "date": "2026-12-13",
+  "schedule_wib": "Minggu, 13 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "TIPS ANTI MACET",
+  "title": "4 Titik Langganan Padat Jalan Jogja-Solo & Jam Terbaik Berangkat Liburan",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+10%",
+  "voice_pitch": "+2Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#F59E0B",
+      "signBg": "#B45309",
+      "signTop": "🚦 TIPS ANTI MACET JOGJA – SOLO",
+      "signBottom": "CATAT 4 TITIK PADAT & JAM AMAN!",
+      "headline": "MALES KEJEBAK MACET?",
+      "subheadline": "Strategi Jam Berangkat Jalur Jogja–Solo",
+      "narration": "Mau jalan jalan antara Jogja dan Solo pas akhir pekan atau libur panjang, tapi paling malas kejebak macet? Catat 4 titik langganan padat dan jam berangkat paling aman ini!"
+    },
+    {
+      "id": "s2",
+      "type": "checklist_cards",
+      "pose": "caution",
+      "mood": "warning",
+      "sky": "afternoon",
+      "accent": "#EF4444",
+      "headline": "TITIK LANGGANAN PADAT ARTERI",
+      "subheadline": "Siap-Siap Melambat di Ruas Ini",
+      "items": [
+        { "badge": "1", "badgeColor": "#EF4444", "title": "Simpang Prambanan & Pasar Kalasan", "sub": "Pertemuan wisata, pasar pagi & akses keluar tol" },
+        { "badge": "2", "badgeColor": "#F59E0B", "title": "Bangjo Kota Klaten & Ceper–Delanggu", "sub": "Lampu merah berurutan & aktivitas pasar warga" },
+        { "badge": "3", "badgeColor": "#3B82F6", "title": "Simpang Kartasura (Solo Barat)", "sub": "Titik temu arus Semarang, Solo & Yogyakarta" }
+      ],
+      "narration": "Titik yang paling sering merayap yaitu sekitar Pasar Kalasan dan Simpang Prambanan, lalu deretan lampu merah Kota Klaten sampai Ceper Delanggu, serta pertemuan arus besar di Simpang Kartasura!"
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#22C55E",
+      "headline": "JAM BERANGKAT PALING LANCAR",
+      "subheadline": "Pilih Waktu Ini Biar Perjalanan Adem!",
+      "cards": [
+        { "icon": "🌅", "title": "05.30 – 07.00", "sub": "Pagi Adem & Masih Lengang", "color": "#22C55E" },
+        { "icon": "🌙", "title": "DI ATAS 20.00", "sub": "Arus Wisata Sudah Turun", "color": "#6366F1" }
+      ],
+      "narration": "Kalau mau super lancar lewat jalur arteri, berangkatlah pagi antara setengah enam sampai jam tujuh pagi, atau malam di atas jam delapan saat kepadatan wisatawan sudah turun!"
+    },
+    {
+      "id": "s4",
+      "type": "fact_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#EF4444",
+      "headline": "JAM YANG SEBAIKNYA DIHINDARI",
+      "subheadline": "Puncak Kepadatan Akhir Pekan & Liburan",
+      "bigStat": "15–18 WIB",
+      "statLabel": "JAM PALING PADAT JALUR JOGJA – SOLO",
+      "stampText": "RAWAN PADAT!",
+      "stampColor": "#DC2626",
+      "rows": [
+        { "left": "Puncak Pagi Wisata", "right": "09.00 – 11.30 WIB" },
+        { "left": "Puncak Sore / Pulang", "right": "15.30 – 18.30 WIB" }
+      ],
+      "narration": "Sebaliknya, jam sembilan sampai setengah dua belas siang serta setengah empat sampai setengah tujuh sore biasanya puncak kepadatan. Kalau terpaksa lewat jam itu, pertimbangkan lewat Tol Jogja Solo!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "TIM BERANGKAT KAPAN NIH?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "🌅 TIM SUBUH / PAGI",
+      "leftSub": "Udara Segar & Bebas Macet",
+      "rightTitle": "🌙 TIM MALAM SYAHDU",
+      "rightSub": "Nyetir Santai Adem",
+      "narration": "Kalau kamu sendiri lebih suka berangkat Jogja Solo pagi pagi buta atau malam yang syahdu? Tulis di komentar, dan follow POV Jogja Solo buat tips jalanan lainnya!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Males kejebak macet di Jalan Jogja–Solo pas weekend atau libur Nataru? Save dulu jadwal jam berangkat ini! 🚦🚗",
+    "body": "Titik langganan padat di jalur arteri Jogja–Solo:\n⚠️ Pasar Kalasan & Simpang Prambanan\n⚠️ Deretan bangjo Kota Klaten, Ceper & Delanggu\n⚠️ Simpang Kartasura\n\n✅ Jam berangkat paling nyaman & lengang:\n• Pagi: 05.30 – 07.00 WIB\n• Malam: di atas 20.00 WIB\n\n❌ Jam puncak paling padat:\n• 09.00 – 11.30 WIB & 15.30 – 18.30 WIB (kalau terpaksa lewat jam ini, opsi Tol Jogja–Solo bisa jadi penyelamat!)\n\nKamu sendiri tim berangkat pagi buta atau malam santai nih? Komen di bawah! 👇",
+    "hashtags": "#povjogjasolo #jalanjogjasolo #infollalin #tipsperjalanan #infojogja #infosolo #klaten #prambanan #kartasura #nataru2026 #fypjogja #fypsolo",
+    "pinned_comment": "Rekor terlamamu kejebak macet di Jalan Jogja–Solo berapa jam nih? Cerita di bawah 😂👇"
+  }
+}

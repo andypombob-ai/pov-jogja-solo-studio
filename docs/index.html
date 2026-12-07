@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Dashboard Konten @pov_jogja_solo</title>
+<style>
+  :root {
+    --bg: #0f1224;
+    --card: #181d38;
+    --card-border: #2a325c;
+    --orange: #ff6b1a;
+    --gold: #ffd166;
+    --teal: #2ec4b6;
+    --green: #22c55e;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 56px; }
+  .header {
+    background: linear-gradient(135deg, #1d2047 0%, #6a2c5d 45%, #ff6b1a 100%);
+    padding: 18px 16px;
+    border-bottom: 2px solid rgba(255, 209, 102, 0.35);
+    position: sticky; top: 0; z-index: 20;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 820px; margin: 0 auto; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-dot {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    background: radial-gradient(circle, #fff1b8 20%, #ff8c32 65%, #d9500b 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; color: #1d2047; font-size: 13px; border: 2px solid #fff;
+  }
+  .brand h1 { font-size: 18px; font-weight: 800; }
+  .brand p { font-size: 12px; color: #ffe4b5; }
+  .btn-tiktok {
+    background: #000; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
+    padding: 9px 14px; border-radius: 99px; border: 1.5px solid #2ec4b6; white-space: nowrap;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+  .progress-card {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
+    padding: 14px 16px; margin-bottom: 14px;
+  }
+  .progress-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .bar-bg { height: 10px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); width: 0%; transition: width 0.35s ease; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    background: var(--card); color: var(--muted); border: 1px solid var(--card-border);
+    padding: 11px 8px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--orange), #e0533c);
+    color: #fff; border-color: var(--gold);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .ep-card {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
+    padding: 16px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  }
+  .ep-badge {
+    display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px;
+    border-radius: 99px; background: rgba(255, 107, 26, 0.2); color: var(--gold);
+    border: 1px solid rgba(255, 209, 102, 0.35); margin-bottom: 7px;
+  }
+  .ep-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .ep-title { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.35; }
+  .ep-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .status-select {
+    background: #0f1224; color: #fff; border: 1.5px solid var(--card-border);
+    border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .status-select.st-belum { border-color: #f59e0b; color: #fcd34d; }
+  .status-select.st-jadwal { border-color: #38bdf8; color: #7dd3fc; }
+  .status-select.st-tayang { border-color: #22c55e; color: #86efac; }
+  .caption-box {
+    background: rgba(10, 12, 26, 0.72); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 11px; font-size: 12.5px; line-height: 1.5;
+    color: #dbe4f3; white-space: pre-wrap; max-height: 135px; overflow-y: auto; margin-bottom: 12px;
+  }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn {
+    border: none; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; text-align: center; text-decoration: none; display: inline-flex;
+    align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-teal { background: #0f766e; color: #fff; }
+  .btn-indigo { background: #3730a3; color: #fff; }
+  .btn-dark { background: #262e54; color: #e2e8f0; border: 1px solid #3c4678; }
+  .btn-green { background: #15803d; color: #fff; }
+  .tip-list { list-style: none; }
+  .tip-list li {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 11px 13px; margin-bottom: 8px; font-size: 13px; line-height: 1.45;
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #16a34a; color: #fff; font-weight: 700; font-size: 13px;
+    padding: 10px 18px; border-radius: 99px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    display: none; z-index: 99;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-dot">POV</div>
+      <div>
+        <h1>@pov_jogja_solo</h1>
+        <p>Studio Animasi & Jadwal TikTok Harian</p>
+      </div>
+    </div>
+    <a class="btn-tiktok" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank">🎵 TikTok Studio</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="progress-card">
+    <div class="progress-row">
+      <span id="progLabel">Progres Jadwal & Tayang Minggu 1 (8–14 Des 2026)</span>
+      <span id="progCount" style="color: var(--gold);">0 / 7 Video</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="progBar"></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('videos', this)">🎬 7 Video Siap</button>
+    <button class="tab-btn" onclick="switchTab('news', this)">🔥 Radar Berita</button>
+    <button class="tab-btn" onclick="switchTab('fyp', this)">🚀 Strategi FYP</button>
+  </div>
+
+  <div id="tab-videos" class="panel active">
+    <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn btn-dark" style="flex:1;" href="https://drive.google.com/drive/folders/1lOKFD7zTUkKimm4nXIpPrKqinhGUeMhV" target="_blank">📁 Buka Folder Drive Tiktok</a>
+      <a class="btn btn-green" style="flex:1;" href="https://github.com/andypombob-ai/pov-jogja-solo-studio/actions" target="_blank">⚙️ Render Episode di GitHub</a>
+    </div>
+    <div id="episodesList"></div>
+  </div>
+
+  <div id="tab-news" class="panel">
+    <div class="ep-card">
+      <div class="ep-title" style="color:var(--gold); margin-bottom:8px;">📰 Cek Berita Fakta Terbaru Jalan Jogja–Solo</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Klik salah satu portal resmi di bawah setiap pagi untuk mencari berita tren terbaru untuk stok Minggu ke-2:</p>
+      <div class="actions">
+        <a class="btn btn-orange" href="https://news.google.com/search?q=Jalan+Jogja+Solo&hl=id&gl=ID&ceid=ID:id" target="_blank">🔎 Google News: Jalan Jogja-Solo</a>
+        <a class="btn btn-teal" href="https://www.kompas.com/tag/tol-jogja-solo" target="_blank">🛣️ Kompas: Tol Jogja-Solo</a>
+        <a class="btn btn-indigo" href="https://www.detik.com/search/searchall?query=jalan+jogja+solo" target="_blank">⚡ detikJogja & detikJateng</a>
+        <a class="btn btn-dark" href="https://radarjogja.jawapos.com/" target="_blank">🗞️ Radar Jogja Hari Ini</a>
+      </div>
+    </div>
+    <div class="ep-card">
+      <div class="ep-title" style="color:var(--gold); margin-bottom:8px;">✨ Prompt Cepat Request Stok Minggu ke-2</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Kalau stok 7 hari sudah habis, cukup copy teks ini dan kirim kembali ke asisten AI:</p>
+      <div class="caption-box" id="nextWeekPrompt">Buatkan stok Minggu ke-2 (Episode 8 sampai 14) dari berita fakta terbaru Jalan &amp; Tol Jogja-Solo minggu ini dengan karakter Mas POV yang sama, lalu unggah ke Google Drive Tiktok dan update Dashboard GitHub Pages saya!</div>
+      <button class="btn btn-orange" style="width:100%;" onclick="copyText(document.getElementById('nextWeekPrompt').textContent, 'Prompt Minggu ke-2')">📋 Copy Prompt Stok Minggu ke-2</button>
+    </div>
+  </div>
+
+  <div id="tab-fyp" class="panel">
+    <div class="ep-card">
+      <div class="ep-title" style="color:var(--gold); margin-bottom:10px;">🚀 Checklist 60 Detik Biar Cepat FYP & Banyak Followers</div>
+      <ul class="tip-list">
+        <li>⏰ <b>Jam Tayang Konsisten:</b> Jadwalkan setiap hari pukul <b>19.00 WIB</b> (prime time warga Jogja–Klaten–Solo).</li>
+        <li>📍 <b>Wajib Tag Lokasi:</b> Isi <b>Yogyakarta</b> atau <b>Jalan Jogja-Solo</b> agar algoritma menyebar ke audiens lokal yang butuh infonya.</li>
+        <li>🖼️ <b>Cover Detik ke-1:</b> Pilih frame awal judul kuning besar agar tampilan profil <b>@pov_jogja_solo</b> terlihat profesional.</li>
+        <li>🎵 <b>Trik Sound Trending (HP):</b> Tambah lagu viral pelan di volume <b>3–5%</b>, biarkan Original Sound tetap <b>100%</b>.</li>
+        <li>📌 <b>Pin Komentar Pertama:</b> Begitu tayang jam 19.00 WIB, langsung tempel &amp; sematkan komentar pancingan dari tombol <i>Copy Pinned Komen</i>, lalu balas cepat semua komentar di 1 jam pertama!</li>
+        <li>📅 <b>Rutinitas 3 Menit/Minggu:</b> Sekali duduk di TikTok Studio, jadwalkan semua 7 video sekaligus untuk seminggu penuh!</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast">Tersalin!</div>
+
+<script>
+  const EPISODES = [{"key": "ep01_tol_jogja_solo_nataru", "number": 1, "title": "Episode 1 — Tol Jogja-Solo Gratis Nataru & Rekayasa Lalin Kalasan", "badge": "INFO JOGJA - SOLO", "schedule": "Selasa, 8 Desember 2026 — 19:00 WIB", "duration": "59,9 dtk", "size": "15,0 MB", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1eezCmOvp0Jyxx-ZlPFqB0hP8FBd7BGdp", "previewUrl": "https://drive.google.com/file/d/1eezCmOvp0Jyxx-ZlPFqB0hP8FBd7BGdp/view", "caption": "Warga Jogja–Solo wajib save video ini sebelum jalan pas libur Nataru! 🚗✨\n\nKabar gembira buat pejuang Jalan Jogja–Solo! Jelang Nataru 2026/2027, Tol Jogja–Solo bakal dibuka fungsional GRATIS total 14,73 km:\n✅ Prambanan – Purwomartani (11,48 km)\n✅ Trihanggo – Junction Sleman (3,25 km)\n\n⚠️ Catatan penting buat yang melintas:\n• Ada rekayasa lalin & U-turn sementara di depan Pasar Kalasan (dekat RS Panti Rini)\n• Khusus kendaraan Golongan I non-bus\n• Batas kecepatan maksimal 40 km/jam\n• Rest area fungsional tersedia di KM 19A\n• Jam buka bersifat situasional (pantau terus via aplikasi Travoy & info petugas)\n\nMenurutmu libur akhir tahun ini enaknya lewat tol baru atau tetap jalur arteri sambil kulineran di Klaten? Komen di bawah ya, dab! 👇\n\n#povjogjasolo #jalanjogjasolo #toljogjasolo #infojogja #infosolo #klaten #kalasan #prambanan #nataru2026 #tipsperjalanan #infollalin #jogja #solo #fypjogja #fypsolo", "pinnedComment": "Kalau kamu sendiri pas Nataru nanti tim lewat Tol Baru atau tetap jalur arteri sambil kulineran di Klaten? 👇"}, {"key": "ep02_viral_lawan_arah_ceper", "number": 2, "title": "Episode 2 — Viral Pemotor Lawan Arah di Jalan Jogja-Solo Km 26 Ceper Klaten", "badge": "VIRAL JOGJA - SOLO", "schedule": "Rabu, 9 Desember 2026 — 19:00 WIB", "duration": "47,4 dtk", "size": "10,4 MB", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1t_1z6n3VRZsbzy8966UU0zZxJwJwvMZw", "previewUrl": "https://drive.google.com/file/d/1t_1z6n3VRZsbzy8966UU0zZxJwJwvMZw/view", "caption": "Padahal Jalan Jogja–Solo udah lebar, kok masih ada yang nekat lawan arah di Km 26 Ceper Klaten?! 😱🛵\n\nBelajar dari kejadian viral akhir November kemarin di ruas Desa Jambu Kulon, Ceper, Klaten (Jl. Solo–Jogja Km 26), pengendara motor yang melawan arus akhirnya sudah ditindak tilang oleh polisi.\n\nRuas arteri Jogja–Solo ini ramai banget sama bus & truk besar yang melaju kencang. Jangan sampai cuma gara-gara malas mutar balik, keselamatan sendiri dan orang lain jadi taruhannya ya, dab!\n\nKamu paling sering lihat aksi lawan arah di titik mana sepanjang Jalan Jogja–Solo? Tulis di komentar! 👇\n\n#povjogjasolo #jalanjogjasolo #klaten #ceperklaten #infoklaten #infojogja #infosolo #lalulintas #edukasilalin #viraljogja #viralklaten #fypjogja #fypsolo", "pinnedComment": "Jujur, sepanjang Jogja–Solo titik mana yang menurutmu paling sering bikin deg-degan pas nyetir? Tulis di bawah ya! 👇"}, {"key": "ep03_update_tol_bokoharjo_maguwo", "number": 3, "title": "Episode 3 — Update Mega Proyek Tol Jogja-Solo: Purwomartani, Maguwoharjo & Akses Bokoharjo", "badge": "UPDATE TOL JOGJA", "schedule": "Kamis, 10 Desember 2026 — 19:00 WIB", "duration": "47,8 dtk", "size": "10,6 MB", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=16i_WascqejmpmW5DTXx53P-_szKaVQ1L", "previewUrl": "https://drive.google.com/file/d/16i_WascqejmpmW5DTXx53P-_szKaVQ1L/view", "caption": "Wajah baru Jalan Jogja–Solo & Ringroad Timur! Warga Bantul–Gunungkidul juga bakal kebagian akses tol baru! 🏗️🛣️\n\nUpdate progres proyek Tol Jogja–Solo:\n✅ Ruas Prambanan – Purwomartani makin mendekati rampung\n✅ Pilar tol layang ruas Purwomartani – Maguwoharjo terus dikebut\n✅ Akses Bokoharjo (total 3 km, sudah terbangun ±1,9 km) disiapkan untuk menyambung ke jalur Sleman–Gunungkidul dan ditarget fungsional Lebaran 2027\n\nKalau sudah tersambung semua, arus ke Bantul dan Gunungkidul nggak perlu numpuk lagi di simpang Adisutjipto & Piyungan! Menurutmu bakal seberapa membantu nih, dab? 👇\n\n#povjogjasolo #toljogjasolo #ringroadjogja #maguwoharjo #bokoharjo #gunungkidul #infojogja #sleman #jalanjogjasolo #infrastruktur #fypjogja #fypsolo", "pinnedComment": "Warga Sleman, Bantul, dan Gunungkidul hadir! Nungguin banget akses tol Bokoharjo selesai nggak nih? 👇"}, {"key": "ep04_kuliner_legendaris_jogja_solo", "number": 4, "title": "Episode 4 — 3 Kuliner Legendaris Wajib Singgah di Jalur Jalan Jogja-Solo", "badge": "KULINER JOGJA - SOLO", "schedule": "Jumat, 11 Desember 2026 — 19:00 WIB", "duration": "54,0 dtk", "size": "11,8 MB", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1jWdbgafy4WHHZ-vTeu8HycfuUoudR7cu", "previewUrl": "https://drive.google.com/file/d/1jWdbgafy4WHHZ-vTeu8HycfuUoudR7cu/view", "caption": "Lewat Jalan Jogja–Solo tapi cuma lewat doang? Save dulu 3 kuliner legendaris jalur Klaten ini! 🍜🍗\n\nSekalian istirahat nyetir di tengah rute Jogja–Solo, 3 kuliner legendaris ini wajib masuk daftar mampir:\n1️⃣ Sop Ayam Pak Min Klaten — kuah bening gurih & ayam kampung empuk\n2️⃣ Soto Bebek & Soto Garing khas Klaten — rasa otentik & unik\n3️⃣ Ayam Panggang Klaten — bumbu rempah santan medok, cocok bareng keluarga\n\nHarganya ramah kantong (mulai Rp15–25 ribuan untuk sop/soto) dan aksesnya gampang dari jalur arteri! Kamu punya rekomendasi warung favorit lain di sepanjang Jalan Jogja–Solo? Share di komentar dong! 👇\n\n#povjogjasolo #kulinerklaten #kulinerjogja #kulinersolo #sopayampakmin #jalanjogjasolo #wisatakuliner #infojogja #infosolo #klaten #fypjogja #fypsolo", "pinnedComment": "Spill warung makan paling enak tapi jarang orang tahu di sepanjang Jalan Jogja–Solo dong! Nanti kita bahas di episode berikutnya 👇🍜"}, {"key": "ep05_panduan_gerbang_tol_jogja_solo", "number": 5, "title": "Episode 5 — Jangan Salah Exit! Panduan Gerbang Tol Jogja-Solo & Estimasi Saldo E-Toll", "badge": "PANDUAN TOL", "schedule": "Sabtu, 12 Desember 2026 — 19:00 WIB", "duration": "49,7 dtk", "size": "10,7 MB", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZFN32ZBDITwLMd0rg5GeB9yCji1q_lys", "previewUrl": "https://drive.google.com/file/d/1ZFN32ZBDITwLMd0rg5GeB9yCji1q_lys/view", "caption": "Baru pertama kali lewat Tol Jogja–Solo? WAJIB SAVE biar nggak salah exit dan nggak kurang saldo e-toll! 🛣️💳\n\nUrutan Gerbang Tol Jogja–Solo (dari arah Solo/Kartasura ke Jogja):\n1️⃣ GT Kartasura (akses Trans Jawa / Solo)\n2️⃣ GT Banyudono (Boyolali)\n3️⃣ GT Polanharjo (dekat wisata Umbul Klaten)\n4️⃣ GT Klaten (Kota Klaten)\n5️⃣ GT Prambanan (langsung arah Candi Prambanan & Jogja)\n➕ Plus ruas fungsional Purwomartani saat libur Nataru!\n\n💳 Estimasi Tarif Golongan I:\n• Kartasura – Klaten: Rp42.500\n• Kartasura – Prambanan: Rp57.000 (siapkan saldo minimal Rp120.000 kalau PP)\n⏱️ Waktu tempuh dipangkas dari ±90–120 menit (arteri padat) jadi ±30–45 menit!\n\nKamu paling sering keluar di gerbang tol mana nih, dab? 👇\n\n#povjogjasolo #toljogjasolo #tariftoljogjasolo #gerbangtolprambanan #infojogja #infosolo #klaten #tipsperjalanan #jalanjogjasolo #fypjogja #fypsolo", "pinnedComment": "Bagikan video ini ke teman atau keluarga yang mau liburan ke Jogja–Solo biar nggak nyasar exit tol ya! 🚗✨"}, {"key": "ep06_titik_macet_jam_berangkat", "number": 6, "title": "Episode 6 — 4 Titik Langganan Padat Jalan Jogja-Solo & Jam Terbaik Berangkat Liburan", "badge": "TIPS ANTI MACET", "schedule": "Minggu, 13 Desember 2026 — 19:00 WIB", "duration": "48,9 dtk", "size": "10,9 MB", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1pWR0GsKb-0eeFsrGaG2NbvEvE4tBQlEu", "previewUrl": "https://drive.google.com/file/d/1pWR0GsKb-0eeFsrGaG2NbvEvE4tBQlEu/view", "caption": "Males kejebak macet di Jalan Jogja–Solo pas weekend atau libur Nataru? Save dulu jadwal jam berangkat ini! 🚦🚗\n\nTitik langganan padat di jalur arteri Jogja–Solo:\n⚠️ Pasar Kalasan & Simpang Prambanan\n⚠️ Deretan bangjo Kota Klaten, Ceper & Delanggu\n⚠️ Simpang Kartasura\n\n✅ Jam berangkat paling nyaman & lengang:\n• Pagi: 05.30 – 07.00 WIB\n• Malam: di atas 20.00 WIB\n\n❌ Jam puncak paling padat:\n• 09.00 – 11.30 WIB & 15.30 – 18.30 WIB (kalau terpaksa lewat jam ini, opsi Tol Jogja–Solo bisa jadi penyelamat!)\n\nKamu sendiri tim berangkat pagi buta atau malam santai nih? Komen di bawah! 👇\n\n#povjogjasolo #jalanjogjasolo #infollalin #tipsperjalanan #infojogja #infosolo #klaten #prambanan #kartasura #nataru2026 #fypjogja #fypsolo", "pinnedComment": "Rekor terlamamu kejebak macet di Jalan Jogja–Solo berapa jam nih? Cerita di bawah 😂👇"}, {"key": "ep07_spot_wisata_dekat_jogja_solo", "number": 7, "title": "Episode 7 — Capek Nyetir? 3 Spot Wisata & Sunset Keren Dekat Jalan Jogja-Solo", "badge": "WISATA JOGJA - SOLO", "schedule": "Senin, 14 Desember 2026 — 19:00 WIB", "duration": "55,1 dtk", "size": "12,1 MB", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZNGFiR3AaOpgwJVwFrMWfgvTBCpml4ln", "previewUrl": "https://drive.google.com/file/d/1ZNGFiR3AaOpgwJVwFrMWfgvTBCpml4ln/view", "caption": "Capek nyetir Jogja–Solo? Mampir bentar ke 3 spot healing keren yang cuma beberapa menit dari jalan utama! 🌅💧\n\nRekomendasi spot singgah dekat Jalan Jogja–Solo (gampang diakses dari arteri maupun Tol Jogja–Solo):\n1️⃣ Candi Prambanan — ikon megah persis tepi Jalan Jogja–Solo, wajib foto pas golden hour!\n2️⃣ Perbukitan Prambanan / Obelix Hills — spot sunset dari ketinggian & tempat nongkrong santai\n3️⃣ Wisata Umbul Polanharjo Klaten — mata air alami sebening kaca, dekat banget dari GT Polanharjo!\n\n⏰ Tips jam terbaik:\n• Umbul Klaten: pagi 07.00–09.00 WIB\n• Area Prambanan: sore 16.00–17.30 WIB\n\nMinggu depan kamu pengin Mas POV bahas tempat atau berita apa lagi di sepanjang Jalan Jogja–Solo? Request di komentar ya! 👇\n\n#povjogjasolo #wisatajogja #wisataklaten #candiprambanan #umbulklaten #obelixhills #jalanjogjasolo #infojogja #infosolo #healingjogja #fypjogja #fypsolo", "pinnedComment": "Dari 3 spot di atas, mana yang paling pengin kamu datangi pas liburan nanti? Atau ada hidden gem lain di jalur Jogja–Solo? 👇✨"}];
+  const STORAGE_KEY = 'pov_jogja_solo_status_v1';
+
+  function loadStatusMap() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function saveStatusMap(map) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2400);
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('✅ ' + label + ' tersalin!'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('✅ ' + label + ' tersalin!');
+    }
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function updateProgress() {
+    const map = loadStatusMap();
+    const total = EPISODES.length;
+    const done = EPISODES.filter(e => map[e.key] === 'jadwal' || map[e.key] === 'tayang').length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progCount').textContent = done + ' / ' + total + ' Video';
+    document.getElementById('progBar').style.width = pct + '%';
+    document.getElementById('progLabel').textContent = done === total
+      ? '🎉 Semua 7 video Minggu 1 sudah terjadwal/tayang!'
+      : 'Progres Jadwal & Tayang Minggu 1 (8–14 Des 2026)';
+  }
+
+  function changeStatus(key, sel) {
+    const val = sel.value;
+    sel.className = 'status-select st-' + val;
+    const map = loadStatusMap();
+    map[key] = val;
+    saveStatusMap(map);
+    updateProgress();
+    showToast('✅ Status disimpan di perangkat ini!');
+  }
+
+  function render() {
+    const map = loadStatusMap();
+    let html = '';
+    EPISODES.forEach((ep, idx) => {
+      const st = map[ep.key] || 'belum';
+      html += `
+        <div class="ep-card">
+          <span class="ep-badge">${escapeHtml(ep.badge)}</span>
+          <div class="ep-top">
+            <div class="ep-title">${escapeHtml(ep.title)}</div>
+            <select class="status-select st-${st}" onchange="changeStatus('${ep.key}', this)">
+              <option value="belum" ${st === 'belum' ? 'selected' : ''}>⏳ Belum Upload</option>
+              <option value="jadwal" ${st === 'jadwal' ? 'selected' : ''}>📅 Terjadwal</option>
+              <option value="tayang" ${st === 'tayang' ? 'selected' : ''}>✅ Sudah Tayang</option>
+            </select>
+          </div>
+          <div class="ep-meta">
+            <span>📅 ${escapeHtml(ep.schedule)}</span>
+            <span>⏱️ ${ep.duration}</span>
+            <span>📦 ${ep.size}</span>
+          </div>
+          <div class="caption-box">${escapeHtml(ep.caption)}</div>
+          <div class="actions">
+            <a class="btn btn-orange" href="${ep.downloadUrl}" target="_blank">⬇️ Unduh Video</a>
+            <button class="btn btn-teal" onclick="copyText(EPISODES[${idx}].caption, 'Caption & Hashtag')">📋 Copy Caption</button>
+            <button class="btn btn-indigo" onclick="copyText(EPISODES[${idx}].pinnedComment, 'Komentar Pinned')">📌 Copy Pinned Komen</button>
+            <a class="btn btn-dark" href="${ep.previewUrl}" target="_blank">👁️ Preview Drive</a>
+          </div>
+        </div>
+      `;
+    });
+    document.getElementById('episodesList').innerHTML = html;
+    updateProgress();
+  }
+
+  render();
+</script>
+</body>
+</html>

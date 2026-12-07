@@ -1,0 +1,28 @@
+=========================================================================
+CARA PASANG APLIKASI WEB GOOGLE APPS SCRIPT (@pov_jogja_solo) — 2 MENIT!
+=========================================================================
+
+1. Buka https://script.google.com/ memakai akun Google yang punya folder Drive "Tiktok/".
+2. Klik tombol "+ Proyek baru" (New project), beri nama: Dashboard POV Jogja-Solo.
+3. Di file "Code.gs", hapus semua isi bawaannya, lalu COPY-PASTE seluruh isi file `Code.gs`.
+4. Klik ikon "+" di sebelah tulisan "File" (panel kiri) -> pilih "HTML" -> beri nama persis:
+      Index
+   (huruf besar I di depan, otomatis menjadi Index.html).
+   Hapus semua isi bawaannya, lalu COPY-PASTE seluruh isi file `Index.html`.
+5. Klik ikon Simpan (Ctrl+S).
+6. Klik tombol biru "Terapkan" (Deploy) di pojok kanan atas -> "Deployment baru" (New deployment):
+   - Klik ikon gerigi -> pilih "Aplikasi web" (Web app)
+   - Deskripsi: Dashboard POV Jogja-Solo v1
+   - Jalankan sebagai (Execute as): Saya (Me)
+   - Yang memiliki akses (Who has access): Hanya saya (Only myself)  <-- 100% PRIVAT!
+   - Klik "Terapkan" (Deploy) -> klik "Izinkan akses" (Authorize access) -> pilih akun Google Anda ->
+     jika muncul layar "Google belum memverifikasi aplikasi ini", klik "Lanjutan" (Advanced) ->
+     "Buka Dashboard POV Jogja-Solo (tidak aman)" -> klik "Izinkan" (Allow).
+7. Selesai! Simpan/bookmark URL Aplikasi Web yang muncul di layar HP/browser Anda!
+
+FITUR YANG LANGSUNG AKTIF:
+✅ Daftar otomatis semua video (.mp4) & caption dari folder Google Drive Tiktok/
+✅ Tombol 1-klik: Unduh Video, Copy Caption + Hashtag, Copy Pinned Comment, Buka TikTok Studio
+✅ Status checklist: Belum Upload / Terjadwal / Sudah Tayang
+✅ Tab "Berita Tren": Radar berita fakta terbaru Jalan & Tol Jogja-Solo (Google News RSS) + tombol Copy Ide Video
+✅ Tab "Pengingat": Aktifkan pengingat otomatis tiap hari jam 18.45 WIB ke email Anda!

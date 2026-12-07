@@ -1,0 +1,88 @@
+{
+  "episode_id": "ep05_panduan_gerbang_tol_jogja_solo",
+  "episode_number": 5,
+  "date": "2026-12-12",
+  "schedule_wib": "Sabtu, 12 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "PANDUAN TOL",
+  "title": "Jangan Salah Exit! Panduan Gerbang Tol Jogja-Solo & Estimasi Saldo E-Toll",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+10%",
+  "voice_pitch": "+2Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#38BDF8",
+      "signBg": "#0D6E48",
+      "signTop": "🛣️ PANDUAN EXIT TOL JOGJA – SOLO",
+      "signBottom": "SAVE BIAR NGGAK SALAH KELUAR GERBANG!",
+      "headline": "PERTAMA KALI LEWAT TOL?",
+      "subheadline": "Urutan Gerbang Tol & Tarif Resmi 2026",
+      "narration": "Baru pertama kali mau coba lewat Tol Jogja Solo? Save video ini sekarang supaya nggak salah keluar gerbang tol dan nggak kurang saldo e toll!"
+    },
+    {
+      "id": "s2",
+      "type": "toll_exits_map",
+      "pose": "point_up",
+      "mood": "happy",
+      "headline": "URUTAN GERBANG TOL",
+      "subheadline": "Dari Solo / Kartasura Menuju Yogyakarta",
+      "narration": "Urutannya dari timur ke barat yaitu Gerbang Tol Kartasura, lalu Banyudono, Polanharjo buat yang mau ke wisata umbul, lanjut Klaten, Prambanan, hingga fungsional Purwomartani pas Nataru!"
+    },
+    {
+      "id": "s3",
+      "type": "fact_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#2EC4B6",
+      "headline": "ESTIMASI TARIF GOLONGAN I",
+      "subheadline": "Pastikan Saldo E-Toll Lebih Sebelum Masuk",
+      "bigStat": "Rp 57 RB",
+      "statLabel": "TARIF PENUH KARTASURA – PRAMBANAN (GOL I)",
+      "stampText": "HEMAT WAKTU!",
+      "stampColor": "#16A34A",
+      "rows": [
+        { "left": "Kartasura ➔ Klaten", "right": "Rp 42.500" },
+        { "left": "Kartasura ➔ Prambanan", "right": "Rp 57.000" }
+      ],
+      "narration": "Untuk kendaraan pribadi golongan satu, tarif Kartasura ke Klaten empat puluh dua ribu lima ratus rupiah, dan sampai Prambanan lima puluh tujuh ribu rupiah. Waktu tempuh yang biasanya dua jam bisa dipangkas jadi sekitar 35 sampai 45 menit!"
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#F59E0B",
+      "headline": "3 HAL WAJIB CEK SEBELUM MASUK",
+      "subheadline": "Biar Nggak Bikin Antrean di Gerbang Tol",
+      "items": [
+        { "badge": "1", "badgeColor": "#22C55E", "title": "Siapkan Saldo Min Rp 120 Rb (PP)", "sub": "Top up dulu sebelum masuk tol biar lancar saat tap" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Pilih Exit Sesuai Tujuan", "sub": "Ke wisata Umbul keluar Polanharjo, ke Jogja lanjut Prambanan" },
+        { "badge": "3", "badgeColor": "#F59E0B", "title": "Cek Bahan Bakar & Kondisi Ban", "sub": "Isi BBM sebelum masuk agar perjalanan tetap tenang" }
+      ],
+      "narration": "Jangan lupa siapkan saldo e toll minimal seratus dua puluh ribu kalau mau pulang pergi, cek bahan bakar sebelum masuk, dan pilih gerbang keluar sesuai tujuanmu ya!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "SERING KELUAR GERBANG MANA?",
+      "subheadline": "Follow @pov_jogja_solo • Update Tiap Hari!",
+      "leftTitle": "🏛️ GT PRAMBANAN",
+      "leftSub": "Langsung Arah Jogja",
+      "rightTitle": "💧 GT POLANHARJO / KLATEN",
+      "rightSub": "Main ke Klaten & Umbul",
+      "narration": "Kamu biasanya paling sering keluar di Gerbang Tol mana nih? Tulis di komentar, bagikan ke teman yang mau ke Jogja, dan follow POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Baru pertama kali lewat Tol Jogja–Solo? WAJIB SAVE biar nggak salah exit dan nggak kurang saldo e-toll! 🛣️💳",
+    "body": "Urutan Gerbang Tol Jogja–Solo (dari arah Solo/Kartasura ke Jogja):\n1️⃣ GT Kartasura (akses Trans Jawa / Solo)\n2️⃣ GT Banyudono (Boyolali)\n3️⃣ GT Polanharjo (dekat wisata Umbul Klaten)\n4️⃣ GT Klaten (Kota Klaten)\n5️⃣ GT Prambanan (langsung arah Candi Prambanan & Jogja)\n➕ Plus ruas fungsional Purwomartani saat libur Nataru!\n\n💳 Estimasi Tarif Golongan I:\n• Kartasura – Klaten: Rp42.500\n• Kartasura – Prambanan: Rp57.000 (siapkan saldo minimal Rp120.000 kalau PP)\n⏱️ Waktu tempuh dipangkas dari ±90–120 menit (arteri padat) jadi ±30–45 menit!\n\nKamu paling sering keluar di gerbang tol mana nih, dab? 👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #tariftoljogjasolo #gerbangtolprambanan #infojogja #infosolo #klaten #tipsperjalanan #jalanjogjasolo #fypjogja #fypsolo",
+    "pinned_comment": "Bagikan video ini ke teman atau keluarga yang mau liburan ke Jogja–Solo biar nggak nyasar exit tol ya! 🚗✨"
+  }
+}

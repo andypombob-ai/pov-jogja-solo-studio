@@ -1,0 +1,49 @@
+name: Render Episode TikTok (@pov_jogja_solo)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_file:
+        description: 'File JSON episode yang ingin dirender'
+        required: true
+        default: 'episodes/ep01_tol_jogja_solo_nataru.json'
+        type: choice
+        options:
+          - episodes/ep01_tol_jogja_solo_nataru.json
+          - episodes/ep02_viral_lawan_arah_ceper.json
+          - episodes/ep03_update_tol_bokoharjo_maguwo.json
+          - episodes/ep04_kuliner_legendaris_jogja_solo.json
+          - episodes/ep05_panduan_gerbang_tol_jogja_solo.json
+          - episodes/ep06_titik_macet_jam_berangkat.json
+          - episodes/ep07_spot_wisata_dekat_jogja_solo.json
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install FFmpeg, Fonts & Python Packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+          pip install -q edge-tts pillow numpy playwright
+
+      - name: Render Video Animasi Mas POV (1080x1920)
+        run: |
+          python3 -u render_video.py "${{ github.event.inputs.episode_file }}"
+
+      - name: Upload Video & Caption Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-video-ready
+          path: |
+            output/*.mp4
+            output/*_caption_tiktok.txt
+          retention-days: 14
