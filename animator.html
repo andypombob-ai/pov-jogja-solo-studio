@@ -1769,10 +1769,10 @@ function drawDynamicPollOutro(scene, t, localT, amp) {
   ctx.save();
   ctx.translate(0, 96);
   ctx.scale(ctaPulse, ctaPulse);
-  drawRoundedBox(-340, -42, 680, 84, 42, '#FF6B1A', '#FFFFFF', 4);
+  drawRoundedBox(-380, -42, 760, 84, 42, '#FF6B1A', '#FFFFFF', 4);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = `900 32px ${FONT_HEAD}`;
-  ctx.fillText('➕ FOLLOW @pov_jogja_solo', 0, 3);
+  ctx.font = `900 28px ${FONT_HEAD}`;
+  ctx.fillText(scene.ctaText || '➕ FOLLOW & SUBSCRIBE @POVJOGJASOLO', 0, 3);
   ctx.restore();
 
   ctx.restore();
