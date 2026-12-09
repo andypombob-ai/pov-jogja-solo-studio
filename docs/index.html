@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>Dashboard Konten @pov_jogja_solo</title>
+<title>Dashboard TikTok & YouTube Shorts — @POVJOGJASOLO</title>
 <style>
   :root {
     --bg: #0f1224;
@@ -15,6 +15,7 @@
     --blue: #38bdf8;
     --green: #22c55e;
     --amber: #f59e0b;
+    --yt-red: #ef4444;
     --text: #f1f5f9;
     --muted: #94a3b8;
   }
@@ -22,33 +23,49 @@
   body { background: var(--bg); color: var(--text); padding-bottom: 64px; }
   .header {
     background: linear-gradient(135deg, #1d2047 0%, #6a2c5d 45%, #ff6b1a 100%);
-    padding: 16px;
+    padding: 15px 14px;
     border-bottom: 2px solid rgba(255, 209, 102, 0.35);
     position: sticky; top: 0; z-index: 30;
     box-shadow: 0 6px 24px rgba(0,0,0,0.4);
   }
-  .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 840px; margin: 0 auto; gap: 10px; }
+  .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 860px; margin: 0 auto; gap: 8px; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand-dot {
-    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
     background: radial-gradient(circle, #fff1b8 20%, #ff8c32 65%, #d9500b 100%);
     display: flex; align-items: center; justify-content: center;
     font-weight: 900; color: #1d2047; font-size: 13px; border: 2px solid #fff;
   }
-  .brand h1 { font-size: 18px; font-weight: 800; }
-  .brand p { font-size: 11.5px; color: #ffe4b5; }
-  .btn-tiktok {
-    background: #000; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
-    padding: 9px 14px; border-radius: 99px; border: 1.5px solid #2ec4b6; white-space: nowrap;
+  .brand h1 { font-size: 17px; font-weight: 800; }
+  .brand p { font-size: 11px; color: #ffe4b5; }
+  .studio-links { display: flex; gap: 6px; }
+  .btn-studio {
+    background: #000; color: #fff; text-decoration: none; font-size: 11.5px; font-weight: 700;
+    padding: 8px 11px; border-radius: 99px; border: 1.5px solid #2ec4b6; white-space: nowrap;
   }
-  .container { max-width: 840px; margin: 0 auto; padding: 14px; }
+  .btn-studio.yt { border-color: #ff4d4d; background: #290909; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 14px; }
+
+  /* Platform Switcher */
+  .platform-bar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+    background: #12162e; padding: 6px; border-radius: 14px; border: 1px solid var(--card-border);
+  }
+  .plat-btn {
+    background: transparent; color: var(--muted); border: 1.5px solid transparent;
+    padding: 10px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+    transition: all 0.18s;
+  }
+  .plat-btn.active.p-tiktok { background: rgba(46, 196, 182, 0.18); color: #fff; border-color: var(--teal); }
+  .plat-btn.active.p-youtube { background: rgba(239, 68, 68, 0.22); color: #fff; border-color: var(--yt-red); }
 
   /* Progress & Live Clock */
   .progress-card {
     background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
     padding: 14px 16px; margin-bottom: 14px;
   }
-  .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 8px; flex-wrap: wrap; }
+  .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; flex-wrap: wrap; }
   .clock-pill {
     font-size: 11.5px; font-weight: 700; color: #a5f3fc;
     background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
@@ -59,7 +76,7 @@
   .summary-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .chip {
     border-radius: 11px; padding: 8px 10px; text-align: center; cursor: pointer;
-    border: 1.5px solid transparent; transition: transform 0.12s, border-color 0.2s;
+    border: 1.5px solid transparent; transition: transform 0.12s;
   }
   .chip:active { transform: scale(0.97); }
   .chip-num { font-size: 18px; font-weight: 900; line-height: 1.1; }
@@ -69,7 +86,7 @@
   .chip-tayang { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
 
   /* Main Tabs */
-  .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .tab-btn {
     background: var(--card); color: var(--muted); border: 1px solid var(--card-border);
     padding: 11px 8px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;
@@ -79,7 +96,7 @@
     color: #fff; border-color: var(--gold);
   }
 
-  /* Status Menu Bar (Belum Upload | Terjadwal | Sudah Tayang | Semua) */
+  /* Status Menu Bar */
   .status-menu {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
     background: #12162e; padding: 6px; border-radius: 14px;
@@ -88,7 +105,7 @@
   .st-tab {
     background: transparent; color: var(--muted); border: 1.5px solid transparent;
     border-radius: 10px; padding: 9px 4px; font-size: 11.5px; font-weight: 800;
-    cursor: pointer; text-align: center; line-height: 1.25; transition: all 0.15s;
+    cursor: pointer; text-align: center; line-height: 1.25;
   }
   .st-tab .cnt {
     display: inline-block; margin-top: 3px; font-size: 11px; padding: 1px 7px;
@@ -139,7 +156,10 @@
   .status-select.st-jadwal { border-color: var(--blue); color: #7dd3fc; }
   .status-select.st-tayang { border-color: var(--green); color: #86efac; }
 
-  /* Auto-publish schedule bar inside scheduled cards */
+  .yt-title-box {
+    background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.42);
+    border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 13px; font-weight: 800; color: #fecaca;
+  }
   .sched-box {
     background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
@@ -150,13 +170,11 @@
     background: #0f1224; color: #fff; border: 1px solid #38bdf8; border-radius: 8px;
     padding: 5px 8px; font-size: 12px; font-weight: 700;
   }
-
   .published-banner {
     background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4);
     border-radius: 10px; padding: 8px 12px; margin-bottom: 12px;
     font-size: 12.5px; font-weight: 700; color: #86efac;
   }
-
   .caption-box {
     background: rgba(10, 12, 26, 0.72); border: 1px solid rgba(255,255,255,0.08);
     border-radius: 12px; padding: 11px; font-size: 12.5px; line-height: 1.5;
@@ -174,6 +192,7 @@
   .btn-dark { background: #262e54; color: #e2e8f0; border: 1px solid #3c4678; }
   .btn-green { background: #15803d; color: #fff; }
   .btn-blue { background: #0369a1; color: #fff; }
+  .btn-yt { background: #dc2626; color: #fff; }
 
   .empty-state {
     text-align: center; padding: 38px 18px; background: var(--card);
@@ -199,18 +218,27 @@
     <div class="brand">
       <div class="brand-dot">POV</div>
       <div>
-        <h1>@pov_jogja_solo</h1>
-        <p>Auto-Tracker Jadwal &amp; Tayang TikTok</p>
+        <h1>POV Jogja–Solo</h1>
+        <p>@pov_jogja_solo • @POVJOGJASOLO</p>
       </div>
     </div>
-    <a class="btn-tiktok" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank">🎵 TikTok Studio</a>
+    <div class="studio-links">
+      <a class="btn-studio" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank">🎵 TikTok</a>
+      <a class="btn-studio yt" href="https://studio.youtube.com/" target="_blank">▶️ YT Studio</a>
+    </div>
   </div>
 </div>
 
 <div class="container">
+  <!-- PILIH PLATFORM: TIKTOK / YOUTUBE SHORTS -->
+  <div class="platform-bar">
+    <button class="plat-btn p-tiktok active" id="platBtn-tiktok" onclick="setPlatform('tiktok')">🎵 TikTok (@pov_jogja_solo)</button>
+    <button class="plat-btn p-youtube" id="platBtn-youtube" onclick="setPlatform('youtube')">▶️ YouTube Shorts (@POVJOGJASOLO)</button>
+  </div>
+
   <div class="progress-card">
     <div class="progress-row">
-      <span id="progLabel">Progres 14 Video (8–21 Des 2026)</span>
+      <span id="progLabel">Progres 14 Video</span>
       <span class="clock-pill" id="liveWibClock">🕒 Memuat WIB...</span>
     </div>
     <div class="bar-bg"><div class="bar-fill" id="progBar"></div></div>
@@ -237,7 +265,6 @@
   </div>
 
   <div id="tab-videos" class="panel active">
-    <!-- MENU STATUS: BELUM UPLOAD / TERJADWAL / SUDAH TAYANG / SEMUA -->
     <div class="status-menu">
       <button class="st-tab m-belum active" id="stBtn-belum" onclick="setStatusMenu('belum')">
         ⏳ Belum<br>Upload<br><span class="cnt" id="cnt-belum">0</span>
@@ -257,7 +284,8 @@
       <button class="week-pill active" onclick="setWeekFilter('all', this)">Semua Minggu</button>
       <button class="week-pill" onclick="setWeekFilter(1, this)">Minggu 1 (Ep 1–7)</button>
       <button class="week-pill" onclick="setWeekFilter(2, this)">Minggu 2 (Ep 8–14)</button>
-      <a class="week-pill" style="text-decoration:none; color:#7dd3fc; border-color:#38bdf8;" href="https://drive.google.com/drive/folders/1lOKFD7zTUkKimm4nXIpPrKqinhGUeMhV" target="_blank">📁 Drive Tiktok</a>
+      <a class="week-pill" style="text-decoration:none; color:#7dd3fc; border-color:#38bdf8;" href="https://drive.google.com/drive/folders/1lOKFD7zTUkKimm4nXIpPrKqinhGUeMhV" target="_blank">📁 Drive</a>
+      <a class="week-pill" style="text-decoration:none; color:#fca5a5; border-color:#ef4444;" href="https://www.youtube.com/@POVJOGJASOLO" target="_blank">▶️ Channel YT</a>
     </div>
 
     <div id="episodesList"></div>
@@ -266,7 +294,6 @@
   <div id="tab-news" class="panel">
     <div class="ep-card">
       <div class="ep-title" style="color:var(--gold); margin-bottom:8px;">📰 Cek Berita Fakta Terbaru Jalan Jogja–Solo</div>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Pantau berita lokal resmi untuk ide stok Minggu ke-3:</p>
       <div class="actions">
         <a class="btn btn-orange" href="https://news.google.com/search?q=Jalan+Jogja+Solo&hl=id&gl=ID&ceid=ID:id" target="_blank">🔎 Google News</a>
         <a class="btn btn-teal" href="https://www.kompas.com/tag/tol-jogja-solo" target="_blank">🛣️ Kompas Tol</a>
@@ -276,20 +303,20 @@
     </div>
     <div class="ep-card">
       <div class="ep-title" style="color:var(--gold); margin-bottom:8px;">✨ Prompt Cepat Request Stok Minggu ke-3 (Ep 15–21)</div>
-      <div class="caption-box" id="nextWeekPrompt">Buatkan stok Minggu ke-3 (Episode 15 sampai 21) dari berita fakta terbaru Jalan &amp; Tol Jogja-Solo minggu ini dengan karakter Mas POV yang sama dan suara santai (+0%), lalu unggah ke Google Drive Tiktok dan update Dashboard GitHub Pages saya!</div>
+      <div class="caption-box" id="nextWeekPrompt">Buatkan stok Minggu ke-3 (Episode 15 sampai 21) dari berita fakta terbaru Jalan &amp; Tol Jogja-Solo minggu ini dengan karakter Mas POV yang sama dan suara santai (+0%), lengkap caption TikTok + Judul &amp; Deskripsi YouTube Shorts (@POVJOGJASOLO), lalu unggah ke Google Drive dan update Dashboard GitHub Pages saya!</div>
       <button class="btn btn-orange" style="width:100%;" onclick="copyText(document.getElementById('nextWeekPrompt').textContent, 'Prompt Minggu ke-3')">📋 Copy Prompt Stok Minggu ke-3</button>
     </div>
   </div>
 
   <div id="tab-fyp" class="panel">
     <div class="ep-card">
-      <div class="ep-title" style="color:var(--gold); margin-bottom:10px;">🚀 Checklist 60 Detik Biar Cepat FYP &amp; Banyak Followers</div>
+      <div class="ep-title" style="color:var(--gold); margin-bottom:10px;">🚀 Strategi Ganda: TikTok + YouTube Shorts</div>
       <ul class="tip-list">
-        <li>⏰ <b>Jam Tayang Konsisten:</b> Jadwalkan setiap hari pukul <b>19.00 WIB</b> (prime time warga Jogja–Klaten–Solo).</li>
-        <li>🤖 <b>Auto-Pindah Status:</b> Tandai video sebagai <b>📅 Terjadwal</b> dan sesuaikan jam tayangnya — begitu waktu WIB tiba, video otomatis pindah ke menu <b>✅ Sudah Tayang</b>!</li>
-        <li>📍 <b>Wajib Tag Lokasi:</b> Isi <b>Yogyakarta</b> atau <b>Jalan Jogja-Solo</b> agar algoritma menyebar ke audiens lokal.</li>
-        <li>🎵 <b>Trik Sound Trending (HP):</b> Tambah lagu viral pelan volume <b>3–5%</b>, biarkan Original Sound <b>100%</b>.</li>
-        <li>📌 <b>Pin Komentar Pertama:</b> Begitu video masuk menu <b>✅ Sudah Tayang</b> jam 19.00 WIB, langsung tempel &amp; sematkan komentar dari tombol <i>Copy Pinned Komen</i>!</li>
+        <li>🎬 <b>1 Video 2 Platform:</b> Unduh file <code>.mp4</code> bersih dari Google Drive (tanpa watermark!) lalu upload ke <b>TikTok Studio</b> DAN <b>YouTube Studio</b>.</li>
+        <li>⏰ <b>Jam Tayang Terbaik (WIB):</b> Jadwalkan konsisten setiap hari pukul <b>19.00 WIB</b> (atau <b>12.00 WIB</b> di YouTube Shorts agar jangkauan dobel!).</li>
+        <li>🤖 <b>Auto-Pindah Status:</b> Status TikTok &amp; YouTube Shorts dicatat terpisah — keduanya otomatis pindah dari <b>📅 Terjadwal</b> ke <b>✅ Sudah Tayang</b> saat jam WIB tiba!</li>
+        <li>▶️ <b>Khusus YouTube Shorts:</b> Tempel <b>Judul YT Shorts</b> (sudah pakai <code>#shorts</code>) dan <b>Deskripsi + Tags</b> yang sudah disiapkan di mode <i>YouTube Shorts</i> di atas.</li>
+        <li>📌 <b>Pin Komentar Pertama:</b> Begitu tayang jam 19.00 WIB, langsung tempel &amp; PIN komentar pancingan di TikTok maupun YouTube Shorts!</li>
       </ul>
     </div>
   </div>
@@ -298,11 +325,14 @@
 <div id="toast" class="toast">Tersalin!</div>
 
 <script>
-  const EPISODES = [{"key": "ep01_tol_jogja_solo_nataru", "number": 1, "week": 1, "title": "Episode 1 — Tol Jogja-Solo Gratis Nataru & Rekayasa Lalin Kalasan", "badge": "INFO JOGJA - SOLO", "schedule": "Selasa, 8 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-08T19:00:00+07:00", "duration": "59,9 dtk", "size": "15,0 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1eezCmOvp0Jyxx-ZlPFqB0hP8FBd7BGdp", "previewUrl": "https://drive.google.com/file/d/1eezCmOvp0Jyxx-ZlPFqB0hP8FBd7BGdp/view", "caption": "Warga Jogja–Solo wajib save video ini sebelum jalan pas libur Nataru! 🚗✨\n\nKabar gembira buat pejuang Jalan Jogja–Solo! Jelang Nataru 2026/2027, Tol Jogja–Solo bakal dibuka fungsional GRATIS total 14,73 km:\n✅ Prambanan – Purwomartani (11,48 km)\n✅ Trihanggo – Junction Sleman (3,25 km)\n\n⚠️ Catatan penting buat yang melintas:\n• Ada rekayasa lalin & U-turn sementara di depan Pasar Kalasan (dekat RS Panti Rini)\n• Khusus kendaraan Golongan I non-bus\n• Batas kecepatan maksimal 40 km/jam\n• Rest area fungsional tersedia di KM 19A\n• Jam buka bersifat situasional (pantau terus via aplikasi Travoy & info petugas)\n\nMenurutmu libur akhir tahun ini enaknya lewat tol baru atau tetap jalur arteri sambil kulineran di Klaten? Komen di bawah ya, dab! 👇\n\n#povjogjasolo #jalanjogjasolo #toljogjasolo #infojogja #infosolo #klaten #kalasan #prambanan #nataru2026 #tipsperjalanan #infollalin #jogja #solo #fypjogja #fypsolo", "pinnedComment": "Kalau kamu sendiri pas Nataru nanti tim lewat Tol Baru atau tetap jalur arteri sambil kulineran di Klaten? 👇"}, {"key": "ep02_viral_lawan_arah_ceper", "number": 2, "week": 1, "title": "Episode 2 — Viral Pemotor Lawan Arah di Jalan Jogja-Solo Km 26 Ceper Klaten", "badge": "VIRAL JOGJA - SOLO", "schedule": "Rabu, 9 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-09T19:00:00+07:00", "duration": "47,4 dtk", "size": "10,4 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1t_1z6n3VRZsbzy8966UU0zZxJwJwvMZw", "previewUrl": "https://drive.google.com/file/d/1t_1z6n3VRZsbzy8966UU0zZxJwJwvMZw/view", "caption": "Padahal Jalan Jogja–Solo udah lebar, kok masih ada yang nekat lawan arah di Km 26 Ceper Klaten?! 😱🛵\n\nBelajar dari kejadian viral akhir November kemarin di ruas Desa Jambu Kulon, Ceper, Klaten (Jl. Solo–Jogja Km 26), pengendara motor yang melawan arus akhirnya sudah ditindak tilang oleh polisi.\n\nRuas arteri Jogja–Solo ini ramai banget sama bus & truk besar yang melaju kencang. Jangan sampai cuma gara-gara malas mutar balik, keselamatan sendiri dan orang lain jadi taruhannya ya, dab!\n\nKamu paling sering lihat aksi lawan arah di titik mana sepanjang Jalan Jogja–Solo? Tulis di komentar! 👇\n\n#povjogjasolo #jalanjogjasolo #klaten #ceperklaten #infoklaten #infojogja #infosolo #lalulintas #edukasilalin #viraljogja #viralklaten #fypjogja #fypsolo", "pinnedComment": "Jujur, sepanjang Jogja–Solo titik mana yang menurutmu paling sering bikin deg-degan pas nyetir? Tulis di bawah ya! 👇"}, {"key": "ep03_update_tol_bokoharjo_maguwo", "number": 3, "week": 1, "title": "Episode 3 — Update Mega Proyek Tol Jogja-Solo: Purwomartani, Maguwoharjo & Akses Bokoharjo", "badge": "UPDATE TOL JOGJA", "schedule": "Kamis, 10 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-10T19:00:00+07:00", "duration": "47,8 dtk", "size": "10,6 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=16i_WascqejmpmW5DTXx53P-_szKaVQ1L", "previewUrl": "https://drive.google.com/file/d/16i_WascqejmpmW5DTXx53P-_szKaVQ1L/view", "caption": "Wajah baru Jalan Jogja–Solo & Ringroad Timur! Warga Bantul–Gunungkidul juga bakal kebagian akses tol baru! 🏗️🛣️\n\nUpdate progres proyek Tol Jogja–Solo:\n✅ Ruas Prambanan – Purwomartani makin mendekati rampung\n✅ Pilar tol layang ruas Purwomartani – Maguwoharjo terus dikebut\n✅ Akses Bokoharjo (total 3 km, sudah terbangun ±1,9 km) disiapkan untuk menyambung ke jalur Sleman–Gunungkidul dan ditarget fungsional Lebaran 2027\n\nKalau sudah tersambung semua, arus ke Bantul dan Gunungkidul nggak perlu numpuk lagi di simpang Adisutjipto & Piyungan! Menurutmu bakal seberapa membantu nih, dab? 👇\n\n#povjogjasolo #toljogjasolo #ringroadjogja #maguwoharjo #bokoharjo #gunungkidul #infojogja #sleman #jalanjogjasolo #infrastruktur #fypjogja #fypsolo", "pinnedComment": "Warga Sleman, Bantul, dan Gunungkidul hadir! Nungguin banget akses tol Bokoharjo selesai nggak nih? 👇"}, {"key": "ep04_kuliner_legendaris_jogja_solo", "number": 4, "week": 1, "title": "Episode 4 — 3 Kuliner Legendaris Wajib Singgah di Jalur Jalan Jogja-Solo", "badge": "KULINER JOGJA - SOLO", "schedule": "Jumat, 11 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-11T19:00:00+07:00", "duration": "54,0 dtk", "size": "11,8 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1jWdbgafy4WHHZ-vTeu8HycfuUoudR7cu", "previewUrl": "https://drive.google.com/file/d/1jWdbgafy4WHHZ-vTeu8HycfuUoudR7cu/view", "caption": "Lewat Jalan Jogja–Solo tapi cuma lewat doang? Save dulu 3 kuliner legendaris jalur Klaten ini! 🍜🍗\n\nSekalian istirahat nyetir di tengah rute Jogja–Solo, 3 kuliner legendaris ini wajib masuk daftar mampir:\n1️⃣ Sop Ayam Pak Min Klaten — kuah bening gurih & ayam kampung empuk\n2️⃣ Soto Bebek & Soto Garing khas Klaten — rasa otentik & unik\n3️⃣ Ayam Panggang Klaten — bumbu rempah santan medok, cocok bareng keluarga\n\nHarganya ramah kantong (mulai Rp15–25 ribuan untuk sop/soto) dan aksesnya gampang dari jalur arteri! Kamu punya rekomendasi warung favorit lain di sepanjang Jalan Jogja–Solo? Share di komentar dong! 👇\n\n#povjogjasolo #kulinerklaten #kulinerjogja #kulinersolo #sopayampakmin #jalanjogjasolo #wisatakuliner #infojogja #infosolo #klaten #fypjogja #fypsolo", "pinnedComment": "Spill warung makan paling enak tapi jarang orang tahu di sepanjang Jalan Jogja–Solo dong! Nanti kita bahas di episode berikutnya 👇🍜"}, {"key": "ep05_panduan_gerbang_tol_jogja_solo", "number": 5, "week": 1, "title": "Episode 5 — Jangan Salah Exit! Panduan Gerbang Tol Jogja-Solo & Estimasi Saldo E-Toll", "badge": "PANDUAN TOL", "schedule": "Sabtu, 12 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-12T19:00:00+07:00", "duration": "49,7 dtk", "size": "10,7 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZFN32ZBDITwLMd0rg5GeB9yCji1q_lys", "previewUrl": "https://drive.google.com/file/d/1ZFN32ZBDITwLMd0rg5GeB9yCji1q_lys/view", "caption": "Baru pertama kali lewat Tol Jogja–Solo? WAJIB SAVE biar nggak salah exit dan nggak kurang saldo e-toll! 🛣️💳\n\nUrutan Gerbang Tol Jogja–Solo (dari arah Solo/Kartasura ke Jogja):\n1️⃣ GT Kartasura (akses Trans Jawa / Solo)\n2️⃣ GT Banyudono (Boyolali)\n3️⃣ GT Polanharjo (dekat wisata Umbul Klaten)\n4️⃣ GT Klaten (Kota Klaten)\n5️⃣ GT Prambanan (langsung arah Candi Prambanan & Jogja)\n➕ Plus ruas fungsional Purwomartani saat libur Nataru!\n\n💳 Estimasi Tarif Golongan I:\n• Kartasura – Klaten: Rp42.500\n• Kartasura – Prambanan: Rp57.000 (siapkan saldo minimal Rp120.000 kalau PP)\n⏱️ Waktu tempuh dipangkas dari ±90–120 menit (arteri padat) jadi ±30–45 menit!\n\nKamu paling sering keluar di gerbang tol mana nih, dab? 👇\n\n#povjogjasolo #toljogjasolo #tariftoljogjasolo #gerbangtolprambanan #infojogja #infosolo #klaten #tipsperjalanan #jalanjogjasolo #fypjogja #fypsolo", "pinnedComment": "Bagikan video ini ke teman atau keluarga yang mau liburan ke Jogja–Solo biar nggak nyasar exit tol ya! 🚗✨"}, {"key": "ep06_titik_macet_jam_berangkat", "number": 6, "week": 1, "title": "Episode 6 — 4 Titik Langganan Padat Jalan Jogja-Solo & Jam Terbaik Berangkat Liburan", "badge": "TIPS ANTI MACET", "schedule": "Minggu, 13 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-13T19:00:00+07:00", "duration": "48,9 dtk", "size": "10,9 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1pWR0GsKb-0eeFsrGaG2NbvEvE4tBQlEu", "previewUrl": "https://drive.google.com/file/d/1pWR0GsKb-0eeFsrGaG2NbvEvE4tBQlEu/view", "caption": "Males kejebak macet di Jalan Jogja–Solo pas weekend atau libur Nataru? Save dulu jadwal jam berangkat ini! 🚦🚗\n\nTitik langganan padat di jalur arteri Jogja–Solo:\n⚠️ Pasar Kalasan & Simpang Prambanan\n⚠️ Deretan bangjo Kota Klaten, Ceper & Delanggu\n⚠️ Simpang Kartasura\n\n✅ Jam berangkat paling nyaman & lengang:\n• Pagi: 05.30 – 07.00 WIB\n• Malam: di atas 20.00 WIB\n\n❌ Jam puncak paling padat:\n• 09.00 – 11.30 WIB & 15.30 – 18.30 WIB (kalau terpaksa lewat jam ini, opsi Tol Jogja–Solo bisa jadi penyelamat!)\n\nKamu sendiri tim berangkat pagi buta atau malam santai nih? Komen di bawah! 👇\n\n#povjogjasolo #jalanjogjasolo #infollalin #tipsperjalanan #infojogja #infosolo #klaten #prambanan #kartasura #nataru2026 #fypjogja #fypsolo", "pinnedComment": "Rekor terlamamu kejebak macet di Jalan Jogja–Solo berapa jam nih? Cerita di bawah 😂👇"}, {"key": "ep07_spot_wisata_dekat_jogja_solo", "number": 7, "week": 1, "title": "Episode 7 — Capek Nyetir? 3 Spot Wisata & Sunset Keren Dekat Jalan Jogja-Solo", "badge": "WISATA JOGJA - SOLO", "schedule": "Senin, 14 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-14T19:00:00+07:00", "duration": "55,1 dtk", "size": "12,1 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZNGFiR3AaOpgwJVwFrMWfgvTBCpml4ln", "previewUrl": "https://drive.google.com/file/d/1ZNGFiR3AaOpgwJVwFrMWfgvTBCpml4ln/view", "caption": "Capek nyetir Jogja–Solo? Mampir bentar ke 3 spot healing keren yang cuma beberapa menit dari jalan utama! 🌅💧\n\nRekomendasi spot singgah dekat Jalan Jogja–Solo (gampang diakses dari arteri maupun Tol Jogja–Solo):\n1️⃣ Candi Prambanan — ikon megah persis tepi Jalan Jogja–Solo, wajib foto pas golden hour!\n2️⃣ Perbukitan Prambanan / Obelix Hills — spot sunset dari ketinggian & tempat nongkrong santai\n3️⃣ Wisata Umbul Polanharjo Klaten — mata air alami sebening kaca, dekat banget dari GT Polanharjo!\n\n⏰ Tips jam terbaik:\n• Umbul Klaten: pagi 07.00–09.00 WIB\n• Area Prambanan: sore 16.00–17.30 WIB\n\nMinggu depan kamu pengin Mas POV bahas tempat atau berita apa lagi di sepanjang Jalan Jogja–Solo? Request di komentar ya! 👇\n\n#povjogjasolo #wisatajogja #wisataklaten #candiprambanan #umbulklaten #obelixhills #jalanjogjasolo #infojogja #infosolo #healingjogja #fypjogja #fypsolo", "pinnedComment": "Dari 3 spot di atas, mana yang paling pengin kamu datangi pas liburan nanti? Atau ada hidden gem lain di jalur Jogja–Solo? 👇✨"}, {"key": "ep08_pembatasan_truk_odol_nataru", "number": 8, "week": 2, "title": "Episode 8 — Pembatasan Truk Barang 18 Des–5 Jan & Penertiban ODOL di Tol Jogja-Solo", "badge": "INFO NATARU", "schedule": "Selasa, 15 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-15T19:00:00+07:00", "duration": "56,7 dtk", "size": "12,4 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1dpdmslzFZFSKTq8LrlQ4-uepjP8hgw4V", "previewUrl": "https://drive.google.com/file/d/1dpdmslzFZFSKTq8LrlQ4-uepjP8hgw4V/view", "caption": "Kabar lega buat yang mau melintas Jalan & Tol Jogja–Solo saat Nataru! Truk angkutan barang resmi dibatasi 🚛✅\n\nBerdasarkan SKB Kemenhub, Kemen PU, dan Korlantas Polri:\n📅 Pembatasan operasional truk barang di tol & arteri berlaku mulai 18 Desember 2026 hingga 5 Januari 2027 (pengecualian untuk angkutan BBM, sembako & kebutuhan pokok).\n⏰ Di ruas tol fungsional berlaku pukul 07.00–17.00 WIB sesuai diskresi petugas.\n⚖️ PT Jasamarga Jogja–Solo bersama Dishub & Polisi juga gencar melakukan pengawasan truk ODOL di Rest Area KM 19A menuju Zero ODOL 2027.\n\nMenurutmu aturan ini bikin perjalanan libur akhir tahun di jalur Jogja–Solo makin aman nggak, dab? 👇\n\n#povjogjasolo #toljogjasolo #jalanjogjasolo #nataru2026 #infollalin #zeroodol #infojogja #infosolo #klaten #tipsperjalanan #fypjogja #fypsolo", "pinnedComment": "Setuju nggak kalau pengawasan truk ODOL di jalur Jogja–Solo diperketat terus bahkan di luar musim liburan? Komen di bawah ya! 👇"}, {"key": "ep09_gt_trihanggo_siluet_ratu_boko", "number": 9, "week": 2, "title": "Episode 9 — Keren! Gerbang Tol Trihanggo Sleman Usung Siluet Keraton Ratu Boko", "badge": "IKON BARU JOGJA", "schedule": "Rabu, 16 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-16T19:00:00+07:00", "duration": "59,2 dtk", "size": "12,8 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1efFnO2Parjt60i_uYRu52FQXyOc_zl9n", "previewUrl": "https://drive.google.com/file/d/1efFnO2Parjt60i_uYRu52FQXyOc_zl9n/view", "caption": "Bukan gerbang tol biasa! Gerbang Tol Trihanggo Sleman bakal dihiasi siluet Keraton Ratu Boko! 🏛️🛣️\n\nAtas usulan Keraton Yogyakarta, Gerbang Tol Trihanggo di ruas Tol Jogja–Solo Seksi 2.2B mengusung konsep arsitektur siluet ikonik Candi/Keraton Ratu Boko.\n\nRuas GT Trihanggo – Junction Sleman (3,25 km) ini juga masuk daftar jalur yang disiapkan beroperasi fungsional GRATIS saat libur Nataru 2026/2027!\n⚠️ Ingat saat melintas: khusus Golongan I non-bus, kecepatan maks 40 km/jam, dan jangan berhenti foto di badan jalan tol ya, dab!\n\nDari 1 sampai 10, berapa nilai desain gerbang tol khas Jogja ini menurutmu? 👇\n\n#povjogjasolo #toljogjasolo #gerbangtoltrihanggo #sleman #ratuboko #infojogja #jogjaistimewa #nataru2026 #jalanjogjasolo #fypjogja #fypsolo", "pinnedComment": "Warga Sleman mana suaranya?! Bakal jadi gerbang tol paling estetik di Indonesia nggak nih? 🏛️✨👇"}, {"key": "ep10_krl_vs_tol_jogja_solo", "number": 10, "week": 2, "title": "Episode 10 — KRL Jogja-Solo Rp8.000 vs Mobil Lewat Tol Rp57.000: Pilih Mana Pas Nataru?", "badge": "TIPS HEMAT", "schedule": "Kamis, 17 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-17T19:00:00+07:00", "duration": "58,3 dtk", "size": "12,7 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1sPNCvrAuwCzgi3b5yn61KZ4qEITcd14c", "previewUrl": "https://drive.google.com/file/d/1sPNCvrAuwCzgi3b5yn61KZ4qEITcd14c/view", "caption": "Jogja–Solo pas libur Nataru enaknya naik KRL Rp8.000 atau bawa mobil lewat Tol Rp57.000? Ini hitungan jujurnya! 🚆🚗\n\nBiar nggak bingung pilih transportasi antara Yogyakarta & Solo:\n🚆 KRL Jogja–Solo:\n• Tarif: Rp8.000 flat sekali jalan (jadwal baru berlaku mulai 1 Desember 2026)\n• Paling cocok buat: pergi 1–2 orang, tujuan pusat kota (Tugu/Malioboro/Solo Balapan), anti ribet parkir!\n\n🚗 Mobil lewat Tol Jogja–Solo:\n• Tarif: Rp57.000 (Kartasura–Prambanan, Golongan I) + BBM\n• Paling cocok buat: keluarga 4–6 orang, bawa koper/oleh-oleh, mau mampir wisata pinggir kota (Prambanan/Umbul/Gunungkidul)\n\nKalau kamu sendiri lebih sering jadi tim KRL atau tim mobil nih, dab? 👇\n\n#povjogjasolo #krljogjasolo #toljogjasolo #wisatajogja #wisatasolo #tipsliburan #nataru2026 #infojogja #infosolo #jalanjogjasolo #fypjogja #fypsolo", "pinnedComment": "Jujur, pas libur panjang lebih enak naik KRL Rp8.000 santai atau bawa mobil sendiri biar bebas mampir? Komen di bawah! 👇"}, {"key": "ep11_tol_jogja_solo_upn_ringroad", "number": 11, "week": 2, "title": "Episode 11 — Dampak Tol Jogja-Solo di Ringroad Utara: Patung Perjuangan UPN Dipindah!", "badge": "UPDATE RINGROAD", "schedule": "Jumat, 18 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-18T19:00:00+07:00", "duration": "56,2 dtk", "size": "12,3 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1e1Aak-YRR0ViBybr61MdN0EWkCq6aSw6", "previewUrl": "https://drive.google.com/file/d/1e1Aak-YRR0ViBybr61MdN0EWkCq6aSw6/view", "caption": "Alumni & mahasiswa UPN Veteran Jogja pasti sadar perubahan besar di Ringroad Utara ini! 🎓🛣️\n\nPembangunan Tol Jogja–Solo Seksi 2 di kawasan Ringroad Utara berdampak pada sekitar 3.016 m² lahan depan kampus UPN \"Veteran\" Yogyakarta:\n• Patung Perjuangan ikonik telah dipindahkan ke bagian dalam lingkungan kampus\n• Area terdampak meliputi Pos Satpam, Markas Menwa, ATM Center, hingga sisi timur kampus\n• Pihak kampus mendukung kepentingan umum sekaligus menyiapkan rencana pintu masuk otomatis (smart gate)\n\nBuat yang tiap hari lewat Ringroad Utara (Maguwoharjo–UPN–Condongcatur), tetap hati-hati di area penyempitan jalur lambat ya, dab!\n\nAlumni atau pejuang Ringroad Utara absen di komentar dong! 👇\n\n#povjogjasolo #toljogjasolo #upnveteranyogyakarta #ringroadutara #ringroadjogja #infojogja #sleman #mahasiswajogja #jalanjogjasolo #fypjogja #fypsolo", "pinnedComment": "Warga Condongcatur, Maguwoharjo, dan alumni UPN hadir! Kaget nggak lihat perubahan Ringroad Utara sekarang? 👇"}, {"key": "ep12_bahaya_bahu_jalan_tol", "number": 12, "week": 2, "title": "Episode 12 — WAJIB TAHU! Bahaya Ganti Ban di Bahu Jalan Tol Jogja-Solo & Cara Amannya", "badge": "EDUKASI KESELAMATAN", "schedule": "Sabtu, 19 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-19T19:00:00+07:00", "duration": "56,8 dtk", "size": "12,4 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1xypfXPWYktPKa3bcOsdD65b_Gjtphg-1", "previewUrl": "https://drive.google.com/file/d/1xypfXPWYktPKa3bcOsdD65b_Gjtphg-1/view", "caption": "WAJIB SAVE & SHARE ke keluarga sebelum masuk Tol Jogja–Solo! Jangan pernah asal ganti ban di bahu jalan tol! 🚨🛑\n\nBelajar dari tragedi di bahu Jalan Tol Jogja–Solo, lakukan 3 langkah darurat ini kalau mobil tiba-tiba bermasalah di tol:\n1️⃣ Tepikan mobil serapat mungkin ke kiri & nyalakan lampu hazard\n2️⃣ Pasang segitiga pengaman minimal 50 meter di belakang mobil\n3️⃣ SEMUA penumpang wajib turun dan menunggu di balik pagar pembatas (guardrail), JANGAN diam di dalam mobil atau berdiri di aspal!\n4️⃣ Hubungi Call Center Jasa Marga 24 Jam di 14080 (atau Call Center 133) untuk pengawalan petugas patroli\n\nSemoga kita semua selalu diberi keselamatan di perjalanan Jogja–Solo ya, dab! 🙏\n\n#povjogjasolo #toljogjasolo #safetydriving #keselamatanberkendara #jasamarga #tipsberkendara #infojogja #infosolo #nataru2026 #fypjogja #fypsolo", "pinnedComment": "Bagikan video ini ke grup keluarga atau teman yang sering nyetir lewat tol ya — info kecil ini bisa menyelamatkan nyawa 🙏🚗"}, {"key": "ep13_tol_jogja_solo_spklu_green", "number": 13, "week": 2, "title": "Episode 13 — Mobil Listrik Makin Aman! Tol Jogja-Solo Siapkan SPKLU & Green Corridor", "badge": "TOL RAMAH LINGKUNGAN", "schedule": "Minggu, 20 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-20T19:00:00+07:00", "duration": "57,0 dtk", "size": "12,5 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1S8r1leboReSJHpjUKxcll6zk1KjQ5xuz", "previewUrl": "https://drive.google.com/file/d/1S8r1leboReSJHpjUKxcll6zk1KjQ5xuz/view", "caption": "Road trip Jogja–Solo pakai mobil listrik makin tenang! Tol Jogja–Solo kembangkan SPKLU & Green Corridor! ⚡🌿\n\nPT Jasamarga Jogja–Solo terus mendorong konsep jalan tol ramah lingkungan (Green Corridor) lewat penyediaan fasilitas SPKLU di rest area, pengendalian emisi, serta penanaman pohon teduh (trembesi, tanjung, asem jawa) di sepanjang koridor.\n\n⚡ Tips liburan Nataru pakai EV ke Jogja–Solo:\n• Pastikan baterai >80% sebelum berangkat\n• Cek titik SPKLU aktif via PLN Mobile & pantau arus via Travoy\n• Jaga kecepatan stabil biar baterai makin irit!\n\nKamu sendiri udah pernah coba road trip Jogja–Solo pakai mobil listrik, atau masih tim bensin/hybrid nih? 👇\n\n#povjogjasolo #toljogjasolo #mobillistrik #spklu #evindonesia #greencorridor #infojogja #infosolo #roadtripjogja #fypjogja #fypsolo", "pinnedComment": "Yang sudah pernah bawa mobil listrik lewat Tol Jogja–Solo, spill pengalamannya dong! Irit banget nggak sih? ⚡👇"}, {"key": "ep14_diskon_tol_30_persen_nataru", "number": 14, "week": 2, "title": "Episode 14 — HARI INI! Diskon Tarif Tol 30% Nataru 21–22 Des & Persiapan Arus Natal", "badge": "PROMO NATARU", "schedule": "Senin, 21 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-21T19:00:00+07:00", "duration": "58,7 dtk", "size": "12,9 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZckYr_e42e7R42XCFCIZC3cQppy5znJU", "previewUrl": "https://drive.google.com/file/d/1ZckYr_e42e7R42XCFCIZC3cQppy5znJU/view", "caption": "CATAT! Diskon Tarif Tol 30% berlaku 21–22 Desember 2026 + ruas fungsional Tol Jogja–Solo tetap GRATIS! 🎉🛣️\n\nKabar gembira buat yang mau mudik atau liburan Natal lewat Tol Trans Jawa menuju Solo & Yogyakarta:\n✅ Diskon tarif tol 30% di 27 ruas tol (termasuk jaringan Jasa Marga) berlaku 21–22 Desember 2026\n✅ Wajib transaksi non-tunai pakai 1 kartu e-toll yang sama dengan saldo mencukupi\n✅ Plus ruas fungsional Tol Jogja–Solo (Prambanan–Purwomartani & Trihanggo–Junction Sleman) dibuka GRATIS!\n\n🌧️ Jangan lupa cek wiper, ban, rem karena sudah musim hujan, dan cek jadwal di aplikasi Travoy sebelum berangkat.\n\nJadi gas liburan ke Jogja–Solo minggu ini nggak, dab? Tulis di bawah! 👇\n\n#povjogjasolo #diskontol #toljogjasolo #nataru2026 #liburnatal #infojogja #infosolo #jasamarga #tipsperjalanan #jalanjogjasolo #fypjogja #fypsolo", "pinnedComment": "Tag pasangan atau teman yang sudah janjian liburan ke Jogja–Solo minggu ini biar nggak ketinggalan diskon tol 30%! 🚗🎉👇"}];
-  const STATUS_KEY = 'pov_jogja_solo_status_v1';
-  const SCHED_KEY = 'pov_jogja_solo_sched_v1';
+  const EPISODES = [{"key": "ep01_tol_jogja_solo_nataru", "number": 1, "week": 1, "title": "Episode 1 — Tol Jogja-Solo Gratis Nataru & Rekayasa Lalin Kalasan", "badge": "INFO JOGJA - SOLO", "schedule": "Selasa, 8 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-08T19:00:00+07:00", "duration": "59,9 dtk", "size": "15,0 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1eezCmOvp0Jyxx-ZlPFqB0hP8FBd7BGdp", "previewUrl": "https://drive.google.com/file/d/1eezCmOvp0Jyxx-ZlPFqB0hP8FBd7BGdp/view", "caption": "Warga Jogja–Solo wajib save video ini sebelum jalan pas libur Nataru! 🚗✨\n\nKabar gembira buat pejuang Jalan Jogja–Solo! Jelang Nataru 2026/2027, Tol Jogja–Solo bakal dibuka fungsional GRATIS total 14,73 km:\n✅ Prambanan – Purwomartani (11,48 km)\n✅ Trihanggo – Junction Sleman (3,25 km)\n\n⚠️ Catatan penting buat yang melintas:\n• Ada rekayasa lalin & U-turn sementara di depan Pasar Kalasan (dekat RS Panti Rini)\n• Khusus kendaraan Golongan I non-bus\n• Batas kecepatan maksimal 40 km/jam\n• Rest area fungsional tersedia di KM 19A\n• Jam buka bersifat situasional (pantau terus via aplikasi Travoy & info petugas)\n\nMenurutmu libur akhir tahun ini enaknya lewat tol baru atau tetap jalur arteri sambil kulineran di Klaten? Komen di bawah ya, dab! 👇\n\n#povjogjasolo #jalanjogjasolo #toljogjasolo #infojogja #infosolo #klaten #kalasan #prambanan #nataru2026 #tipsperjalanan #infollalin #jogja #solo #fypjogja #fypsolo", "ytTitle": "Tol Jogja-Solo GRATIS 14,73 Km Nataru & Rekayasa Lalin Kalasan! 🚗 #shorts", "ytDesc": "Warga Jogja–Solo wajib save video ini sebelum jalan pas libur Nataru! 🚗✨\n\nKabar gembira buat pejuang Jalan Jogja–Solo! Jelang Nataru 2026/2027, Tol Jogja–Solo bakal dibuka fungsional GRATIS total 14,73 km:\n✅ Prambanan – Purwomartani (11,48 km)\n✅ Trihanggo – Junction Sleman (3,25 km)\n\n⚠️ Catatan penting buat yang melintas:\n• Ada rekayasa lalin & U-turn sementara di depan Pasar Kalasan (dekat RS Panti Rini)\n• Khusus kendaraan Golongan I non-bus\n• Batas kecepatan maksimal 40 km/jam\n• Rest area fungsional tersedia di KM 19A\n• Jam buka bersifat situasional (pantau terus via aplikasi Travoy & info petugas)\n\nMenurutmu libur akhir tahun ini enaknya lewat tol baru atau tetap jalur arteri sambil kulineran di Klaten? Komen di bawah ya, dab! 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #jalanjogjasolo #toljogjasolo #infojogja #infosolo #klaten #kalasan #prambanan #nataru2026 #tipsperjalanan #infollalin #jogja #solo #fypjogja #fypsolo\n\nTags: tol jogja solo, jalan jogja solo, tol jogja solo gratis nataru, rekayasa lalin kalasan, info jogja, info solo, pov jogja solo, shorts", "pinnedComment": "Kalau kamu sendiri pas Nataru nanti tim lewat Tol Baru atau tetap jalur arteri sambil kulineran di Klaten? 👇"}, {"key": "ep02_viral_lawan_arah_ceper", "number": 2, "week": 1, "title": "Episode 2 — Viral Pemotor Lawan Arah di Jalan Jogja-Solo Km 26 Ceper Klaten", "badge": "VIRAL JOGJA - SOLO", "schedule": "Rabu, 9 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-09T19:00:00+07:00", "duration": "47,4 dtk", "size": "10,4 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1t_1z6n3VRZsbzy8966UU0zZxJwJwvMZw", "previewUrl": "https://drive.google.com/file/d/1t_1z6n3VRZsbzy8966UU0zZxJwJwvMZw/view", "caption": "Padahal Jalan Jogja–Solo udah lebar, kok masih ada yang nekat lawan arah di Km 26 Ceper Klaten?! 😱🛵\n\nBelajar dari kejadian viral akhir November kemarin di ruas Desa Jambu Kulon, Ceper, Klaten (Jl. Solo–Jogja Km 26), pengendara motor yang melawan arus akhirnya sudah ditindak tilang oleh polisi.\n\nRuas arteri Jogja–Solo ini ramai banget sama bus & truk besar yang melaju kencang. Jangan sampai cuma gara-gara malas mutar balik, keselamatan sendiri dan orang lain jadi taruhannya ya, dab!\n\nKamu paling sering lihat aksi lawan arah di titik mana sepanjang Jalan Jogja–Solo? Tulis di komentar! 👇\n\n#povjogjasolo #jalanjogjasolo #klaten #ceperklaten #infoklaten #infojogja #infosolo #lalulintas #edukasilalin #viraljogja #viralklaten #fypjogja #fypsolo", "ytTitle": "Viral Pemotor Lawan Arah di Jalan Jogja-Solo Km 26 Ceper Klaten! 😱 #shorts", "ytDesc": "Padahal Jalan Jogja–Solo udah lebar, kok masih ada yang nekat lawan arah di Km 26 Ceper Klaten?! 😱🛵\n\nBelajar dari kejadian viral akhir November kemarin di ruas Desa Jambu Kulon, Ceper, Klaten (Jl. Solo–Jogja Km 26), pengendara motor yang melawan arus akhirnya sudah ditindak tilang oleh polisi.\n\nRuas arteri Jogja–Solo ini ramai banget sama bus & truk besar yang melaju kencang. Jangan sampai cuma gara-gara malas mutar balik, keselamatan sendiri dan orang lain jadi taruhannya ya, dab!\n\nKamu paling sering lihat aksi lawan arah di titik mana sepanjang Jalan Jogja–Solo? Tulis di komentar! 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #jalanjogjasolo #klaten #ceperklaten #infoklaten #infojogja #infosolo #lalulintas #edukasilalin #viraljogja #viralklaten #fypjogja #fypsolo\n\nTags: jalan jogja solo, ceper klaten, viral klaten, lawan arah, info klaten, info jogja, info solo, pov jogja solo, shorts", "pinnedComment": "Jujur, sepanjang Jogja–Solo titik mana yang menurutmu paling sering bikin deg-degan pas nyetir? Tulis di bawah ya! 👇"}, {"key": "ep03_update_tol_bokoharjo_maguwo", "number": 3, "week": 1, "title": "Episode 3 — Update Mega Proyek Tol Jogja-Solo: Purwomartani, Maguwoharjo & Akses Bokoharjo", "badge": "UPDATE TOL JOGJA", "schedule": "Kamis, 10 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-10T19:00:00+07:00", "duration": "47,8 dtk", "size": "10,6 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=16i_WascqejmpmW5DTXx53P-_szKaVQ1L", "previewUrl": "https://drive.google.com/file/d/16i_WascqejmpmW5DTXx53P-_szKaVQ1L/view", "caption": "Wajah baru Jalan Jogja–Solo & Ringroad Timur! Warga Bantul–Gunungkidul juga bakal kebagian akses tol baru! 🏗️🛣️\n\nUpdate progres proyek Tol Jogja–Solo:\n✅ Ruas Prambanan – Purwomartani makin mendekati rampung\n✅ Pilar tol layang ruas Purwomartani – Maguwoharjo terus dikebut\n✅ Akses Bokoharjo (total 3 km, sudah terbangun ±1,9 km) disiapkan untuk menyambung ke jalur Sleman–Gunungkidul dan ditarget fungsional Lebaran 2027\n\nKalau sudah tersambung semua, arus ke Bantul dan Gunungkidul nggak perlu numpuk lagi di simpang Adisutjipto & Piyungan! Menurutmu bakal seberapa membantu nih, dab? 👇\n\n#povjogjasolo #toljogjasolo #ringroadjogja #maguwoharjo #bokoharjo #gunungkidul #infojogja #sleman #jalanjogjasolo #infrastruktur #fypjogja #fypsolo", "ytTitle": "Update Tol Layang Jogja-Solo Maguwoharjo & Akses Bokoharjo Gunungkidul! 🏗️ #shorts", "ytDesc": "Wajah baru Jalan Jogja–Solo & Ringroad Timur! Warga Bantul–Gunungkidul juga bakal kebagian akses tol baru! 🏗️🛣️\n\nUpdate progres proyek Tol Jogja–Solo:\n✅ Ruas Prambanan – Purwomartani makin mendekati rampung\n✅ Pilar tol layang ruas Purwomartani – Maguwoharjo terus dikebut\n✅ Akses Bokoharjo (total 3 km, sudah terbangun ±1,9 km) disiapkan untuk menyambung ke jalur Sleman–Gunungkidul dan ditarget fungsional Lebaran 2027\n\nKalau sudah tersambung semua, arus ke Bantul dan Gunungkidul nggak perlu numpuk lagi di simpang Adisutjipto & Piyungan! Menurutmu bakal seberapa membantu nih, dab? 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #toljogjasolo #ringroadjogja #maguwoharjo #bokoharjo #gunungkidul #infojogja #sleman #jalanjogjasolo #infrastruktur #fypjogja #fypsolo\n\nTags: tol jogja solo, tol layang maguwoharjo, exit tol bokoharjo, ringroad jogja, gunungkidul, info jogja, pov jogja solo, shorts", "pinnedComment": "Warga Sleman, Bantul, dan Gunungkidul hadir! Nungguin banget akses tol Bokoharjo selesai nggak nih? 👇"}, {"key": "ep04_kuliner_legendaris_jogja_solo", "number": 4, "week": 1, "title": "Episode 4 — 3 Kuliner Legendaris Wajib Singgah di Jalur Jalan Jogja-Solo", "badge": "KULINER JOGJA - SOLO", "schedule": "Jumat, 11 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-11T19:00:00+07:00", "duration": "54,0 dtk", "size": "11,8 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1jWdbgafy4WHHZ-vTeu8HycfuUoudR7cu", "previewUrl": "https://drive.google.com/file/d/1jWdbgafy4WHHZ-vTeu8HycfuUoudR7cu/view", "caption": "Lewat Jalan Jogja–Solo tapi cuma lewat doang? Save dulu 3 kuliner legendaris jalur Klaten ini! 🍜🍗\n\nSekalian istirahat nyetir di tengah rute Jogja–Solo, 3 kuliner legendaris ini wajib masuk daftar mampir:\n1️⃣ Sop Ayam Pak Min Klaten — kuah bening gurih & ayam kampung empuk\n2️⃣ Soto Bebek & Soto Garing khas Klaten — rasa otentik & unik\n3️⃣ Ayam Panggang Klaten — bumbu rempah santan medok, cocok bareng keluarga\n\nHarganya ramah kantong (mulai Rp15–25 ribuan untuk sop/soto) dan aksesnya gampang dari jalur arteri! Kamu punya rekomendasi warung favorit lain di sepanjang Jalan Jogja–Solo? Share di komentar dong! 👇\n\n#povjogjasolo #kulinerklaten #kulinerjogja #kulinersolo #sopayampakmin #jalanjogjasolo #wisatakuliner #infojogja #infosolo #klaten #fypjogja #fypsolo", "ytTitle": "3 Kuliner Legendaris Wajib Mampir di Jalur Jalan Jogja-Solo! 🍜 #shorts", "ytDesc": "Lewat Jalan Jogja–Solo tapi cuma lewat doang? Save dulu 3 kuliner legendaris jalur Klaten ini! 🍜🍗\n\nSekalian istirahat nyetir di tengah rute Jogja–Solo, 3 kuliner legendaris ini wajib masuk daftar mampir:\n1️⃣ Sop Ayam Pak Min Klaten — kuah bening gurih & ayam kampung empuk\n2️⃣ Soto Bebek & Soto Garing khas Klaten — rasa otentik & unik\n3️⃣ Ayam Panggang Klaten — bumbu rempah santan medok, cocok bareng keluarga\n\nHarganya ramah kantong (mulai Rp15–25 ribuan untuk sop/soto) dan aksesnya gampang dari jalur arteri! Kamu punya rekomendasi warung favorit lain di sepanjang Jalan Jogja–Solo? Share di komentar dong! 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #kulinerklaten #kulinerjogja #kulinersolo #sopayampakmin #jalanjogjasolo #wisatakuliner #infojogja #infosolo #klaten #fypjogja #fypsolo\n\nTags: kuliner klaten, sop ayam pak min, kuliner jalan jogja solo, soto klaten, ayam panggang klaten, wisata kuliner jogja solo, shorts", "pinnedComment": "Spill warung makan paling enak tapi jarang orang tahu di sepanjang Jalan Jogja–Solo dong! Nanti kita bahas di episode berikutnya 👇🍜"}, {"key": "ep05_panduan_gerbang_tol_jogja_solo", "number": 5, "week": 1, "title": "Episode 5 — Jangan Salah Exit! Panduan Gerbang Tol Jogja-Solo & Estimasi Saldo E-Toll", "badge": "PANDUAN TOL", "schedule": "Sabtu, 12 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-12T19:00:00+07:00", "duration": "49,7 dtk", "size": "10,7 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZFN32ZBDITwLMd0rg5GeB9yCji1q_lys", "previewUrl": "https://drive.google.com/file/d/1ZFN32ZBDITwLMd0rg5GeB9yCji1q_lys/view", "caption": "Baru pertama kali lewat Tol Jogja–Solo? WAJIB SAVE biar nggak salah exit dan nggak kurang saldo e-toll! 🛣️💳\n\nUrutan Gerbang Tol Jogja–Solo (dari arah Solo/Kartasura ke Jogja):\n1️⃣ GT Kartasura (akses Trans Jawa / Solo)\n2️⃣ GT Banyudono (Boyolali)\n3️⃣ GT Polanharjo (dekat wisata Umbul Klaten)\n4️⃣ GT Klaten (Kota Klaten)\n5️⃣ GT Prambanan (langsung arah Candi Prambanan & Jogja)\n➕ Plus ruas fungsional Purwomartani saat libur Nataru!\n\n💳 Estimasi Tarif Golongan I:\n• Kartasura – Klaten: Rp42.500\n• Kartasura – Prambanan: Rp57.000 (siapkan saldo minimal Rp120.000 kalau PP)\n⏱️ Waktu tempuh dipangkas dari ±90–120 menit (arteri padat) jadi ±30–45 menit!\n\nKamu paling sering keluar di gerbang tol mana nih, dab? 👇\n\n#povjogjasolo #toljogjasolo #tariftoljogjasolo #gerbangtolprambanan #infojogja #infosolo #klaten #tipsperjalanan #jalanjogjasolo #fypjogja #fypsolo", "ytTitle": "Jangan Salah Exit! Urutan 6 Gerbang Tol Jogja-Solo & Tarif 2026 🛣️ #shorts", "ytDesc": "Baru pertama kali lewat Tol Jogja–Solo? WAJIB SAVE biar nggak salah exit dan nggak kurang saldo e-toll! 🛣️💳\n\nUrutan Gerbang Tol Jogja–Solo (dari arah Solo/Kartasura ke Jogja):\n1️⃣ GT Kartasura (akses Trans Jawa / Solo)\n2️⃣ GT Banyudono (Boyolali)\n3️⃣ GT Polanharjo (dekat wisata Umbul Klaten)\n4️⃣ GT Klaten (Kota Klaten)\n5️⃣ GT Prambanan (langsung arah Candi Prambanan & Jogja)\n➕ Plus ruas fungsional Purwomartani saat libur Nataru!\n\n💳 Estimasi Tarif Golongan I:\n• Kartasura – Klaten: Rp42.500\n• Kartasura – Prambanan: Rp57.000 (siapkan saldo minimal Rp120.000 kalau PP)\n⏱️ Waktu tempuh dipangkas dari ±90–120 menit (arteri padat) jadi ±30–45 menit!\n\nKamu paling sering keluar di gerbang tol mana nih, dab? 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #toljogjasolo #tariftoljogjasolo #gerbangtolprambanan #infojogja #infosolo #klaten #tipsperjalanan #jalanjogjasolo #fypjogja #fypsolo\n\nTags: gerbang tol jogja solo, tarif tol jogja solo, gt prambanan, gt klaten, gt polanharjo, tips perjalanan jogja solo, shorts", "pinnedComment": "Bagikan video ini ke teman atau keluarga yang mau liburan ke Jogja–Solo biar nggak nyasar exit tol ya! 🚗✨"}, {"key": "ep06_titik_macet_jam_berangkat", "number": 6, "week": 1, "title": "Episode 6 — 4 Titik Langganan Padat Jalan Jogja-Solo & Jam Terbaik Berangkat Liburan", "badge": "TIPS ANTI MACET", "schedule": "Minggu, 13 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-13T19:00:00+07:00", "duration": "48,9 dtk", "size": "10,9 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1pWR0GsKb-0eeFsrGaG2NbvEvE4tBQlEu", "previewUrl": "https://drive.google.com/file/d/1pWR0GsKb-0eeFsrGaG2NbvEvE4tBQlEu/view", "caption": "Males kejebak macet di Jalan Jogja–Solo pas weekend atau libur Nataru? Save dulu jadwal jam berangkat ini! 🚦🚗\n\nTitik langganan padat di jalur arteri Jogja–Solo:\n⚠️ Pasar Kalasan & Simpang Prambanan\n⚠️ Deretan bangjo Kota Klaten, Ceper & Delanggu\n⚠️ Simpang Kartasura\n\n✅ Jam berangkat paling nyaman & lengang:\n• Pagi: 05.30 – 07.00 WIB\n• Malam: di atas 20.00 WIB\n\n❌ Jam puncak paling padat:\n• 09.00 – 11.30 WIB & 15.30 – 18.30 WIB (kalau terpaksa lewat jam ini, opsi Tol Jogja–Solo bisa jadi penyelamat!)\n\nKamu sendiri tim berangkat pagi buta atau malam santai nih? Komen di bawah! 👇\n\n#povjogjasolo #jalanjogjasolo #infollalin #tipsperjalanan #infojogja #infosolo #klaten #prambanan #kartasura #nataru2026 #fypjogja #fypsolo", "ytTitle": "Anti Macet! 4 Titik Padat Jalan Jogja-Solo & Jam Berangkat Paling Lancar 🚦 #shorts", "ytDesc": "Males kejebak macet di Jalan Jogja–Solo pas weekend atau libur Nataru? Save dulu jadwal jam berangkat ini! 🚦🚗\n\nTitik langganan padat di jalur arteri Jogja–Solo:\n⚠️ Pasar Kalasan & Simpang Prambanan\n⚠️ Deretan bangjo Kota Klaten, Ceper & Delanggu\n⚠️ Simpang Kartasura\n\n✅ Jam berangkat paling nyaman & lengang:\n• Pagi: 05.30 – 07.00 WIB\n• Malam: di atas 20.00 WIB\n\n❌ Jam puncak paling padat:\n• 09.00 – 11.30 WIB & 15.30 – 18.30 WIB (kalau terpaksa lewat jam ini, opsi Tol Jogja–Solo bisa jadi penyelamat!)\n\nKamu sendiri tim berangkat pagi buta atau malam santai nih? Komen di bawah! 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #jalanjogjasolo #infollalin #tipsperjalanan #infojogja #infosolo #klaten #prambanan #kartasura #nataru2026 #fypjogja #fypsolo\n\nTags: macet jalan jogja solo, tips perjalanan jogja solo, info lalin jogja solo, kalasan, prambanan, kartasura, nataru 2026, shorts", "pinnedComment": "Rekor terlamamu kejebak macet di Jalan Jogja–Solo berapa jam nih? Cerita di bawah 😂👇"}, {"key": "ep07_spot_wisata_dekat_jogja_solo", "number": 7, "week": 1, "title": "Episode 7 — Capek Nyetir? 3 Spot Wisata & Sunset Keren Dekat Jalan Jogja-Solo", "badge": "WISATA JOGJA - SOLO", "schedule": "Senin, 14 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-14T19:00:00+07:00", "duration": "55,1 dtk", "size": "12,1 MB", "pace": "Normal (+10%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZNGFiR3AaOpgwJVwFrMWfgvTBCpml4ln", "previewUrl": "https://drive.google.com/file/d/1ZNGFiR3AaOpgwJVwFrMWfgvTBCpml4ln/view", "caption": "Capek nyetir Jogja–Solo? Mampir bentar ke 3 spot healing keren yang cuma beberapa menit dari jalan utama! 🌅💧\n\nRekomendasi spot singgah dekat Jalan Jogja–Solo (gampang diakses dari arteri maupun Tol Jogja–Solo):\n1️⃣ Candi Prambanan — ikon megah persis tepi Jalan Jogja–Solo, wajib foto pas golden hour!\n2️⃣ Perbukitan Prambanan / Obelix Hills — spot sunset dari ketinggian & tempat nongkrong santai\n3️⃣ Wisata Umbul Polanharjo Klaten — mata air alami sebening kaca, dekat banget dari GT Polanharjo!\n\n⏰ Tips jam terbaik:\n• Umbul Klaten: pagi 07.00–09.00 WIB\n• Area Prambanan: sore 16.00–17.30 WIB\n\nMinggu depan kamu pengin Mas POV bahas tempat atau berita apa lagi di sepanjang Jalan Jogja–Solo? Request di komentar ya! 👇\n\n#povjogjasolo #wisatajogja #wisataklaten #candiprambanan #umbulklaten #obelixhills #jalanjogjasolo #infojogja #infosolo #healingjogja #fypjogja #fypsolo", "ytTitle": "Capek Nyetir? 3 Spot Wisata & Sunset Keren Dekat Jalan Jogja-Solo! 🌅 #shorts", "ytDesc": "Capek nyetir Jogja–Solo? Mampir bentar ke 3 spot healing keren yang cuma beberapa menit dari jalan utama! 🌅💧\n\nRekomendasi spot singgah dekat Jalan Jogja–Solo (gampang diakses dari arteri maupun Tol Jogja–Solo):\n1️⃣ Candi Prambanan — ikon megah persis tepi Jalan Jogja–Solo, wajib foto pas golden hour!\n2️⃣ Perbukitan Prambanan / Obelix Hills — spot sunset dari ketinggian & tempat nongkrong santai\n3️⃣ Wisata Umbul Polanharjo Klaten — mata air alami sebening kaca, dekat banget dari GT Polanharjo!\n\n⏰ Tips jam terbaik:\n• Umbul Klaten: pagi 07.00–09.00 WIB\n• Area Prambanan: sore 16.00–17.30 WIB\n\nMinggu depan kamu pengin Mas POV bahas tempat atau berita apa lagi di sepanjang Jalan Jogja–Solo? Request di komentar ya! 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #wisatajogja #wisataklaten #candiprambanan #umbulklaten #obelixhills #jalanjogjasolo #infojogja #infosolo #healingjogja #fypjogja #fypsolo\n\nTags: wisata jogja solo, candi prambanan, obelix hills, umbul klaten, wisata klaten, wisata jogja, pov jogja solo, shorts", "pinnedComment": "Dari 3 spot di atas, mana yang paling pengin kamu datangi pas liburan nanti? Atau ada hidden gem lain di jalur Jogja–Solo? 👇✨"}, {"key": "ep08_pembatasan_truk_odol_nataru", "number": 8, "week": 2, "title": "Episode 8 — Pembatasan Truk Barang 18 Des–5 Jan & Penertiban ODOL di Tol Jogja-Solo", "badge": "INFO NATARU", "schedule": "Selasa, 15 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-15T19:00:00+07:00", "duration": "56,7 dtk", "size": "12,4 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1dpdmslzFZFSKTq8LrlQ4-uepjP8hgw4V", "previewUrl": "https://drive.google.com/file/d/1dpdmslzFZFSKTq8LrlQ4-uepjP8hgw4V/view", "caption": "Kabar lega buat yang mau melintas Jalan & Tol Jogja–Solo saat Nataru! Truk angkutan barang resmi dibatasi 🚛✅\n\nBerdasarkan SKB Kemenhub, Kemen PU, dan Korlantas Polri:\n📅 Pembatasan operasional truk barang di tol & arteri berlaku mulai 18 Desember 2026 hingga 5 Januari 2027 (pengecualian untuk angkutan BBM, sembako & kebutuhan pokok).\n⏰ Di ruas tol fungsional berlaku pukul 07.00–17.00 WIB sesuai diskresi petugas.\n⚖️ PT Jasamarga Jogja–Solo bersama Dishub & Polisi juga gencar melakukan pengawasan truk ODOL di Rest Area KM 19A menuju Zero ODOL 2027.\n\nMenurutmu aturan ini bikin perjalanan libur akhir tahun di jalur Jogja–Solo makin aman nggak, dab? 👇\n\n#povjogjasolo #toljogjasolo #jalanjogjasolo #nataru2026 #infollalin #zeroodol #infojogja #infosolo #klaten #tipsperjalanan #fypjogja #fypsolo", "ytTitle": "Truk Barang Dibatasi 18 Des–5 Jan & Razia ODOL Tol Jogja-Solo! 🚛 #shorts", "ytDesc": "Kabar lega buat yang mau melintas Jalan & Tol Jogja–Solo saat Nataru! Truk angkutan barang resmi dibatasi 🚛✅\n\nBerdasarkan SKB Kemenhub, Kemen PU, dan Korlantas Polri:\n📅 Pembatasan operasional truk barang di tol & arteri berlaku mulai 18 Desember 2026 hingga 5 Januari 2027 (pengecualian untuk angkutan BBM, sembako & kebutuhan pokok).\n⏰ Di ruas tol fungsional berlaku pukul 07.00–17.00 WIB sesuai diskresi petugas.\n⚖️ PT Jasamarga Jogja–Solo bersama Dishub & Polisi juga gencar melakukan pengawasan truk ODOL di Rest Area KM 19A menuju Zero ODOL 2027.\n\nMenurutmu aturan ini bikin perjalanan libur akhir tahun di jalur Jogja–Solo makin aman nggak, dab? 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #toljogjasolo #jalanjogjasolo #nataru2026 #infollalin #zeroodol #infojogja #infosolo #klaten #tipsperjalanan #fypjogja #fypsolo\n\nTags: pembatasan truk nataru, tol jogja solo, jalan jogja solo, zero odol, rest area km 19a, info lalin nataru, shorts", "pinnedComment": "Setuju nggak kalau pengawasan truk ODOL di jalur Jogja–Solo diperketat terus bahkan di luar musim liburan? Komen di bawah ya! 👇"}, {"key": "ep09_gt_trihanggo_siluet_ratu_boko", "number": 9, "week": 2, "title": "Episode 9 — Keren! Gerbang Tol Trihanggo Sleman Usung Siluet Keraton Ratu Boko", "badge": "IKON BARU JOGJA", "schedule": "Rabu, 16 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-16T19:00:00+07:00", "duration": "59,2 dtk", "size": "12,8 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1efFnO2Parjt60i_uYRu52FQXyOc_zl9n", "previewUrl": "https://drive.google.com/file/d/1efFnO2Parjt60i_uYRu52FQXyOc_zl9n/view", "caption": "Bukan gerbang tol biasa! Gerbang Tol Trihanggo Sleman bakal dihiasi siluet Keraton Ratu Boko! 🏛️🛣️\n\nAtas usulan Keraton Yogyakarta, Gerbang Tol Trihanggo di ruas Tol Jogja–Solo Seksi 2.2B mengusung konsep arsitektur siluet ikonik Candi/Keraton Ratu Boko.\n\nRuas GT Trihanggo – Junction Sleman (3,25 km) ini juga masuk daftar jalur yang disiapkan beroperasi fungsional GRATIS saat libur Nataru 2026/2027!\n⚠️ Ingat saat melintas: khusus Golongan I non-bus, kecepatan maks 40 km/jam, dan jangan berhenti foto di badan jalan tol ya, dab!\n\nDari 1 sampai 10, berapa nilai desain gerbang tol khas Jogja ini menurutmu? 👇\n\n#povjogjasolo #toljogjasolo #gerbangtoltrihanggo #sleman #ratuboko #infojogja #jogjaistimewa #nataru2026 #jalanjogjasolo #fypjogja #fypsolo", "ytTitle": "Keren! Gerbang Tol Trihanggo Sleman Usung Siluet Keraton Ratu Boko 🏛️ #shorts", "ytDesc": "Bukan gerbang tol biasa! Gerbang Tol Trihanggo Sleman bakal dihiasi siluet Keraton Ratu Boko! 🏛️🛣️\n\nAtas usulan Keraton Yogyakarta, Gerbang Tol Trihanggo di ruas Tol Jogja–Solo Seksi 2.2B mengusung konsep arsitektur siluet ikonik Candi/Keraton Ratu Boko.\n\nRuas GT Trihanggo – Junction Sleman (3,25 km) ini juga masuk daftar jalur yang disiapkan beroperasi fungsional GRATIS saat libur Nataru 2026/2027!\n⚠️ Ingat saat melintas: khusus Golongan I non-bus, kecepatan maks 40 km/jam, dan jangan berhenti foto di badan jalan tol ya, dab!\n\nDari 1 sampai 10, berapa nilai desain gerbang tol khas Jogja ini menurutmu? 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #toljogjasolo #gerbangtoltrihanggo #sleman #ratuboko #infojogja #jogjaistimewa #nataru2026 #jalanjogjasolo #fypjogja #fypsolo\n\nTags: gerbang tol trihanggo, tol jogja solo, ratu boko, sleman, info jogja, junction sleman, tol nataru, shorts", "pinnedComment": "Warga Sleman mana suaranya?! Bakal jadi gerbang tol paling estetik di Indonesia nggak nih? 🏛️✨👇"}, {"key": "ep10_krl_vs_tol_jogja_solo", "number": 10, "week": 2, "title": "Episode 10 — KRL Jogja-Solo Rp8.000 vs Mobil Lewat Tol Rp57.000: Pilih Mana Pas Nataru?", "badge": "TIPS HEMAT", "schedule": "Kamis, 17 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-17T19:00:00+07:00", "duration": "58,3 dtk", "size": "12,7 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1sPNCvrAuwCzgi3b5yn61KZ4qEITcd14c", "previewUrl": "https://drive.google.com/file/d/1sPNCvrAuwCzgi3b5yn61KZ4qEITcd14c/view", "caption": "Jogja–Solo pas libur Nataru enaknya naik KRL Rp8.000 atau bawa mobil lewat Tol Rp57.000? Ini hitungan jujurnya! 🚆🚗\n\nBiar nggak bingung pilih transportasi antara Yogyakarta & Solo:\n🚆 KRL Jogja–Solo:\n• Tarif: Rp8.000 flat sekali jalan (jadwal baru berlaku mulai 1 Desember 2026)\n• Paling cocok buat: pergi 1–2 orang, tujuan pusat kota (Tugu/Malioboro/Solo Balapan), anti ribet parkir!\n\n🚗 Mobil lewat Tol Jogja–Solo:\n• Tarif: Rp57.000 (Kartasura–Prambanan, Golongan I) + BBM\n• Paling cocok buat: keluarga 4–6 orang, bawa koper/oleh-oleh, mau mampir wisata pinggir kota (Prambanan/Umbul/Gunungkidul)\n\nKalau kamu sendiri lebih sering jadi tim KRL atau tim mobil nih, dab? 👇\n\n#povjogjasolo #krljogjasolo #toljogjasolo #wisatajogja #wisatasolo #tipsliburan #nataru2026 #infojogja #infosolo #jalanjogjasolo #fypjogja #fypsolo", "ytTitle": "KRL Jogja-Solo Rp8.000 vs Mobil Tol Rp57.000: Lebih Untung Mana? 🚆🚗 #shorts", "ytDesc": "Jogja–Solo pas libur Nataru enaknya naik KRL Rp8.000 atau bawa mobil lewat Tol Rp57.000? Ini hitungan jujurnya! 🚆🚗\n\nBiar nggak bingung pilih transportasi antara Yogyakarta & Solo:\n🚆 KRL Jogja–Solo:\n• Tarif: Rp8.000 flat sekali jalan (jadwal baru berlaku mulai 1 Desember 2026)\n• Paling cocok buat: pergi 1–2 orang, tujuan pusat kota (Tugu/Malioboro/Solo Balapan), anti ribet parkir!\n\n🚗 Mobil lewat Tol Jogja–Solo:\n• Tarif: Rp57.000 (Kartasura–Prambanan, Golongan I) + BBM\n• Paling cocok buat: keluarga 4–6 orang, bawa koper/oleh-oleh, mau mampir wisata pinggir kota (Prambanan/Umbul/Gunungkidul)\n\nKalau kamu sendiri lebih sering jadi tim KRL atau tim mobil nih, dab? 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #krljogjasolo #toljogjasolo #wisatajogja #wisatasolo #tipsliburan #nataru2026 #infojogja #infosolo #jalanjogjasolo #fypjogja #fypsolo\n\nTags: krl jogja solo, jadwal krl jogja solo, tol jogja solo, tarif tol jogja solo, wisata jogja solo, tips hemat liburan, shorts", "pinnedComment": "Jujur, pas libur panjang lebih enak naik KRL Rp8.000 santai atau bawa mobil sendiri biar bebas mampir? Komen di bawah! 👇"}, {"key": "ep11_tol_jogja_solo_upn_ringroad", "number": 11, "week": 2, "title": "Episode 11 — Dampak Tol Jogja-Solo di Ringroad Utara: Patung Perjuangan UPN Dipindah!", "badge": "UPDATE RINGROAD", "schedule": "Jumat, 18 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-18T19:00:00+07:00", "duration": "56,2 dtk", "size": "12,3 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1e1Aak-YRR0ViBybr61MdN0EWkCq6aSw6", "previewUrl": "https://drive.google.com/file/d/1e1Aak-YRR0ViBybr61MdN0EWkCq6aSw6/view", "caption": "Alumni & mahasiswa UPN Veteran Jogja pasti sadar perubahan besar di Ringroad Utara ini! 🎓🛣️\n\nPembangunan Tol Jogja–Solo Seksi 2 di kawasan Ringroad Utara berdampak pada sekitar 3.016 m² lahan depan kampus UPN \"Veteran\" Yogyakarta:\n• Patung Perjuangan ikonik telah dipindahkan ke bagian dalam lingkungan kampus\n• Area terdampak meliputi Pos Satpam, Markas Menwa, ATM Center, hingga sisi timur kampus\n• Pihak kampus mendukung kepentingan umum sekaligus menyiapkan rencana pintu masuk otomatis (smart gate)\n\nBuat yang tiap hari lewat Ringroad Utara (Maguwoharjo–UPN–Condongcatur), tetap hati-hati di area penyempitan jalur lambat ya, dab!\n\nAlumni atau pejuang Ringroad Utara absen di komentar dong! 👇\n\n#povjogjasolo #toljogjasolo #upnveteranyogyakarta #ringroadutara #ringroadjogja #infojogja #sleman #mahasiswajogja #jalanjogjasolo #fypjogja #fypsolo", "ytTitle": "Alumni UPN Kaget! Patung Perjuangan Dipindah Imbas Tol Jogja-Solo 🎓 #shorts", "ytDesc": "Alumni & mahasiswa UPN Veteran Jogja pasti sadar perubahan besar di Ringroad Utara ini! 🎓🛣️\n\nPembangunan Tol Jogja–Solo Seksi 2 di kawasan Ringroad Utara berdampak pada sekitar 3.016 m² lahan depan kampus UPN \"Veteran\" Yogyakarta:\n• Patung Perjuangan ikonik telah dipindahkan ke bagian dalam lingkungan kampus\n• Area terdampak meliputi Pos Satpam, Markas Menwa, ATM Center, hingga sisi timur kampus\n• Pihak kampus mendukung kepentingan umum sekaligus menyiapkan rencana pintu masuk otomatis (smart gate)\n\nBuat yang tiap hari lewat Ringroad Utara (Maguwoharjo–UPN–Condongcatur), tetap hati-hati di area penyempitan jalur lambat ya, dab!\n\nAlumni atau pejuang Ringroad Utara absen di komentar dong! 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #toljogjasolo #upnveteranyogyakarta #ringroadutara #ringroadjogja #infojogja #sleman #mahasiswajogja #jalanjogjasolo #fypjogja #fypsolo\n\nTags: upn veteran yogyakarta, tol jogja solo, ringroad utara jogja, sleman, info jogja, mahasiswa jogja, shorts", "pinnedComment": "Warga Condongcatur, Maguwoharjo, dan alumni UPN hadir! Kaget nggak lihat perubahan Ringroad Utara sekarang? 👇"}, {"key": "ep12_bahaya_bahu_jalan_tol", "number": 12, "week": 2, "title": "Episode 12 — WAJIB TAHU! Bahaya Ganti Ban di Bahu Jalan Tol Jogja-Solo & Cara Amannya", "badge": "EDUKASI KESELAMATAN", "schedule": "Sabtu, 19 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-19T19:00:00+07:00", "duration": "56,8 dtk", "size": "12,4 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1xypfXPWYktPKa3bcOsdD65b_Gjtphg-1", "previewUrl": "https://drive.google.com/file/d/1xypfXPWYktPKa3bcOsdD65b_Gjtphg-1/view", "caption": "WAJIB SAVE & SHARE ke keluarga sebelum masuk Tol Jogja–Solo! Jangan pernah asal ganti ban di bahu jalan tol! 🚨🛑\n\nBelajar dari tragedi di bahu Jalan Tol Jogja–Solo, lakukan 3 langkah darurat ini kalau mobil tiba-tiba bermasalah di tol:\n1️⃣ Tepikan mobil serapat mungkin ke kiri & nyalakan lampu hazard\n2️⃣ Pasang segitiga pengaman minimal 50 meter di belakang mobil\n3️⃣ SEMUA penumpang wajib turun dan menunggu di balik pagar pembatas (guardrail), JANGAN diam di dalam mobil atau berdiri di aspal!\n4️⃣ Hubungi Call Center Jasa Marga 24 Jam di 14080 (atau Call Center 133) untuk pengawalan petugas patroli\n\nSemoga kita semua selalu diberi keselamatan di perjalanan Jogja–Solo ya, dab! 🙏\n\n#povjogjasolo #toljogjasolo #safetydriving #keselamatanberkendara #jasamarga #tipsberkendara #infojogja #infosolo #nataru2026 #fypjogja #fypsolo", "ytTitle": "WAJIB TAHU! Bahaya Ganti Ban di Bahu Jalan Tol & Nomor Darurat 14080 🚨 #shorts", "ytDesc": "WAJIB SAVE & SHARE ke keluarga sebelum masuk Tol Jogja–Solo! Jangan pernah asal ganti ban di bahu jalan tol! 🚨🛑\n\nBelajar dari tragedi di bahu Jalan Tol Jogja–Solo, lakukan 3 langkah darurat ini kalau mobil tiba-tiba bermasalah di tol:\n1️⃣ Tepikan mobil serapat mungkin ke kiri & nyalakan lampu hazard\n2️⃣ Pasang segitiga pengaman minimal 50 meter di belakang mobil\n3️⃣ SEMUA penumpang wajib turun dan menunggu di balik pagar pembatas (guardrail), JANGAN diam di dalam mobil atau berdiri di aspal!\n4️⃣ Hubungi Call Center Jasa Marga 24 Jam di 14080 (atau Call Center 133) untuk pengawalan petugas patroli\n\nSemoga kita semua selalu diberi keselamatan di perjalanan Jogja–Solo ya, dab! 🙏\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #toljogjasolo #safetydriving #keselamatanberkendara #jasamarga #tipsberkendara #infojogja #infosolo #nataru2026 #fypjogja #fypsolo\n\nTags: tol jogja solo, bahaya bahu jalan tol, jasa marga 14080, safety driving, tips berkendara tol, keselamatan lalu lintas, shorts", "pinnedComment": "Bagikan video ini ke grup keluarga atau teman yang sering nyetir lewat tol ya — info kecil ini bisa menyelamatkan nyawa 🙏🚗"}, {"key": "ep13_tol_jogja_solo_spklu_green", "number": 13, "week": 2, "title": "Episode 13 — Mobil Listrik Makin Aman! Tol Jogja-Solo Siapkan SPKLU & Green Corridor", "badge": "TOL RAMAH LINGKUNGAN", "schedule": "Minggu, 20 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-20T19:00:00+07:00", "duration": "57,0 dtk", "size": "12,5 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1S8r1leboReSJHpjUKxcll6zk1KjQ5xuz", "previewUrl": "https://drive.google.com/file/d/1S8r1leboReSJHpjUKxcll6zk1KjQ5xuz/view", "caption": "Road trip Jogja–Solo pakai mobil listrik makin tenang! Tol Jogja–Solo kembangkan SPKLU & Green Corridor! ⚡🌿\n\nPT Jasamarga Jogja–Solo terus mendorong konsep jalan tol ramah lingkungan (Green Corridor) lewat penyediaan fasilitas SPKLU di rest area, pengendalian emisi, serta penanaman pohon teduh (trembesi, tanjung, asem jawa) di sepanjang koridor.\n\n⚡ Tips liburan Nataru pakai EV ke Jogja–Solo:\n• Pastikan baterai >80% sebelum berangkat\n• Cek titik SPKLU aktif via PLN Mobile & pantau arus via Travoy\n• Jaga kecepatan stabil biar baterai makin irit!\n\nKamu sendiri udah pernah coba road trip Jogja–Solo pakai mobil listrik, atau masih tim bensin/hybrid nih? 👇\n\n#povjogjasolo #toljogjasolo #mobillistrik #spklu #evindonesia #greencorridor #infojogja #infosolo #roadtripjogja #fypjogja #fypsolo", "ytTitle": "Mobil Listrik Makin Aman! Tol Jogja-Solo Siapkan SPKLU & Green Corridor ⚡ #shorts", "ytDesc": "Road trip Jogja–Solo pakai mobil listrik makin tenang! Tol Jogja–Solo kembangkan SPKLU & Green Corridor! ⚡🌿\n\nPT Jasamarga Jogja–Solo terus mendorong konsep jalan tol ramah lingkungan (Green Corridor) lewat penyediaan fasilitas SPKLU di rest area, pengendalian emisi, serta penanaman pohon teduh (trembesi, tanjung, asem jawa) di sepanjang koridor.\n\n⚡ Tips liburan Nataru pakai EV ke Jogja–Solo:\n• Pastikan baterai >80% sebelum berangkat\n• Cek titik SPKLU aktif via PLN Mobile & pantau arus via Travoy\n• Jaga kecepatan stabil biar baterai makin irit!\n\nKamu sendiri udah pernah coba road trip Jogja–Solo pakai mobil listrik, atau masih tim bensin/hybrid nih? 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #toljogjasolo #mobillistrik #spklu #evindonesia #greencorridor #infojogja #infosolo #roadtripjogja #fypjogja #fypsolo\n\nTags: tol jogja solo, spklu tol jogja solo, mobil listrik jogja solo, green corridor, road trip ev, info jogja solo, shorts", "pinnedComment": "Yang sudah pernah bawa mobil listrik lewat Tol Jogja–Solo, spill pengalamannya dong! Irit banget nggak sih? ⚡👇"}, {"key": "ep14_diskon_tol_30_persen_nataru", "number": 14, "week": 2, "title": "Episode 14 — HARI INI! Diskon Tarif Tol 30% Nataru 21–22 Des & Persiapan Arus Natal", "badge": "PROMO NATARU", "schedule": "Senin, 21 Des 2026 — 19:00 WIB", "scheduleIso": "2026-12-21T19:00:00+07:00", "duration": "58,7 dtk", "size": "12,9 MB", "pace": "Suara Santai (+0%)", "location": "Yogyakarta / Jalan Jogja-Solo", "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZckYr_e42e7R42XCFCIZC3cQppy5znJU", "previewUrl": "https://drive.google.com/file/d/1ZckYr_e42e7R42XCFCIZC3cQppy5znJU/view", "caption": "CATAT! Diskon Tarif Tol 30% berlaku 21–22 Desember 2026 + ruas fungsional Tol Jogja–Solo tetap GRATIS! 🎉🛣️\n\nKabar gembira buat yang mau mudik atau liburan Natal lewat Tol Trans Jawa menuju Solo & Yogyakarta:\n✅ Diskon tarif tol 30% di 27 ruas tol (termasuk jaringan Jasa Marga) berlaku 21–22 Desember 2026\n✅ Wajib transaksi non-tunai pakai 1 kartu e-toll yang sama dengan saldo mencukupi\n✅ Plus ruas fungsional Tol Jogja–Solo (Prambanan–Purwomartani & Trihanggo–Junction Sleman) dibuka GRATIS!\n\n🌧️ Jangan lupa cek wiper, ban, rem karena sudah musim hujan, dan cek jadwal di aplikasi Travoy sebelum berangkat.\n\nJadi gas liburan ke Jogja–Solo minggu ini nggak, dab? Tulis di bawah! 👇\n\n#povjogjasolo #diskontol #toljogjasolo #nataru2026 #liburnatal #infojogja #infosolo #jasamarga #tipsperjalanan #jalanjogjasolo #fypjogja #fypsolo", "ytTitle": "CATAT! Diskon Tarif Tol 30% Nataru 21–22 Des 2026 + Tol Jogja Gratis! 🎉 #shorts", "ytDesc": "CATAT! Diskon Tarif Tol 30% berlaku 21–22 Desember 2026 + ruas fungsional Tol Jogja–Solo tetap GRATIS! 🎉🛣️\n\nKabar gembira buat yang mau mudik atau liburan Natal lewat Tol Trans Jawa menuju Solo & Yogyakarta:\n✅ Diskon tarif tol 30% di 27 ruas tol (termasuk jaringan Jasa Marga) berlaku 21–22 Desember 2026\n✅ Wajib transaksi non-tunai pakai 1 kartu e-toll yang sama dengan saldo mencukupi\n✅ Plus ruas fungsional Tol Jogja–Solo (Prambanan–Purwomartani & Trihanggo–Junction Sleman) dibuka GRATIS!\n\n🌧️ Jangan lupa cek wiper, ban, rem karena sudah musim hujan, dan cek jadwal di aplikasi Travoy sebelum berangkat.\n\nJadi gas liburan ke Jogja–Solo minggu ini nggak, dab? Tulis di bawah! 👇\n\n🔔 Subscribe @POVJOGJASOLO untuk update perjalanan, lalu lintas & kuliner Jalan Jogja–Solo setiap hari!\n\n#shorts #POVJOGJASOLO #povjogjasolo #diskontol #toljogjasolo #nataru2026 #liburnatal #infojogja #infosolo #jasamarga #tipsperjalanan #jalanjogjasolo #fypjogja #fypsolo\n\nTags: diskon tarif tol 30 persen, tol jogja solo, nataru 2026, libur natal, jasa marga, info jogja, info solo, shorts", "pinnedComment": "Tag pasangan atau teman yang sudah janjian liburan ke Jogja–Solo minggu ini biar nggak ketinggalan diskon tol 30%! 🚗🎉👇"}];
+  const KEYS = {
+    tiktok:  { status: 'pov_jogja_solo_status_v1',    sched: 'pov_jogja_solo_sched_v1',    label: 'TikTok (@pov_jogja_solo)' },
+    youtube: { status: 'pov_jogja_solo_yt_status_v1', sched: 'pov_jogja_solo_yt_sched_v1', label: 'YouTube Shorts (@POVJOGJASOLO)' }
+  };
 
-  let currentStatusMenu = 'belum'; // 'belum' | 'jadwal' | 'tayang' | 'all'
+  let currentPlatform = 'tiktok';
+  let currentStatusMenu = 'belum';
   let currentWeekFilter = 'all';
 
   function loadJson(key) {
@@ -313,7 +343,6 @@
     localStorage.setItem(key, JSON.stringify(obj));
   }
 
-  // Format ISO WIB (+07:00) ke nilai input datetime-local (YYYY-MM-DDTHH:MM) dalam WIB
   function isoToWibInput(isoStr) {
     const ms = Date.parse(isoStr);
     if (isNaN(ms)) return '2026-12-08T19:00';
@@ -323,7 +352,6 @@
            'T' + pad(wibDate.getUTCHours()) + ':' + pad(wibDate.getUTCMinutes());
   }
 
-  // Konversi input YYYY-MM-DDTHH:MM (dianggap WIB) menjadi ISO +07:00
   function wibInputToIso(val) {
     if (!val || val.length < 16) return null;
     return val.slice(0, 16) + ':00+07:00';
@@ -358,17 +386,16 @@
     return schedMap[ep.key] || ep.scheduleIso;
   }
 
-  // AUTO-PINDAH: Cek semua video 'jadwal' — jika waktu sekarang >= jam jadwal WIB, otomatis jadi 'tayang'!
-  function syncScheduledToPublished(notify = true) {
-    const stMap = loadJson(STATUS_KEY);
-    const schedMap = loadJson(SCHED_KEY);
+  function syncScheduledForPlatform(plat, notify) {
+    const cfg = KEYS[plat];
+    const stMap = loadJson(cfg.status);
+    const schedMap = loadJson(cfg.sched);
     const now = Date.now();
     const moved = [];
 
     EPISODES.forEach(ep => {
       if (stMap[ep.key] === 'jadwal') {
-        const targetIso = getEpScheduleIso(ep, schedMap);
-        const targetMs = Date.parse(targetIso);
+        const targetMs = Date.parse(getEpScheduleIso(ep, schedMap));
         if (!isNaN(targetMs) && now >= targetMs) {
           stMap[ep.key] = 'tayang';
           moved.push('Ep ' + ep.number);
@@ -377,13 +404,19 @@
     });
 
     if (moved.length > 0) {
-      saveJson(STATUS_KEY, stMap);
-      if (notify) {
-        showToast('🎉 ' + moved.join(', ') + ' sudah masuk jam tayang — otomatis pindah ke Sudah Tayang!');
+      saveJson(cfg.status, stMap);
+      if (notify && plat === currentPlatform) {
+        showToast('🎉 ' + moved.join(', ') + ' (' + (plat === 'youtube' ? 'YT Shorts' : 'TikTok') + ') otomatis pindah ke Sudah Tayang!');
       }
       return true;
     }
     return false;
+  }
+
+  function syncAllPlatforms(notify = true) {
+    const m1 = syncScheduledForPlatform('tiktok', notify);
+    const m2 = syncScheduledForPlatform('youtube', notify);
+    return m1 || m2;
   }
 
   function updateLiveClock() {
@@ -391,9 +424,9 @@
     const days = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
     const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
     const pad = n => String(n).padStart(2, '0');
-    const txt = '🕒 ' + days[nowWib.getUTCDay()] + ', ' + nowWib.getUTCDate() + ' ' + months[nowWib.getUTCMonth()] +
-                ' • ' + pad(nowWib.getUTCHours()) + ':' + pad(nowWib.getUTCMinutes()) + ' WIB';
-    document.getElementById('liveWibClock').textContent = txt;
+    document.getElementById('liveWibClock').textContent =
+      '🕒 ' + days[nowWib.getUTCDay()] + ', ' + nowWib.getUTCDate() + ' ' + months[nowWib.getUTCMonth()] +
+      ' • ' + pad(nowWib.getUTCHours()) + ':' + pad(nowWib.getUTCMinutes()) + ' WIB';
   }
 
   function showToast(msg) {
@@ -416,6 +449,14 @@
       document.body.removeChild(ta);
       showToast('✅ ' + label + ' tersalin!');
     }
+  }
+
+  function setPlatform(plat) {
+    currentPlatform = plat;
+    document.querySelectorAll('.plat-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('platBtn-' + plat).classList.add('active');
+    syncScheduledForPlatform(plat, true);
+    render();
   }
 
   function switchTab(name, btn) {
@@ -452,47 +493,49 @@
   }
 
   function changeStatus(key, newStatus) {
-    const stMap = loadJson(STATUS_KEY);
-    const schedMap = loadJson(SCHED_KEY);
+    const cfg = KEYS[currentPlatform];
+    const stMap = loadJson(cfg.status);
+    const schedMap = loadJson(cfg.sched);
     const ep = EPISODES.find(e => e.key === key);
+    const platName = currentPlatform === 'youtube' ? 'YT Shorts' : 'TikTok';
 
     stMap[key] = newStatus;
     if (newStatus === 'jadwal' && ep) {
-      const targetIso = getEpScheduleIso(ep, schedMap);
-      const targetMs = Date.parse(targetIso);
+      const targetMs = Date.parse(getEpScheduleIso(ep, schedMap));
       if (!isNaN(targetMs) && Date.now() >= targetMs) {
         stMap[key] = 'tayang';
-        saveJson(STATUS_KEY, stMap);
-        showToast('🎉 Jam jadwal sudah lewat — Ep ' + ep.number + ' otomatis masuk Sudah Tayang!');
+        saveJson(cfg.status, stMap);
+        showToast('🎉 Jam jadwal sudah lewat — Ep ' + ep.number + ' (' + platName + ') otomatis masuk Sudah Tayang!');
         render();
         return;
       }
-      showToast('📅 Ep ' + ep.number + ' masuk menu Terjadwal! Akan otomatis pindah saat jam tayang tiba.');
+      showToast('📅 Ep ' + ep.number + ' (' + platName + ') terjadwal! Akan otomatis pindah saat jam tayang tiba.');
     } else if (newStatus === 'tayang') {
-      showToast('✅ Dipindahkan ke menu Sudah Tayang!');
+      showToast('✅ Dipindahkan ke Sudah Tayang (' + platName + ')!');
     } else {
-      showToast('⏳ Dikembalikan ke menu Belum Upload.');
+      showToast('⏳ Dikembalikan ke Belum Upload (' + platName + ').');
     }
-    saveJson(STATUS_KEY, stMap);
+    saveJson(cfg.status, stMap);
     render();
   }
 
   function updateCustomSchedule(key, inputVal) {
     const iso = wibInputToIso(inputVal);
     if (!iso) return;
-    const schedMap = loadJson(SCHED_KEY);
+    const cfg = KEYS[currentPlatform];
+    const schedMap = loadJson(cfg.sched);
     schedMap[key] = iso;
-    saveJson(SCHED_KEY, schedMap);
-    const moved = syncScheduledToPublished(true);
-    if (!moved) {
-      showToast('🕒 Jam jadwal diubah ke ' + formatWibDisplay(iso));
-    }
+    saveJson(cfg.sched, schedMap);
+    const moved = syncScheduledForPlatform(currentPlatform, true);
+    if (!moved) showToast('🕒 Jam jadwal diubah ke ' + formatWibDisplay(iso));
     render();
   }
 
   function render() {
-    const stMap = loadJson(STATUS_KEY);
-    const schedMap = loadJson(SCHED_KEY);
+    const cfg = KEYS[currentPlatform];
+    const isYT = currentPlatform === 'youtube';
+    const stMap = loadJson(cfg.status);
+    const schedMap = loadJson(cfg.sched);
 
     let cBelum = 0, cJadwal = 0, cTayang = 0;
     EPISODES.forEach(ep => {
@@ -514,9 +557,7 @@
     const pct = Math.round((done / EPISODES.length) * 100);
     document.getElementById('progBar').style.width = pct + '%';
     document.getElementById('progLabel').textContent =
-      cTayang === EPISODES.length
-        ? '🎉 Semua 14 video sudah tayang!'
-        : 'Progres: ' + cTayang + ' Tayang • ' + cJadwal + ' Terjadwal • ' + cBelum + ' Belum Upload';
+      (isYT ? '▶️ YT Shorts: ' : '🎵 TikTok: ') + cTayang + ' Tayang • ' + cJadwal + ' Terjadwal • ' + cBelum + ' Belum';
 
     let html = '';
     let shown = 0;
@@ -545,7 +586,7 @@
       } else if (st === 'tayang') {
         extraBox = `
           <div class="published-banner">
-            ✅ Video sudah tayang (${escapeHtml(schedDisplay)}) — Jangan lupa tempel &amp; PIN komentar pertama!
+            ✅ Sudah tayang di ${isYT ? 'YouTube Shorts (@POVJOGJASOLO)' : 'TikTok (@pov_jogja_solo)'} (${escapeHtml(schedDisplay)}) — Jangan lupa PIN komentar pertama!
           </div>
         `;
       }
@@ -555,6 +596,23 @@
         : (st === 'jadwal'
             ? `<button class="btn btn-green" style="grid-column: span 2;" onclick="changeStatus('${ep.key}', 'tayang')">✅ Tandai Sudah Tayang Sekarang</button>`
             : '');
+
+      const textAreaBlock = isYT
+        ? `<div class="yt-title-box">▶️ Judul YT Shorts: ${escapeHtml(ep.ytTitle)}</div>
+           <div class="caption-box">${escapeHtml(ep.ytDesc)}</div>`
+        : `<div class="caption-box">${escapeHtml(ep.caption)}</div>`;
+
+      const actionButtons = isYT
+        ? `<a class="btn btn-orange" href="${ep.downloadUrl}" target="_blank">⬇️ Unduh Video</a>
+           <button class="btn btn-yt" onclick="copyText(EPISODES[${idx}].ytTitle, 'Judul YouTube Shorts')">📋 Copy Judul YT</button>
+           <button class="btn btn-teal" onclick="copyText(EPISODES[${idx}].ytDesc, 'Deskripsi & Tags YT')">📝 Copy Deskripsi YT</button>
+           <button class="btn btn-indigo" onclick="copyText(EPISODES[${idx}].pinnedComment, 'Komentar Pinned YT')">📌 Copy Pinned Komen</button>
+           ${quickBtn}`
+        : `<a class="btn btn-orange" href="${ep.downloadUrl}" target="_blank">⬇️ Unduh Video</a>
+           <button class="btn btn-teal" onclick="copyText(EPISODES[${idx}].caption, 'Caption & Hashtag')">📋 Copy Caption</button>
+           <button class="btn btn-indigo" onclick="copyText(EPISODES[${idx}].pinnedComment, 'Komentar Pinned')">📌 Copy Pinned Komen</button>
+           <a class="btn btn-dark" href="${ep.previewUrl}" target="_blank">👁️ Preview Drive</a>
+           ${quickBtn}`;
 
       html += `
         <div class="ep-card card-${st}">
@@ -577,23 +635,20 @@
             <span>📦 ${ep.size}</span>
           </div>
           ${extraBox}
-          <div class="caption-box">${escapeHtml(ep.caption)}</div>
+          ${textAreaBlock}
           <div class="actions">
-            <a class="btn btn-orange" href="${ep.downloadUrl}" target="_blank">⬇️ Unduh Video</a>
-            <button class="btn btn-teal" onclick="copyText(EPISODES[${idx}].caption, 'Caption & Hashtag')">📋 Copy Caption</button>
-            <button class="btn btn-indigo" onclick="copyText(EPISODES[${idx}].pinnedComment, 'Komentar Pinned')">📌 Copy Pinned Komen</button>
-            <a class="btn btn-dark" href="${ep.previewUrl}" target="_blank">👁️ Preview Drive</a>
-            ${quickBtn}
+            ${actionButtons}
           </div>
         </div>
       `;
     });
 
     if (shown === 0) {
+      const pName = isYT ? 'YouTube Shorts' : 'TikTok';
       const emptyMsgs = {
-        belum: '🎉 Keren! Tidak ada video yang tersisa di menu <b>Belum Upload</b>.',
-        jadwal: '📅 Belum ada video di menu <b>Sudah Terjadwal</b>.<br>Buka menu <b>⏳ Belum Upload</b>, lalu klik tombol biru <i>Tandai Sudah Dijadwalkan</i> setelah Anda jadwalkan di TikTok Studio.',
-        tayang: '✅ Belum ada video di menu <b>Sudah Tayang</b>.<br>Video yang ada di menu <b>📅 Terjadwal</b> akan otomatis pindah ke sini saat jam tayangnya tiba!',
+        belum: '🎉 Semua video di <b>' + pName + '</b> sudah masuk jadwal/tayang!',
+        jadwal: '📅 Belum ada video di menu <b>Sudah Terjadwal (' + pName + ')</b>.<br>Klik <i>Tandai Sudah Dijadwalkan</i> dari menu <b>⏳ Belum Upload</b> setelah Anda jadwalkan di Studio.',
+        tayang: '✅ Belum ada video di menu <b>Sudah Tayang (' + pName + ')</b>.<br>Video di menu <b>📅 Terjadwal</b> akan otomatis pindah ke sini saat jam tayangnya tiba!',
         all: 'Tidak ada video pada filter minggu ini.'
       };
       html = '<div class="empty-state">' + (emptyMsgs[currentStatusMenu] || emptyMsgs.all) + '</div>';
@@ -602,17 +657,14 @@
     document.getElementById('episodesList').innerHTML = html;
   }
 
-  // Inisialisasi awal & cek otomatis setiap 15 detik!
   updateLiveClock();
-  syncScheduledToPublished(true);
+  syncAllPlatforms(true);
   render();
 
   setInterval(() => {
     updateLiveClock();
-    const moved = syncScheduledToPublished(true);
-    if (moved || currentStatusMenu === 'jadwal') {
-      render();
-    }
+    const moved = syncAllPlatforms(true);
+    if (moved || currentStatusMenu === 'jadwal') render();
   }, 15000);
 </script>
 </body>
