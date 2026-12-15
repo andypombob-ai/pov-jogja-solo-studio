@@ -1,0 +1,97 @@
+{
+  "episode_id": "ep17_10_juta_orang_rekayasa_polda_diy",
+  "episode_number": 17,
+  "date": "2026-12-18",
+  "schedule_wib": "Jumat, 18 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "SIAGA NATARU DIY",
+  "title": "10 Juta Orang Diprediksi ke Jogja! Cek Skema Rekayasa Lalin Polda DIY!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#FF6B1A",
+      "signBg": "#9A3412",
+      "signTop": "🚨 10 JUTA ORANG MENUJU JOGJA!",
+      "signBottom": "POLDA DIY & DISHUB SIAPKAN REKAYASA LALIN NATARU",
+      "headline": "JOGJA BAKAL SUPER RAMAI!",
+      "subheadline": "Siapkan Strategi Sebelum Terjebak Padat",
+      "narration": "Siap siap ya dab! Sekitar sepuluh juta pergerakan orang diprediksi masuk ke Yogyakarta selama libur Nataru! Polda DIY dan Dishub pun sudah menyiapkan skema rekayasa lalu lintas khusus."
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#FF6B1A",
+      "headline": "PERSIAPAN PENUH JALUR JOGJA–SOLO",
+      "subheadline": "Polda DIY + 219 Personel Dishub Siaga",
+      "bigStat": "10 JUTA",
+      "statLabel": "PREDIKSI PERGERAKAN ORANG KE DIY SAAT NATARU",
+      "stampText": "SIAGA PENUH!",
+      "stampColor": "#DC2626",
+      "rows": [
+        { "left": "Tol Fungsional Dibuka", "right": "Jogja–Solo & Bawen" },
+        { "left": "Personel Dishub DIY", "right": "219 Petugas Siaga" }
+      ],
+      "narration": "Fokus pengamanan utama ada di jalur utama Yogyakarta Solo, kawasan wisata, hingga pusat kota. Sebanyak 219 personel Dishub DIY ikut disiagakan bersama kepolisian di titik titik strategis."
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#2EC4B6",
+      "headline": "2 KUNCI BIAR NGGAK STRES DI JALAN",
+      "subheadline": "Pecah Arus Lewat Tol & Waktu Santai",
+      "cards": [
+        { "icon": "🛣️", "title": "2 TOL GRATIS", "sub": "Jogja–Solo & Jogja–Bawen", "color": "#22C55E" },
+        { "icon": "🅿️", "title": "PARKIR RESMI", "sub": "Hindari Parkir Tepi Jalan", "color": "#38BDF8" }
+      ],
+      "narration": "Kabar baiknya, dua ruas tol fungsional yakni Tol Jogja Solo dan Tol Jogja Bawen sama sama dibuka untuk memecah kepadatan. Saat sudah masuk kota, selalu gunakan kantong parkir resmi ya!"
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#F59E0B",
+      "headline": "CHECKLIST LIBURAN NYAMAN KE JOGJA",
+      "subheadline": "Biar Tetap Happy Meski Wisatawan Membludak",
+      "items": [
+        { "badge": "1", "badgeColor": "#22C55E", "title": "Pesan Penginapan & Tiket Lebih Awal", "sub": "Okupansi hotel Jogja–Solo melonjak di akhir Desember" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Bawa Uang Tunai Secukupnya & E-Toll", "sub": "Mempermudah transaksi parkir dan gerbang tol" },
+        { "badge": "3", "badgeColor": "#FF6B1A", "title": "Sabar & Hormati Pengendara Lain", "sub": "Jogja terbuat dari rindu, bukan klakson emosi!" }
+      ],
+      "narration": "Yang paling penting, pesan penginapan jauh jauh hari, siapkan saldo e toll, dan tetap jaga kesabaran di jalan — karena liburan ke Jogja paling asyik kalau dinikmati dengan hati tenang!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "IKUT RAMAIKAN JOGJA NATARU INI?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🎉 GAS KE JOGJA!",
+      "leftSub": "Sudah Kangen Suasananya",
+      "rightTitle": "🛋️ TIM MANTAU",
+      "rightSub": "Nunggu Sepi Januari Aja",
+      "narration": "Kamu termasuk tim yang tetap gas liburan ke Jogja Solo akhir tahun ini, atau tim santai nunggu sepi bulan Januari? Komen di bawah dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "10 JUTA orang diprediksi menuju Jogja saat Nataru! Polda DIY & Dishub resmi siapkan rekayasa lalu lintas di jalur Jogja–Solo! 🚨🚗",
+    "body": "Update persiapan Nataru 2026/2027 di Yogyakarta & jalur Jogja–Solo:\n👥 Prediksi hingga 10 juta pergerakan orang ke DIY\n👮 Polda DIY & 219 personel Dishub DIY siaga di jalur utama Jogja–Solo & titik wisata\n🛣️ 2 tol fungsional dibuka gratis (Tol Jogja–Solo & Tol Jogja–Bawen) untuk mengurai kemacetan\n\nTips: pastikan kondisi kendaraan prima, parkir di kantong resmi, dan tetap sabar di jalan ya, dab!\n\nKamu tim gas liburan akhir tahun ini atau nunggu sepi Januari? 👇",
+    "hashtags": "#povjogjasolo #infojogja #nataru2026 #poldadiy #jalanjogjasolo #toljogjasolo #wisatajogja #liburnataru #infosolo #fypjogja #fypsolo",
+    "pinned_comment": "Warga luar kota yang mau ke Jogja akhir tahun ini, dari kota mana aja nih? Absen di bawah! 👇🚗"
+  },
+  "youtube_shorts": {
+    "title": "10 Juta Orang ke Jogja Saat Nataru! Cek Rekayasa Lalin Polda DIY & 2 Tol Gratis 🚨 #shorts",
+    "tags": "nataru jogja 2026, rekayasa lalin polda diy, 10 juta orang ke jogja, jalan jogja solo, tol jogja solo, tol jogja bawen, wisata jogja, shorts"
+  }
+}

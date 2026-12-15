@@ -1,0 +1,97 @@
+{
+  "episode_id": "ep15_tol_purwomartani_buka_18_des",
+  "episode_number": 15,
+  "date": "2026-12-16",
+  "schedule_wib": "Rabu, 16 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "BREAKING TOL JOGJA",
+  "title": "RESMI! Exit Tol Purwomartani Dibuka 2 Arah Mulai 18 Desember 2026 GRATIS!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#22C55E",
+      "signBg": "#15803D",
+      "signTop": "🚨 RESMI BUKA 18 DESEMBER 2026!",
+      "signBottom": "TOL PRAMBANAN – PURWOMARTANI 2 ARAH GRATIS!",
+      "headline": "TANGGALNYA SUDAH RESMI!",
+      "subheadline": "Akses Nataru ke Jogja Makin Ngebut",
+      "narration": "Warga Jogja Solo catat tanggal ini sekarang! Jalur fungsional Tol Jogja Solo segmen Prambanan sampai Purwomartani resmi dibuka dua arah mulai 18 Desember 2026!"
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#22C55E",
+      "headline": "JADWAL OPERASIONAL RESMI",
+      "subheadline": "Bebas Tarif Selama Libur Nataru 2026/2027",
+      "bigStat": "18 DES–5 JAN",
+      "statLabel": "SEGMEN PRAMBANAN – PURWOMARTANI (2 ARAH)",
+      "stampText": "GRATIS!",
+      "stampColor": "#16A34A",
+      "rows": [
+        { "left": "Skema Lalu Lintas", "right": "Dua Arah (PP)" },
+        { "left": "Periode Fungsional", "right": "18 Des – 5 Jan" }
+      ],
+      "narration": "Berlaku mulai 18 Desember 2026 hingga 5 Januari 2027, ruas sepanjang belasan kilometer ini dibuka dua arah tanpa tarif tambahan. Pemudik dari Solo maupun yang mau balik ke timur makin terbantu!"
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#38BDF8",
+      "headline": "ATURAN WAJIB MELINTAS",
+      "subheadline": "Ikuti Arahan Petugas di Exit Purwomartani",
+      "cards": [
+        { "icon": "🚗", "title": "GOLONGAN I", "sub": "Khusus Mobil Pribadi Non-Bus", "color": "#38BDF8" },
+        { "icon": "⏱️", "title": "MAKS 40 KM/J", "sub": "Jaga Kecepatan & Jarak Aman", "color": "#F59E0B" }
+      ],
+      "narration": "Ingat aturannya ya, jalur fungsional ini khusus kendaraan golongan satu non bus, kecepatan maksimal 40 kilometer per jam, dan ikuti rambu petugas di area keluar Purwomartani."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#FF6B1A",
+      "headline": "SIAPKAN 3 HAL SEBELUM JALAN",
+      "subheadline": "Biar Nggak Kaget di Lapangan",
+      "items": [
+        { "badge": "1", "badgeColor": "#22C55E", "title": "Cek Jam Buka Harian di Travoy", "sub": "Jam buka menyesuaikan kondisi arus & cuaca" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Siapkan Saldo E-Toll Ruas Utama", "sub": "Kartasura–Prambanan tetap bertarif normal" },
+        { "badge": "3", "badgeColor": "#FF6B1A", "title": "Manfaatkan Rest Area KM 19A", "sub": "Istirahat & ke toilet sebelum lanjut ke kota" }
+      ],
+      "narration": "Sebelum berangkat, cek jam buka hariannya lewat aplikasi Travoy, pastikan saldo e toll cukup untuk ruas utama Kartasura Prambanan, dan mampir dulu ke Rest Area KM 19 A kalau lelah."
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "MAU COBA LEWAT 18 DESEMBER?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🚗 SIAP COBA!",
+      "leftSub": "Penasaran Exit Purwomartani",
+      "rightTitle": "🛵 PANTAU DULU",
+      "rightSub": "Lihat Kondisi Macetnya",
+      "narration": "Siapa yang sudah nggak sabar menjajal Exit Tol Purwomartani mulai 18 Desember nanti? Tulis di komentar, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "RESMI! Exit Tol Purwomartani (Prambanan–Purwomartani) dibuka 2 ARAH GRATIS mulai 18 Desember 2026! 🚗🎉",
+    "body": "Catat jadwal resminya biar nggak ketinggalan pas libur Nataru:\n📅 Periode: 18 Desember 2026 – 5 Januari 2027\n🛣️ Skema: Dua arah (Prambanan ⇄ Purwomartani) & GRATIS\n🚗 Aturan: Khusus Golongan I non-bus, maks 40 km/jam\n📱 Jam operasional harian mengikuti diskresi petugas (pantau via aplikasi Travoy)\n\nSiap jajal jalur baru ini pas libur Natal & Tahun Baru, dab? Komen di bawah! 👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #tolpurwomartani #nataru2026 #infojogja #infosolo #prambanan #sleman #jalanjogjasolo #fypjogja #fypsolo",
+    "pinned_comment": "Bagikan ke keluarga atau teman yang mau ke Jogja mulai 18 Desember biar nggak kejebak macet arteri! 🚗✨👇"
+  },
+  "youtube_shorts": {
+    "title": "RESMI! Tol Jogja-Solo Prambanan–Purwomartani Dibuka 2 Arah GRATIS 18 Des! 🚗 #shorts",
+    "tags": "tol jogja solo, exit tol purwomartani, tol prambanan purwomartani, tol gratis nataru 2026, info jogja, info solo, pov jogja solo, shorts"
+  }
+}

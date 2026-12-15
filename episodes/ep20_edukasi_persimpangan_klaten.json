@@ -1,0 +1,97 @@
+{
+  "episode_id": "ep20_edukasi_persimpangan_klaten",
+  "episode_number": 20,
+  "date": "2026-12-21",
+  "schedule_wib": "Senin, 21 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "KESELAMATAN JALAN",
+  "title": "WASPADA! 3 Aturan Wajib Saat Menyeberang di Jalur Cepat Jogja-Solo Klaten!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "caution",
+      "mood": "warning",
+      "accent": "#EF4444",
+      "signBg": "#991B1B",
+      "signTop": "⚠️ EDUKASI KESELAMATAN KLATEN – PRAMBANAN",
+      "signBottom": "JALUR ARTERI JOGJA–SOLO PADAT KENDARAAN CEPAT!",
+      "headline": "TOLONG JANGAN SKIP INFO INI!",
+      "subheadline": "Cara Aman Menyeberang di Jalan Jogja–Solo",
+      "narration": "Tolong simak video singkat ini demi keselamatan bersama ya! Baru saja terjadi lagi kecelakaan fatal antara pikap dan sepeda motor di jalur Jogja Solo wilayah Klaten yang merenggut korban jiwa."
+    },
+    {
+      "id": "s2",
+      "type": "dual_cards",
+      "pose": "caution",
+      "mood": "warning",
+      "accent": "#EF4444",
+      "headline": "TITIK PALING RAWAN DI ARTERI",
+      "subheadline": "Prambanan – Klaten – Ceper – Delanggu",
+      "cards": [
+        { "icon": "🛣️", "title": "JALUR LURUS CEPAT", "sub": "Kendaraan Melaju Kencang", "color": "#EF4444" },
+        { "icon": "🔄", "title": "BUKAAN MEDIAN", "sub": "Rawan Memotong Mendadak", "color": "#F59E0B" }
+      ],
+      "narration": "Jalan arteri Jogja Solo yang lurus dan lebar sering membuat kendaraan melaju kencang, sementara banyak persimpangan desa dan bukaan putar balik tempat pemotor menyeberang."
+    },
+    {
+      "id": "s3",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "focused",
+      "accent": "#22C55E",
+      "headline": "3 ATURAN WAJIB SEBELUM MENYEBERANG",
+      "subheadline": "Terapkan Setiap Hari Biar Selamat Sampai Rumah",
+      "items": [
+        { "badge": "1", "badgeColor": "#EF4444", "title": "Berhenti Penuh & Tengok 2 Kali", "sub": "Jangan pernah langsung meluncur potong jalur utama!" },
+        { "badge": "2", "badgeColor": "#F59E0B", "title": "Nyalakan Sein 30 Meter Sebelumnya", "sub": "Beri sinyal jelas pada mobil & truk di belakang" },
+        { "badge": "3", "badgeColor": "#22C55E", "title": "Wajib Helm SNI & Lampu Utama Nyala", "sub": "Membuat pengendara lain lebih cepat melihat posisimu" }
+      ],
+      "narration": "Biasakan berhenti penuh sebelum memotong arus, tengok dua kali memastikan jarak kendaraan benar benar aman, nyalakan lampu sein lebih awal, dan selalu pakai helm standar SNI."
+    },
+    {
+      "id": "s4",
+      "type": "fact_cards",
+      "pose": "drive_wheel",
+      "mood": "happy",
+      "accent": "#38BDF8",
+      "headline": "UNTUK PENGEMUDI MOBIL & TRUK",
+      "subheadline": "Kurangi Kecepatan di Area Permukiman",
+      "bigStat": "60 KM/J",
+      "statLabel": "WASPADA PENYEBERANG DI AREA PADAT KLATEN",
+      "stampText": "SAFETY FIRST!",
+      "stampColor": "#0284C7",
+      "rows": [
+        { "left": "Dekati Persimpangan", "right": "Angkat Gas & Siap Rem" },
+        { "left": "Saat Hujan / Malam", "right": "Tambah Jarak Aman" }
+      ],
+      "narration": "Bagi pengemudi mobil dan truk, kurangi kecepatan saat melewati kawasan padat permukiman dan persimpangan di Klaten sampai Prambanan, terutama saat hujan atau malam hari."
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "SHARE KE ORANG TERSAYANG!",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🙏 SIAP HATI-HATI",
+      "leftSub": "Keluarga Menunggu di Rumah",
+      "rightTitle": "📲 BAGIKAN INFO",
+      "rightSub": "Ingatkan Teman di Jalan",
+      "narration": "Ingat, keluarga selalu menunggu kita pulang dengan selamat. Yuk bagikan pengingat ini ke orang terdekat yang sering lewat Jalan Jogja Solo, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Pengingat keselamatan buat semua pejuang Jalan Jogja–Solo (Prambanan–Klaten–Ceper)! Jangan pernah potong arus mendadak! ⚠️🙏",
+    "body": "Belajar dari masih seringnya kecelakaan di persimpangan jalur cepat Jalan Jogja–Solo wilayah Klaten, yuk saling jaga dengan 3 kebiasaan ini:\n1️⃣ Berhenti penuh & tengok 2× sebelum menyeberang atau putar balik\n2️⃣ Nyalakan lampu sein minimal 30 meter sebelum berpindah lajur\n3️⃣ Wajib helm SNI & kurangi kecepatan saat melewati area persimpangan permukiman\n\nKeluarga menunggu kita pulang dengan selamat. Bagikan video ini ke orang terdekat yang tiap hari melintasi Jalan Jogja–Solo ya! 🙏🚗🛵",
+    "hashtags": "#povjogjasolo #jalanjogjasolo #klaten #prambanan #safetyriding #keselamatanberkendara #infoklaten #infojogja #infosolo #fypjogja #fypsolo",
+    "pinned_comment": "Titik persimpangan mana di sepanjang Jalan Jogja–Solo yang menurutmu paling butuh lampu merah atau penerangan ekstra? Tulis di bawah 👇"
+  },
+  "youtube_shorts": {
+    "title": "WASPADA! 3 Aturan Wajib Saat Menyeberang di Jalur Cepat Jalan Jogja-Solo Klaten ⚠️ #shorts",
+    "tags": "jalan jogja solo klaten, keselamatan berkendara, safety riding motor, info klaten, prambanan klaten, edukasi lalu lintas, pov jogja solo, shorts"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "episode_id": "ep19_tips_bbm_nataru_jogja_solo",
+  "episode_number": 19,
+  "date": "2026-12-20",
+  "schedule_wib": "Minggu, 20 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "TIPS BBM NATARU",
+  "title": "Konsumsi BBM DIY Diprediksi Melonjak Saat Nataru! Cek 3 Tips Anti Antre SPBU!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "caution",
+      "mood": "excited",
+      "accent": "#EF4444",
+      "signBg": "#991B1B",
+      "signTop": "⛽ WASPADA ANTREAN SPBU NATARU!",
+      "signBottom": "KONSUMSI BBM DIY DIPREDIKSI MELONJAK TAJAM",
+      "headline": "JANGAN TUNGGU BENSIN MERAH!",
+      "subheadline": "Tips Cerdas Isi BBM Jalur Jogja–Solo",
+      "narration": "Peringatan penting buat kamu yang mau road trip ke Jogja dan Solo minggu ini! Pemda DIY memprediksi konsumsi BBM bakal melonjak tajam selama libur Nataru, jadi jangan sampai kehabisan di tengah macet!"
+    },
+    {
+      "id": "s2",
+      "type": "dual_cards",
+      "pose": "point_up",
+      "mood": "warning",
+      "accent": "#F59E0B",
+      "headline": "RISIKO KALAU TELAT ISI BBM",
+      "subheadline": "SPBU Jalur Wisata & Rest Area Pasti Ramai",
+      "cards": [
+        { "icon": "⛽", "title": "ANTREAN PANJANG", "sub": "SPBU Prambanan & Klaten Padat", "color": "#EF4444" },
+        { "icon": "❄️", "title": "BOROS SAAT MACET", "sub": "AC Nyala di Arus Merayap", "color": "#F59E0B" }
+      ],
+      "narration": "Pas arus kendaraan merayap dengan AC menyala, konsumsi bensin bisa jauh lebih boros dari biasanya. Sementara SPBU di jalur utama Jogja Solo dan rest area tol sering mengular panjang saat siang dan sore."
+    },
+    {
+      "id": "s3",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#22C55E",
+      "headline": "3 TRIK ANTI ANTRE SPBU NATARU",
+      "subheadline": "Wajib Save Buat Pengemudi Mobil & Motor!",
+      "items": [
+        { "badge": "1", "badgeColor": "#22C55E", "title": "Isi Penuh Malam Sebelum Berangkat", "sub": "SPBU jam 21.00–06.00 jauh lebih sepi & cepat" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Wajib Isi Ulang Saat Tangki Sisa 1/3", "sub": "Jangan tunggu indikator E baru cari SPBU di tol!" },
+        { "badge": "3", "badgeColor": "#FF6B1A", "title": "Siapkan QR MyPertamina & Non-Tunai", "sub": "Transaksi lebih cepat & bantu urai antrean pompa" }
+      ],
+      "narration": "Solusinya gampang! Isi penuh tangki malam sebelum berangkat, biasakan isi ulang saat bensin tersisa sepertiga tangki, dan siapkan aplikasi MyPertamina atau pembayaran non tunai biar transaksi kilat."
+    },
+    {
+      "id": "s4",
+      "type": "fact_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#2EC4B6",
+      "headline": "INFO DARURAT BBM DI TOL",
+      "subheadline": "Simpan Nomor Resmi Pertamina & Jasa Marga",
+      "bigStat": "135",
+      "statLabel": "CALL CENTER PERTAMINA DELIVERY SERVICE",
+      "stampText": "WAJIB SAVE!",
+      "stampColor": "#16A34A",
+      "rows": [
+        { "left": "Pertamina Call Center", "right": "135" },
+        { "left": "Jasa Marga Tol 24 Jam", "right": "14080" }
+      ],
+      "narration": "Simpan juga dua nomor darurat ini di HP kamu: Call Center Pertamina di 135 dan Jasa Marga di 14080, untuk berjaga jaga jika benar benar mengalami kondisi darurat kehabisan BBM di jalan tol!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "TIPE ISI BENSIN YANG MANA?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "⛽ TIM FULL TANK",
+      "leftSub": "Setengah Langsung Isi!",
+      "rightTitle": "😅 TIM DEKAT E",
+      "rightSub": "Nunggu Lampu Kedip!",
+      "narration": "Kalau kamu sendiri tipe yang selalu isi full tank sebelum jalan, atau tim pemberani yang nunggu lampu bensin kedip kedip? Komen di bawah, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Konsumsi BBM DIY diprediksi melonjak tajam saat Nataru! Jangan sampai kehabisan bensin di tengah macet Jalan Jogja–Solo! ⛽🚨",
+    "body": "Save 3 trik anti antre SPBU sebelum berangkat liburan:\n1️⃣ Isi FULL TANK malam hari sebelum berangkat (SPBU jauh lebih lengang)\n2️⃣ Jangan tunggu indikator E! Wajib isi ulang saat tangki tinggal 1/3\n3️⃣ Siapkan QR MyPertamina / non-tunai biar proses isi super cepat\n\n📞 Simpan nomor darurat: Pertamina 135 & Jasa Marga 14080.\n\nJujur, kamu tipe tim Full Tank atau tim pemberani nunggu lampu bensin kedip? 😂👇",
+    "hashtags": "#povjogjasolo #infojogja #nataru2026 #tipsperjalanan #bbmdiy #spbu #jalanjogjasolo #toljogjasolo #infosolo #fypjogja #fypsolo",
+    "pinned_comment": "Ngaku yuk, siapa yang paling sering nyetir nunggu jarum bensin nyentuh huruf E dulu baru cari SPBU? 😂⛽👇"
+  },
+  "youtube_shorts": {
+    "title": "Konsumsi BBM DIY Melonjak Saat Nataru! 3 Tips Anti Antre SPBU Jogja-Solo ⛽ #shorts",
+    "tags": "bbm diy nataru, tips isi bbm liburan, spbu jalan jogja solo, pertamina 135, jasa marga 14080, tips mudik nataru, pov jogja solo, shorts"
+  }
+}

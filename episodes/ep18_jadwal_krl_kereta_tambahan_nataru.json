@@ -1,0 +1,97 @@
+{
+  "episode_id": "ep18_jadwal_krl_kereta_tambahan_nataru",
+  "episode_number": 18,
+  "date": "2026-12-19",
+  "schedule_wib": "Sabtu, 19 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "UPDATE KRL & KAI",
+  "title": "Anti Macet Nataru! 14 Perjalanan KRL Jogja-Solo + 8 Kereta Tambahan!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#2EC4B6",
+      "signBg": "#0F766E",
+      "signTop": "🚆 KRL JOGJA–SOLO + 8 KA TAMBAHAN",
+      "signBottom": "SOLUSI ANTI MACET TOTAL PAS LIBUR NATARU!",
+      "headline": "MALES MACET? NAIK KERETA AJA!",
+      "subheadline": "Jadwal Terbaru KRL & KA Tambahan 16–31 Des",
+      "narration": "Malas lihat lampu rem mobil sepanjang Jalan Jogja Solo pas libur Nataru? Solusi paling ampuh ya naik kereta! KRL Jogja Solo beroperasi 14 perjalanan sehari, ditambah delapan kereta api tambahan!"
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#2EC4B6",
+      "headline": "INFO RESMI KRL & KAI NATARU",
+      "subheadline": "GAPEKA Terbaru Berlaku Mulai Desember 2026",
+      "bigStat": "04.55 WIB",
+      "statLabel": "KEBERANGKATAN KRL PALING PAGI DARI TUGU JOGJA",
+      "stampText": "Rp 8.000!",
+      "stampColor": "#16A34A",
+      "rows": [
+        { "left": "Frekuensi KRL Harian", "right": "14 Perjalanan" },
+        { "left": "KA Tambahan Solo–Jogja", "right": "8 KA (16–31 Des)" }
+      ],
+      "narration": "Sesuai jadwal terbaru, kereta pertama KRL dari Stasiun Tugu Yogyakarta berangkat pukul 04.55 pagi dengan tarif tetap delapan ribu rupiah flat! Untuk perjalanan jarak jauh, ada delapan kereta tambahan mulai 16 sampai 31 Desember."
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#38BDF8",
+      "headline": "STASIUN FAVORIT WISATAWAN",
+      "subheadline": "Turun Langsung Dekat Wisata & Kuliner!",
+      "cards": [
+        { "icon": "🏛️", "title": "TUGU & BRAMBANAN", "sub": "Dekat Malioboro & Prambanan", "color": "#FF6B1A" },
+        { "icon": "👑", "title": "PURWOSARI & BALAPAN", "sub": "Langsung Jantung Kota Solo", "color": "#38BDF8" }
+      ],
+      "narration": "Enaknya naik KRL, turun di Stasiun Tugu langsung jalan kaki ke Malioboro, turun Brambanan dekat Candi Prambanan, atau turun Solo Balapan dan Purwosari langsung kulineran di pusat Kota Solo!"
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#F59E0B",
+      "headline": "3 TRIK BIAR DAPAT KURSI KRL NATARU",
+      "subheadline": "Wajib Tahu Saat Stasiun Mulai Padat",
+      "items": [
+        { "badge": "1", "badgeColor": "#22C55E", "title": "Naik dari Stasiun Awal (Tugu / Palur)", "sub": "Peluang duduk jauh lebih besar daripada naik di tengah" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Siapkan KMT / E-Money Sebelum Gate", "sub": "Cek saldo minimal Rp16.000 (PP) biar nggak antre top up" },
+        { "badge": "3", "badgeColor": "#F59E0B", "title": "Pantau Jadwal Live di C-Access / KAI", "sub": "Pilih jam di luar pukul 08.00–10.00 & 16.00–18.00" }
+      ],
+      "narration": "Triknya, naiklah dari stasiun awal seperti Tugu atau Palur biar peluang duduk lebih besar, siapkan saldo kartu minimal enam belas ribu buat pulang pergi, dan pantau jadwal di aplikasi resmi ya!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "STASIUN FAVORITMU YANG MANA?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🚆 STASIUN TUGU",
+      "leftSub": "Langsung Malioboro!",
+      "rightTitle": "🚆 SOLO BALAPAN",
+      "rightSub": "Kulineran di Solo!",
+      "narration": "Kamu paling sering naik atau turun di stasiun KRL mana nih — Tugu, Klaten, atau Solo Balapan? Tulis di komentar, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Anti macet total pas libur Nataru! KRL Jogja–Solo jalan 14 perjalanan/hari (Rp8.000 flat) + 8 Kereta Tambahan mulai 16–31 Des! 🚆✨",
+    "body": "Solusi paling santai bolak-balik Jogja–Klaten–Solo tanpa pusing macet:\n🚆 KRL Jogja–Solo: 14 perjalanan/hari, paling pagi 04.55 WIB dari Stasiun Tugu, tarif tetap Rp8.000 flat!\n🚄 KAI juga operasikan 8 kereta tambahan dari Solo & Jogja periode 16–31 Desember 2026\n💡 Trik dapat kursi: naik dari stasiun awal (Tugu/Palur) & siapkan saldo KMT/e-money sebelum masuk gate!\n\nStasiun favoritmu di rute Jogja–Solo yang mana nih, dab? 👇",
+    "hashtags": "#povjogjasolo #krljogjasolo #jadwalkrljogjasolo #stasiuntugu #solobalapan #klaten #nataru2026 #infojogja #infosolo #fypjogja #fypsolo",
+    "pinned_comment": "Tim KRL Jogja–Solo hadir! Biasanya naik dari stasiun mana dan jam berapa nih? 👇🚆"
+  },
+  "youtube_shorts": {
+    "title": "Anti Macet Nataru! 14 Jadwal KRL Jogja-Solo Rp8.000 + 8 Kereta Tambahan! 🚆 #shorts",
+    "tags": "jadwal krl jogja solo, krl jogja solo desember 2026, kereta tambahan nataru solo jogja, stasiun tugu, solo balapan, wisata jogja solo, shorts"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "episode_id": "ep21_panduan_2_tol_jogja_solo_bawen",
+  "episode_number": 21,
+  "date": "2026-12-22",
+  "schedule_wib": "Selasa, 22 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "PANDUAN 2 TOL",
+  "title": "SAVE! Panduan 2 Tol Gratis ke Jogja (Jogja-Solo & Jogja-Bawen) Saat Nataru!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#22C55E",
+      "signBg": "#0D6E48",
+      "signTop": "🛣️ 2 TOL GRATIS MASUK JOGJA!",
+      "signBottom": "TOL JOGJA–SOLO + TOL JOGJA–BAWEN NATARU 2026",
+      "headline": "SAVE PANDUAN LENGKAP INI!",
+      "subheadline": "Akses Timur & Utara Jogja Sama-Sama Gratis",
+      "narration": "Mau masuk Jogja dari arah Solo atau Semarang pas puncak libur Natal? Wajib save panduan lengkap dua jalan tol yang dibuka fungsional gratis selama Nataru ini!"
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#22C55E",
+      "headline": "2 TOL FUNGSIONAL GRATIS DIY",
+      "subheadline": "Beroperasi Selama Libur Natal & Tahun Baru",
+      "bigStat": "27,8 KM",
+      "statLabel": "TOTAL GABUNGAN FUNGSIONAL JOGJA–SOLO & BAWEN",
+      "stampText": "GRATIS!",
+      "stampColor": "#16A34A",
+      "rows": [
+        { "left": "Tol Jogja–Solo (Prambanan & Sleman)", "right": "14,73 km" },
+        { "left": "Tol Jogja–Bawen (Banyurejo & Ambarawa)", "right": "13,07 km" }
+      ],
+      "narration": "Pertama, Tol Jogja Solo sepanjang 14 koma 73 kilometer meliputi Prambanan Purwomartani dan Trihanggo Junction Sleman. Kedua, Tol Jogja Bawen sepanjang 13 koma 07 kilometer meliputi Yogyakarta Banyurejo dan Ambarawa Bawen!"
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#38BDF8",
+      "headline": "CATAT JAM OPERASIONALNYA!",
+      "subheadline": "Jangan Sampai Datang Pas Gerbang Tutup",
+      "cards": [
+        { "icon": "🕖", "title": "07.00 – 17.00", "sub": "Jam Buka Tol Fungsional", "color": "#38BDF8" },
+        { "icon": "☕", "title": "KM 19A AKTIF", "sub": "Rest Area Tol Jogja–Solo", "color": "#22C55E" }
+      ],
+      "narration": "Perhatikan jam bukanya ya! Jalur fungsional umumnya beroperasi di siang hari sekitar pukul 07.00 sampai 17.00 waktu setempat mengikuti cuaca dan diskresi polisi, lengkap dengan Rest Area KM 19 A di Tol Jogja Solo."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#FF6B1A",
+      "headline": "PILIH JALUR SESUAI ARAH ASALMU!",
+      "subheadline": "Biar Perjalanan Libur Natal Makin Efisien",
+      "items": [
+        { "badge": "1", "badgeColor": "#22C55E", "title": "Dari Solo / Surabaya / Madiun", "sub": "Masuk Tol Jogja–Solo ➔ keluar Prambanan / Purwomartani" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Dari Semarang / Magelang / Utara", "sub": "Manfaatkan fungsional Tol Jogja–Bawen ➔ Junction Sleman" },
+        { "badge": "3", "badgeColor": "#FF6B1A", "title": "Cek Live CCTV di Aplikasi Travoy", "sub": "Lihat kepadatan gerbang tol secara real-time dari HP" }
+      ],
+      "narration": "Dari arah Solo dan Jawa Timur pakai Tol Jogja Solo, sedangkan dari arah Semarang dan Magelang bisa memanfaatkan fungsional Tol Jogja Bawen. Pantau CCTV gerbang tol secara langsung lewat aplikasi Travoy!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "MASUK JOGJA DARI ARAH MANA?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🛣️ DARI TIMUR (SOLO)",
+      "leftSub": "Lewat Tol Jogja–Solo",
+      "rightTitle": "⛰️ DARI UTARA (BAWEN)",
+      "rightSub": "Lewat Tol Jogja–Bawen",
+      "narration": "Libur Natal kali ini kamu masuk Jogja dari arah timur lewat Solo, atau dari arah utara lewat Bawen dan Magelang? Tulis di komentar, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "WAJIB SAVE! Panduan lengkap 2 Tol Fungsional GRATIS menuju Jogja saat Nataru (Tol Jogja–Solo + Tol Jogja–Bawen)! 🛣️🎉",
+    "body": "Total hampir 28 km tol fungsional dibuka GRATIS untuk pemudik & wisatawan Jogja:\n✅ Tol Jogja–Solo (14,73 km): Prambanan–Purwomartani & GT Trihanggo–Junction Sleman\n✅ Tol Jogja–Bawen (13,07 km): Yogyakarta–Banyurejo & Ambarawa–Bawen\n\n⏰ Catatan penting:\n• Jam buka fungsional umumnya 07.00–17.00 WIB (situasional sesuai cuaca & petugas)\n• Khusus Golongan I non-bus, batas kecepatan maks 40 km/jam\n• Rest Area fungsional KM 19A aktif di Tol Jogja–Solo\n• Cek CCTV live lewat aplikasi Travoy!\n\nLibur Natal ini kamu masuk Jogja dari arah Solo atau Bawen/Semarang nih? 👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #toljogjabawen #nataru2026 #infojogja #infosolo #semarang #magelang #tipsperjalanan #fypjogja #fypsolo",
+    "pinned_comment": "Bagikan ke rombongan mudik Natal & Tahun Baru biar semua tahu jadwal buka 2 tol gratis ke Jogja ini! 🚗✨👇"
+  },
+  "youtube_shorts": {
+    "title": "WAJIB SAVE! Panduan 2 Tol GRATIS ke Jogja Saat Nataru (Jogja-Solo & Jogja-Bawen) 🛣️ #shorts",
+    "tags": "tol jogja solo, tol jogja bawen, tol gratis nataru 2026, jam buka tol fungsional jogja, junction sleman, info jogja, pov jogja solo, shorts"
+  }
+}

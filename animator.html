@@ -872,11 +872,11 @@ function drawSceneHeaderCard(headline, subheadline, localT, accent = '#FF6B1A') 
   ctx.font = `900 44px ${FONT_HEAD}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(headline, -372, -10);
+  ctx.fillText(headline, -372, -10, 765);
 
   ctx.fillStyle = '#F0F4FF';
   ctx.font = `700 28px ${FONT_BODY}`;
-  ctx.fillText(subheadline, -372, 36);
+  ctx.fillText(subheadline, -372, 36, 765);
 
   ctx.restore();
 }

@@ -1,0 +1,97 @@
+{
+  "episode_id": "ep16_penutupan_uturn_barcode_sleman",
+  "episode_number": 16,
+  "date": "2026-12-17",
+  "schedule_wib": "Kamis, 17 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "INFO LALIN SLEMAN",
+  "title": "CATAT! U-Turn Jalan Jogja-Solo Ditutup & Polisi Siapkan Barcode Anti Nyasar!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook_banner",
+      "pose": "caution",
+      "mood": "warning",
+      "accent": "#F59E0B",
+      "signBg": "#B45309",
+      "signTop": "⚠️ U-TURN PRAMBANAN – MAGUWOHARJO",
+      "signBottom": "REKAYASA LALIN NATARU + BARCODE JALUR ALTERNATIF!",
+      "headline": "WAJIB TAHU SEBELUM MELINTAS!",
+      "subheadline": "Penutupan U-Turn Jalan Jogja–Solo Sleman",
+      "narration": "Pengendara yang mau lewat Jalan Jogja Solo wilayah Sleman wajib tahu info ini! Saat libur Nataru, polisi menyiapkan penutupan sejumlah U turn dari Simpang Prambanan sampai Maguwoharjo!"
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#38BDF8",
+      "headline": "KENAPA U-TURN DITUTUP SEMENTARA?",
+      "subheadline": "Cegah Penumpukan Arus Keluar Tol Purwomartani",
+      "bigStat": "BARCODE",
+      "statLabel": "POLISI SIAPKAN SCAN JALUR ALTERNATIF SLEMAN",
+      "stampText": "ANTI NYASAR!",
+      "stampColor": "#0284C7",
+      "rows": [
+        { "left": "Area Penutupan U-Turn", "right": "Prambanan–Maguwo" },
+        { "left": "Inovasi Pemudik", "right": "Barcode Rute Aman" }
+      ],
+      "narration": "Penutupan putar balik ini dilakukan untuk mencegah antrean panjang di pertemuan arus keluar Gerbang Tol Purwomartani. Kerennya, polisi juga menyiapkan barcode jalur alternatif supaya pemudik nggak nyasar!"
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#22C55E",
+      "headline": "JANGAN ASAL IKUT JALAN TIKUS!",
+      "subheadline": "Banyak Wisatawan Tersesat di Gang Sempit",
+      "cards": [
+        { "icon": "📱", "title": "SCAN BARCODE", "sub": "Rute Resmi Aman Mobil", "color": "#22C55E" },
+        { "icon": "🚫", "title": "NO GANG SEMPIT", "sub": "Hindari Jalan Desa Buntu", "color": "#EF4444" }
+      ],
+      "narration": "Sering banget wisatawan yang cuma asal ikut peta digital malah masuk jalan kampung sempit atau tanjakan ekstrem. Dengan jalur alternatif resmi dari polisi, mobil lebih aman dan nggak bikin macet warga."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "hold_phone",
+      "mood": "cheerful",
+      "accent": "#818CF8",
+      "headline": "3 TIPS AMAN LEWAT SLEMAN TIMUR",
+      "subheadline": "Prambanan – Kalasan – Maguwoharjo",
+      "items": [
+        { "badge": "1", "badgeColor": "#F59E0B", "title": "Jangan Paksa Putar Balik Sembarangan", "sub": "Ikuti bukaan U-turn resmi yang dijaga petugas" },
+        { "badge": "2", "badgeColor": "#38BDF8", "title": "Perhatikan Papan Rambu & Pos Pantau", "sub": "Polisi siagakan pos pantau di titik pertemuan tol" },
+        { "badge": "3", "badgeColor": "#22C55E", "title": "Cek Mode Mobil di Peta Digital", "sub": "Hindari setelan rute terpendek yang lewat gang kecil" }
+      ],
+      "narration": "Pastikan peta digitalmu pakai mode mobil, perhatikan papan rambu di pos pantau Sleman, dan jangan pernah memaksa putar balik di celah pembatas jalan ya!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "PERNAH NYASAR IKUT MAPS?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "😂 PERNAH BANGET",
+      "leftSub": "Masuk Gang Sempit!",
+      "rightTitle": "🧭 AMAN TERUS",
+      "rightSub": "Hafal Jalur Jogja–Solo",
+      "narration": "Jujur, siapa yang pernah nyasar masuk gang sempit di Jogja atau Klaten gara gara ikut maps? Cerita di komentar, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "CATAT! Sejumlah U-Turn Jalan Jogja–Solo (Prambanan–Maguwoharjo) ditutup saat Nataru + Polisi siapkan Barcode jalur alternatif! ⚠️🗺️",
+    "body": "Biar nggak kaget & nggak nyasar saat melintas wilayah Sleman:\n🚫 Sejumlah titik U-turn sepanjang Simpang Tiga Prambanan – Simpang Tiga Maguwoharjo ditutup untuk mencegah penumpukan arus keluar GT Purwomartani\n📱 Polisi menyiapkan inovasi Barcode jalur alternatif resmi biar pemudik tidak tersesat ke gang sempit\n👮 Pos pantau disiagakan di titik rawan kepadatan\n\nPernah punya pengalaman lucu nyasar ikut maps pas ke Jogja–Solo nggak nih? Cerita di komentar! 👇",
+    "hashtags": "#povjogjasolo #jalanjogjasolo #sleman #prambanan #maguwoharjo #infollalin #nataru2026 #infojogja #infosolo #tipsperjalanan #fypjogja #fypsolo",
+    "pinned_comment": "Pernah masuk gang sempit atau sawah gara-gara ikut Google Maps di Jogja–Klaten? Spill ceritanya di bawah 😂👇"
+  },
+  "youtube_shorts": {
+    "title": "U-Turn Jalan Jogja-Solo Ditutup Saat Nataru + Polisi Siapkan Barcode Anti Nyasar! ⚠️ #shorts",
+    "tags": "jalan jogja solo, u-turn jalan jogja solo ditutup, barcode jalur alternatif sleman, prambanan maguwoharjo, info lalin jogja, nataru 2026, shorts"
+  }
+}
