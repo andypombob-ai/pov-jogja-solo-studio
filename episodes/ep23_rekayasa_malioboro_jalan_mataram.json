@@ -1,0 +1,92 @@
+{
+  "episode_id": "ep23_rekayasa_malioboro_jalan_mataram",
+  "episode_number": 23,
+  "date": "2026-12-23",
+  "schedule_wib": "Rabu, 23 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "REKAYASA MALIOBORO",
+  "title": "MAU KE MALIOBORO NATAL INI? Wajib Lewat Jalan Mataram & Cek Razia Parkir Liar!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "animated_malioboro_night",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#FFD166",
+      "cardTitle": "🏮 KAWASAN GUMATON NATARU",
+      "line1": "• Tugu – Malioboro – Kraton",
+      "line2": "• Ratusan Personel Disiagakan",
+      "line3": "➔ Wajib Tahu Rekayasa Lalin!",
+      "headline": "MAU KE MALIOBORO NATAL INI?",
+      "subheadline": "Kawasan Tugu – Malioboro – Kraton Mulai Padat Wisatawan",
+      "narration": "Mau jalan jalan ke Tugu, Malioboro, atau Titik Nol Jogja malam Natal ini? Jangan asal ikuti peta ya, karena Satlantas Polresta Yogyakarta sudah menerapkan rekayasa lalu lintas khusus libur Nataru!"
+    },
+    {
+      "id": "s2",
+      "type": "animated_traffic_detour_live",
+      "mode": "malioboro",
+      "sky": "twilight",
+      "pose": "point_up",
+      "mood": "focused",
+      "accent": "#22C55E",
+      "mapNote": "🚦 Satlantas Polresta Yogyakarta: Arus menuju Malioboro lewat Jl. Mataram!",
+      "headline": "WAJIB LEWAT JALAN MATARAM!",
+      "subheadline": "Pengalihan Arus Menuju Kawasan Malioboro & Titik Nol",
+      "narration": "Selama puncak libur Natal dan Tahun Baru, kendaraan yang mengarah ke kawasan Malioboro dialihkan melewati Jalan Mataram agar penumpukan di sekitar Tugu dan simpang utara Malioboro bisa terurai."
+    },
+    {
+      "id": "s3",
+      "type": "animated_parking_patrol",
+      "sky": "twilight",
+      "pose": "caution",
+      "mood": "serious",
+      "accent": "#EF4444",
+      "violationStat": "~400",
+      "bottomTip": "🅿️ Gunakan Taman Parkir Resmi — parkir liar ditindak tegas!",
+      "headline": "HATI-HATI RAZIA PARKIR LIAR!",
+      "subheadline": "Hampir 400 Pelanggaran Ditindak Selama Desember 2026",
+      "narration": "Selain itu, jangan sekali kali parkir sembarangan di bahu jalan! Sepanjang Desember 2026 saja, hampir 400 pelanggaran parkir liar sudah ditindak petugas. Selalu gunakan kantong parkir resmi agar aman dan tidak bikin macet."
+    },
+    {
+      "id": "s4",
+      "type": "animated_krl_station",
+      "sky": "afternoon",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "accent": "#EF4444",
+      "stationName": "🚉 STASIUN TUGU YOGYAKARTA",
+      "krlTitle": "🚆 SOLUSI ANTI MACET: NAIK KRL!",
+      "krlSub1": "KRL Jogja–Solo Rp 8.000 • Turun Stasiun Tugu",
+      "krlSub2": "Tinggal jalan kaki santai langsung Malioboro!",
+      "headline": "TIPS SANTAI: NAIK KRL JOGJA–SOLO!",
+      "subheadline": "Bebas Macet & Tidak Pusing Cari Parkir di Tengah Kota",
+      "narration": "Cara paling santai dari arah Solo, Klaten, atau Prambanan? Naik saja KRL Commuter Line Jogja Solo! Cuma delapan ribu rupiah, turun di Stasiun Tugu Yogyakarta, lalu tinggal jalan kaki langsung sampai Malioboro!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "KE MALIOBORO NAIK APA?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🚆 NAIK KRL JOGJA–SOLO",
+      "leftSub": "Santai Anti Macet Rp 8.000",
+      "rightTitle": "🚗 BAWA MOBIL PRIBADI",
+      "rightSub": "Lewat Jl. Mataram & Parkir Resmi",
+      "narration": "Kalau kamu liburan ke Malioboro lebih suka naik KRL biar bebas parkir, atau tetap bawa mobil pribadi bareng keluarga? Tulis di komentar, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "MAU KE MALIOBORO NATAL INI? Catat rekayasa lalin via Jalan Mataram & waspada razia parkir liar! 🏮🚦",
+    "body": "Update resmi Satlantas Polresta Yogyakarta untuk kawasan Gumaton (Tugu – Malioboro – Kraton) saat Nataru 2026:\n1️⃣ Arus menuju Malioboro diarahkan melewati Jalan Mataram\n2️⃣ Ratusan personel disiagakan di simpul wisata utama\n3️⃣ Parkir liar ditindak tegas (hampir 400 pelanggaran ditindak sepanjang Desember 2026) — selalu gunakan taman parkir resmi!\n4️⃣ Solusi paling santai dari Solo/Klaten/Prambanan: naik KRL Jogja–Solo (Rp 8.000), turun Stasiun Tugu langsung jalan kaki ke Malioboro! 🚆✨\n\nSave & kirim ke teman yang mau main ke Malioboro minggu ini! 👇",
+    "hashtags": "#povjogjasolo #malioboro #tugujogja #infojogja #jogjahits #krljogjasolo #nataru2026 #wisatamalioboro #fypjogja #fypsolo",
+    "pinned_comment": "Ke Malioboro pas libur Natal ini kamu tim naik KRL Jogja–Solo Rp 8.000 atau tim bawa mobil/motor sendiri nih? Komen di bawah! 🏮👇"
+  },
+  "youtube_shorts": {
+    "title": "MAU KE MALIOBORO NATAL INI? Wajib Lewat Jl. Mataram & Cek Solusi Anti Macet! 🏮 #shorts",
+    "tags": "rekayasa lalin malioboro, jalan mataram jogja, parkir liar malioboro, krl jogja solo stasiun tugu, nataru jogja 2026, info jogja, pov jogja solo, shorts"
+  }
+}

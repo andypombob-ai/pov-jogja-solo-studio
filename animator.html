@@ -1911,6 +1911,1169 @@ function drawTollExitsMap(scene, t, localT, amp) {
 }
 
 // =========================================================================
+// 12 RICH STORY-MATCHED ANIMATED SCENE RENDERERS (V2 ENGINE)
+// =========================================================================
+
+function drawRainStreaks(t, count = 70, alpha = 0.35, speed = 950, color = '186, 230, 253') {
+  ctx.save();
+  ctx.strokeStyle = `rgba(${color}, ${alpha})`;
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = 'round';
+  for (let i = 0; i < count; i++) {
+    const seed = i * 97.3;
+    const rx = ((seed * 19 + t * 220) % (W + 240)) - 120;
+    const ry = ((seed * 31 + t * speed) % (H + 200)) - 100;
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx - 14, ry + 36);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawAnimatedTollGate(scene, t, localT, amp) {
+  drawSunsetSky(t, scene.sky || 'day_gold');
+  drawMerapiAndHills(1060, '#3D6185', '#274463');
+  drawHighwayRoad(1060, t, 'tol');
+
+  // Wide Toll Gate Canopy Structure (Gerbang Tol Jogja-Solo)
+  const pop = easeOutBack(localT * 2.4);
+  ctx.save();
+  ctx.translate(540, 620);
+  ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop);
+
+  // Support pillars
+  for (const px of [-360, 0, 360]) {
+    drawRoundedBox(px - 22, -40, 44, 420, 8, '#CBD5E1', '#334155', 4);
+    // Yellow-black safety stripes at base
+    for (let s = 0; s < 4; s++) {
+      ctx.fillStyle = s % 2 === 0 ? '#FACC15' : '#1E293B';
+      ctx.fillRect(px - 22, 290 + s * 20, 44, 20);
+    }
+  }
+  // Booths
+  drawRoundedBox(-72, 165, 144, 195, 16, '#1E293B', '#38BDF8', 4);
+  drawRoundedBox(-52, 190, 104, 75, 10, '#38BDF8');
+  ctx.fillStyle = '#0F172A';
+  ctx.font = `900 22px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('E-TOLL', 0, 228);
+
+  // Main Canopy Roof
+  drawRoundedBox(-450, -145, 900, 125, 22, '#0F294A', '#38BDF8', 6, { blur: 26, y: 12 });
+  drawRoundedBox(-430, -130, 860, 22, 8, '#FF6B1A');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 36px ${FONT_HEAD}`;
+  ctx.fillText(scene.gateTitle || 'GERBANG TOL JOGJA – SOLO', 0, -78, 820);
+
+  // Glowing LED Status Bar
+  const blink = 0.78 + 0.22 * Math.sin(t * 6);
+  drawRoundedBox(-280, -45, 560, 44, 12, `rgba(22, 163, 74, ${blink})`, '#86EFAC', 3);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 24px ${FONT_HEAD}`;
+  ctx.fillText(scene.gateStatus || '● BUKA FUNGSIONAL • GRATIS NATARU', 0, -23, 520);
+
+  // Animated Boom Barrier (lifts smoothly when car approaches!)
+  const cycle = (t * 0.55) % 1; // 0..1 loop
+  const gateOpen = cycle > 0.22 && cycle < 0.78 ? easeOutCubic(Math.min((cycle - 0.22) * 5, 1)) : (cycle >= 0.78 ? 1 - easeOutCubic((cycle - 0.78) * 5) : 0);
+  const angle = -gateOpen * 1.25;
+  ctx.save();
+  ctx.translate(68, 285);
+  ctx.rotate(angle);
+  for (let b = 0; b < 6; b++) {
+    ctx.fillStyle = b % 2 === 0 ? '#EF4444' : '#FFFFFF';
+    ctx.fillRect(b * 46, -10, 46, 20);
+  }
+  ctx.strokeStyle = '#1E293B';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(0, -10, 276, 20);
+  ctx.restore();
+  // Pivot cap
+  ctx.fillStyle = '#FACC15';
+  ctx.strokeStyle = '#1E293B';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(68, 285, 16, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // E-Toll TAP sparkle when gate opens
+  if (cycle > 0.16 && cycle < 0.42) {
+    const sp = 1 - Math.abs(cycle - 0.29) / 0.13;
+    ctx.save();
+    ctx.globalAlpha = clamp(sp, 0, 1);
+    drawRoundedBox(-320, 115, 220, 56, 16, '#22C55E', '#FFFFFF', 3);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 26px ${FONT_HEAD}`;
+    ctx.fillText('💳 TAP! GRATIS', -210, 143);
+    ctx.restore();
+  }
+
+  // Date info pill under canopy
+  if (scene.dateBadge) {
+    drawRoundedBox(-320, 405, 640, 62, 18, 'rgba(15, 23, 46, 0.92)', '#FFD166', 4);
+    ctx.fillStyle = '#FFD166';
+    ctx.font = `900 27px ${FONT_HEAD}`;
+    ctx.fillText(scene.dateBadge, 0, 436, 600);
+  }
+  ctx.restore();
+
+  // Animated car rolling through the open toll lane
+  const carX = lerp(-140, 1220, cycle);
+  drawStylizedCar(carX, 1170, 1.05, '#FFFFFF', 1, t);
+  const car2X = ((t * 210 + 520) % (W + 300)) - 150;
+  drawStylizedCar(car2X, 1285, 0.92, '#38BDF8', 1, t);
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#22C55E');
+  drawMasPOV(185, 1175, 0.96, t, amp, scene.pose || 'wave', scene.mood || 'excited');
+}
+
+function drawAnimatedTrafficCounter(scene, t, localT, amp) {
+  drawSunsetSky(t, scene.sky || 'afternoon');
+  drawMerapiAndHills(1080, '#4E3B68', '#2E2547');
+  drawHighwayRoad(1080, t, 'tol');
+
+  // Continuous multi-lane animated traffic
+  const colors = ['#FFFFFF', '#FF6B1A', '#38BDF8', '#FACC15', '#E2E8F0'];
+  for (let i = 0; i < 5; i++) {
+    const laneY = i % 2 === 0 ? 1165 : 1275;
+    const speed = i % 2 === 0 ? 220 : 175;
+    const cx = ((t * speed + i * 265) % (W + 320)) - 160;
+    drawStylizedCar(cx, laneY, i % 2 === 0 ? 0.9 : 0.84, colors[i], 1, t);
+  }
+
+  // Live Digital Traffic Counter Gauge Panel
+  const pop = easeOutBack(localT * 2.5);
+  const ramp = easeOutCubic(Math.min(localT / 2.2, 1));
+  const targetVal = scene.targetCount || 800;
+  const currentVal = Math.round(targetVal * ramp);
+  const isFull = currentVal >= targetVal * 0.92;
+  const pulse = 0.55 + 0.45 * Math.sin(t * 7);
+
+  ctx.save();
+  ctx.translate(540, 660);
+  ctx.scale(0.88 + 0.12 * pop, 0.88 + 0.12 * pop);
+
+  drawRoundedBox(-430, -230, 860, 460, 32, 'rgba(13, 20, 42, 0.93)', isFull ? '#EF4444' : '#38BDF8', 6, { blur: 32, y: 14 });
+
+  // Top label
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = `800 26px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(scene.gaugeLabel || 'SENSOR VOLUME KENDARAAN TOL FUNGSIONAL', 0, -182, 780);
+
+  // Animated progress arc / bar
+  drawRoundedBox(-370, -135, 740, 56, 28, '#1E293B', '#334155', 3);
+  const fillW = Math.max(40, 740 * ramp);
+  const barGrad = ctx.createLinearGradient(-370, 0, 370, 0);
+  barGrad.addColorStop(0, '#22C55E');
+  barGrad.addColorStop(0.6, '#FACC15');
+  barGrad.addColorStop(1, '#EF4444');
+  drawRoundedBox(-370, -135, fillW, 56, 28, barGrad);
+
+  // Big Digital Number
+  ctx.fillStyle = isFull ? '#FCA5A5' : '#FFD166';
+  ctx.font = `900 108px ${FONT_HEAD}`;
+  ctx.fillText(`${currentVal}`, -110, -12);
+  ctx.fillStyle = '#E2E8F0';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.textAlign = 'left';
+  ctx.fillText('KENDARAAN', 40, -32);
+  ctx.fillText('/ JAM', 40, 12);
+
+  // BUKA vs TUTUP live status lights
+  const openAlpha = isFull ? 0.25 : 1.0;
+  const closeAlpha = isFull ? (0.65 + 0.35 * pulse) : 0.25;
+
+  ctx.save();
+  ctx.globalAlpha = openAlpha;
+  drawRoundedBox(-370, 75, 345, 76, 18, '#15803D', '#86EFAC', 4);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 28px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('🟢 <800 : BUKA', -197, 113);
+  ctx.restore();
+
+  ctx.save();
+  ctx.globalAlpha = closeAlpha;
+  drawRoundedBox(25, 75, 345, 76, 18, '#DC2626', '#FCA5A5', 4);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 28px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('🔴 ≥800 : BUKA-TUTUP', 197, 113);
+  ctx.restore();
+
+  // Bottom stat note
+  drawRoundedBox(-370, 168, 740, 44, 12, 'rgba(255, 209, 102, 0.14)', '#FFD166', 2);
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `800 23px ${FONT_BODY}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(scene.bottomNote || '📈 Prediksi puncak: 35.000 kendaraan (19.000 di Prambanan–Purwomartani)', 0, 190, 700);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#FF6B1A');
+  drawMasPOV(895, 1175, 0.94, t, amp, scene.pose || 'point_up', scene.mood || 'focused');
+}
+
+function drawAnimatedPortalHeight(scene, t, localT, amp) {
+  drawSunsetSky(t, scene.sky || 'day_gold');
+  drawMerapiAndHills(1070, '#3C5B7A', '#263E57');
+  drawHighwayRoad(1070, t, 'tol');
+
+  // Portal Gantry Card Stage
+  const pop = easeOutBack(localT * 2.4);
+  ctx.save();
+  ctx.translate(540, 680);
+  ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop);
+
+  // Dark translucent stage card so portal illustration pops crisply
+  drawRoundedBox(-450, -255, 900, 510, 32, 'rgba(14, 22, 46, 0.92)', '#FACC15', 5, { blur: 28, y: 12 });
+
+  // Road line inside stage
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(-420, 145, 840, 75);
+  ctx.strokeStyle = '#FACC15';
+  ctx.setLineDash([28, 20]);
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(-410, 182);
+  ctx.lineTo(410, 182);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Steel Portal Gantry (2,1 Meter!)
+  for (const px of [-260, 260]) {
+    ctx.fillStyle = '#E2E8F0';
+    ctx.fillRect(px - 14, -135, 28, 285);
+    for (let s = 0; s < 5; s++) {
+      ctx.fillStyle = s % 2 === 0 ? '#FACC15' : '#0F172A';
+      ctx.fillRect(px - 14, 45 + s * 20, 28, 20);
+    }
+  }
+  // Horizontal yellow-black crossbar
+  for (let b = 0; b < 13; b++) {
+    ctx.fillStyle = b % 2 === 0 ? '#FACC15' : '#0F172A';
+    ctx.fillRect(-274 + b * 42, -110, 42, 34);
+  }
+  // Red-white circular height limit sign on crossbar
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeStyle = '#DC2626';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.arc(0, -93, 52, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#0F172A';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('2,1m', 0, -93);
+
+  // Height arrow on left
+  ctx.strokeStyle = '#38BDF8';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(-320, -76);
+  ctx.lineTo(-320, 145);
+  ctx.stroke();
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = `900 22px ${FONT_HEAD}`;
+  ctx.fillText('MAKS', -365, 20);
+  ctx.fillText('2,1 M', -365, 48);
+
+  // Animated Sedan passing smoothly under portal (left to right)
+  const carLoop = (t * 0.48) % 1;
+  const sedanX = lerp(-340, 340, carLoop);
+  ctx.save();
+  ctx.translate(sedanX, 118);
+  drawRoundedBox(-58, -14, 116, 36, 12, '#22C55E', '#0F172A', 4);
+  drawRoundedBox(-34, -38, 68, 28, 10, '#86EFAC', '#0F172A', 4);
+  ctx.fillStyle = '#0F172A';
+  ctx.beginPath(); ctx.arc(-34, 24, 14, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(34, 24, 14, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#86EFAC';
+  ctx.font = `900 20px ${FONT_HEAD}`;
+  ctx.fillText('✓ GOL I LOLOS', 0, -56);
+  ctx.restore();
+
+  // Tall Box Truck stopped on left with blinking STOP badge
+  const blink = 0.5 + 0.5 * Math.sin(t * 9);
+  ctx.save();
+  ctx.translate(310, 62);
+  drawRoundedBox(-78, -145, 130, 165, 10, '#EF4444', '#1E293B', 4);
+  drawRoundedBox(52, -75, 44, 95, 10, '#FCA5A5', '#1E293B', 4);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 22px ${FONT_HEAD}`;
+  ctx.fillText('TRUK/', -13, -82);
+  ctx.fillText('BUS', -13, -54);
+  ctx.fillText('>2,1m', -13, -24);
+  ctx.fillStyle = `rgba(239, 68, 68, ${0.4 + 0.6 * blink})`;
+  drawRoundedBox(-82, -196, 175, 40, 12, `rgba(220, 38, 38, ${0.7 + 0.3 * blink})`, '#FFFFFF', 2);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 21px ${FONT_HEAD}`;
+  ctx.fillText('✗ TIDAK LOLOS', 5, -176);
+  ctx.restore();
+
+  // Bottom notice
+  drawRoundedBox(-410, -230, 820, 56, 16, 'rgba(56, 189, 248, 0.16)', '#38BDF8', 2);
+  ctx.fillStyle = '#E0F2FE';
+  ctx.font = `900 25px ${FONT_HEAD}`;
+  ctx.fillText(scene.portalNote || '💳 GT Trihanggo: Tanpa Transaksi — Tap E-Toll di GT Banyurejo!', 0, -202, 780);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#FACC15');
+  drawMasPOV(180, 1185, 0.94, t, amp, scene.pose || 'caution', scene.mood || 'serious');
+}
+
+function drawAnimatedTrafficDetourLive(scene, t, localT, amp) {
+  drawSunsetSky(t, scene.sky || 'twilight');
+
+  const pop = easeOutBack(localT * 2.5);
+  ctx.save();
+  ctx.translate(540, 745);
+  ctx.scale(0.88 + 0.12 * pop, 0.88 + 0.12 * pop);
+
+  // Map Board
+  drawRoundedBox(-450, -335, 900, 670, 34, 'rgba(13, 21, 44, 0.95)', scene.accent || '#38BDF8', 5, { blur: 32, y: 14 });
+
+  const isMalioboro = (scene.mode || 'malioboro') === 'malioboro';
+
+  // Stylized City Blocks
+  ctx.fillStyle = 'rgba(30, 41, 72, 0.9)';
+  drawRoundedBox(-400, -270, 240, 170, 16, 'rgba(30, 41, 72, 0.9)', '#334155', 2);
+  drawRoundedBox(150, -270, 250, 170, 16, 'rgba(30, 41, 72, 0.9)', '#334155', 2);
+  drawRoundedBox(-400, 70, 240, 170, 16, 'rgba(30, 41, 72, 0.9)', '#334155', 2);
+  drawRoundedBox(150, 70, 250, 170, 16, 'rgba(30, 41, 72, 0.9)', '#334155', 2);
+
+  // Main Roads (Cross / Detour Loop)
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 68;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-405, -20); ctx.lineTo(405, -20);
+  ctx.moveTo(0, -275); ctx.lineTo(0, 245);
+  ctx.moveTo(275, -260); ctx.lineTo(275, 240);
+  ctx.stroke();
+
+  // Animated Glowing Green Detour Route
+  ctx.save();
+  ctx.strokeStyle = '#22C55E';
+  ctx.lineWidth = 14;
+  ctx.setLineDash([24, 16]);
+  ctx.lineDashOffset = -t * 95;
+  ctx.beginPath();
+  if (isMalioboro) {
+    // Arus ke Malioboro diarahkan lewat Jalan Mataram!
+    ctx.moveTo(-360, -20);
+    ctx.lineTo(275, -20);
+    ctx.lineTo(275, 195);
+    ctx.lineTo(15, 195);
+  } else {
+    // Kanalisasi U-turn Pasar Kalasan
+    ctx.moveTo(-370, -20);
+    ctx.lineTo(360, -20);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Blocked Direct Entry Sign (Red X)
+  if (isMalioboro) {
+    const pulse = 0.65 + 0.35 * Math.sin(t * 7);
+    ctx.save();
+    ctx.fillStyle = `rgba(220, 38, 38, ${pulse})`;
+    ctx.beginPath(); ctx.arc(0, 55, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-14, 41); ctx.lineTo(14, 69); ctx.moveTo(14, 41); ctx.lineTo(-14, 69); ctx.stroke();
+    ctx.restore();
+  }
+
+  // Animated Mini Cars driving along the green detour route!
+  for (let i = 0; i < 4; i++) {
+    const prog = ((t * 0.28 + i * 0.25) % 1);
+    let mx, my;
+    if (isMalioboro) {
+      if (prog < 0.55) {
+        mx = lerp(-350, 275, prog / 0.55);
+        my = -20;
+      } else if (prog < 0.8) {
+        mx = 275;
+        my = lerp(-20, 195, (prog - 0.55) / 0.25);
+      } else {
+        mx = lerp(275, 15, (prog - 0.8) / 0.2);
+        my = 195;
+      }
+    } else {
+      mx = lerp(-360, 360, prog);
+      my = -20;
+    }
+    ctx.fillStyle = i % 2 === 0 ? '#FFD166' : '#38BDF8';
+    ctx.strokeStyle = '#0F172A';
+    ctx.lineWidth = 3;
+    roundRectPath(ctx, mx - 20, my - 12, 40, 24, 8);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Blinking Traffic Light Widget (Top-Left inside map)
+  drawRoundedBox(-390, -260, 56, 132, 14, '#0F172A', '#64748B', 3);
+  const lightPhase = Math.floor(t * 1.4) % 3;
+  const lightColors = ['#EF4444', '#FACC15', '#22C55E'];
+  for (let l = 0; l < 3; l++) {
+    ctx.fillStyle = l === lightPhase ? lightColors[l] : '#1E293B';
+    ctx.beginPath();
+    ctx.arc(-362, -230 + l * 36, 13, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Flashing Police Patrol Beacon (Top-Right)
+  const sirenRed = Math.sin(t * 14) > 0;
+  drawRoundedBox(280, -260, 110, 48, 12, sirenRed ? '#EF4444' : '#2563EB', '#FFFFFF', 3);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 20px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🚓 POLRI', 335, -236);
+
+  // Route Labels
+  ctx.textAlign = 'center';
+  if (isMalioboro) {
+    drawRoundedBox(-150, -255, 300, 48, 14, '#1E293B', '#FFD166', 3);
+    ctx.fillStyle = '#FFD166';
+    ctx.font = `900 22px ${FONT_HEAD}`;
+    ctx.fillText('🏛️ TUGU JOGJA', 0, -231);
+
+    drawRoundedBox(135, 30, 270, 52, 14, '#15803D', '#86EFAC', 3);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 22px ${FONT_HEAD}`;
+    ctx.fillText('➔ JL. MATARAM', 270, 56);
+
+    drawRoundedBox(-170, 172, 240, 54, 14, '#FF6B1A', '#FFFFFF', 3);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 23px ${FONT_HEAD}`;
+    ctx.fillText('🏮 MALIOBORO', -50, 199);
+  } else {
+    drawRoundedBox(-190, -245, 380, 50, 14, '#15803D', '#86EFAC', 3);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 22px ${FONT_HEAD}`;
+    ctx.fillText(scene.mapLabelTop || 'KANALISASI U-TURN KALASAN', 0, -220);
+  }
+
+  // Bottom legend pill
+  drawRoundedBox(-410, 260, 820, 54, 16, 'rgba(34, 197, 94, 0.16)', '#22C55E', 2);
+  ctx.fillStyle = '#DCFCE7';
+  ctx.font = `800 24px ${FONT_BODY}`;
+  ctx.fillText(scene.mapNote || 'Ikuti rambu & arahan Satlantas Polresta Yogyakarta di lapangan!', 0, 287, 780);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#38BDF8');
+  drawMasPOV(185, 1190, 0.92, t, amp, scene.pose || 'point_up', scene.mood || 'focused');
+}
+
+function drawAnimatedMalioboroNight(scene, t, localT, amp) {
+  drawSunsetSky(t, 'twilight');
+
+  // Warm festive bokeh circles in night sky
+  for (let i = 0; i < 16; i++) {
+    const bx = ((i * 173 + 60) % (W - 80)) + 40;
+    const by = 430 + ((i * 97) % 450);
+    const br = 12 + (i % 4) * 8;
+    const glow = 0.12 + 0.14 * Math.sin(t * 2.5 + i);
+    ctx.fillStyle = i % 2 === 0 ? `rgba(255, 209, 102, ${glow})` : `rgba(255, 107, 26, ${glow})`;
+    ctx.beginPath();
+    ctx.arc(bx, by, br, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Iconic Tugu Jogja Monument (Center-Right Stage)
+  const tx = 650, ty = 1045;
+  ctx.save();
+  // Warm golden spotlight behind Tugu
+  const tg = ctx.createRadialGradient(tx, ty - 240, 20, tx, ty - 240, 280);
+  tg.addColorStop(0, 'rgba(255, 215, 102, 0.55)');
+  tg.addColorStop(1, 'rgba(255, 215, 102, 0)');
+  ctx.fillStyle = tg;
+  ctx.beginPath(); ctx.arc(tx, ty - 240, 280, 0, Math.PI * 2); ctx.fill();
+
+  // Base pedestal
+  drawRoundedBox(tx - 120, ty - 45, 240, 50, 8, '#475569', '#94A3B8', 3);
+  drawRoundedBox(tx - 92, ty - 115, 184, 72, 6, '#F8FAFC', '#CBD5E1', 3);
+  // Gold ornament stripes
+  ctx.fillStyle = '#FACC15';
+  ctx.fillRect(tx - 84, ty - 95, 168, 12);
+  // Tall white obelisk body
+  drawRoundedBox(tx - 44, ty - 340, 88, 226, 6, '#FFFFFF', '#CBD5E1', 3);
+  ctx.fillStyle = '#FACC15';
+  ctx.fillRect(tx - 38, ty - 310, 76, 12);
+  ctx.fillRect(tx - 38, ty - 165, 76, 12);
+  // Top crown + golden spire
+  drawRoundedBox(tx - 54, ty - 368, 108, 28, 6, '#FACC15', '#B45309', 3);
+  ctx.fillStyle = '#FDE047';
+  ctx.beginPath();
+  ctx.moveTo(tx, ty - 475);
+  ctx.lineTo(tx - 24, ty - 368);
+  ctx.lineTo(tx + 24, ty - 368);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // Vintage Malioboro Street Lamps
+  for (const lx of [160, 410, 910]) {
+    ctx.strokeStyle = '#1E293B';
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(lx, 1070); ctx.lineTo(lx, 790); ctx.stroke();
+    const lg = ctx.createRadialGradient(lx, 785, 6, lx, 785, 75);
+    lg.addColorStop(0, 'rgba(255, 245, 180, 0.95)');
+    lg.addColorStop(1, 'rgba(255, 180, 60, 0)');
+    ctx.fillStyle = lg;
+    ctx.beginPath(); ctx.arc(lx, 785, 75, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FEF08A';
+    ctx.beginPath(); ctx.arc(lx, 785, 14, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Street ground
+  drawHighwayRoad(1070, t, 'arteri');
+
+  // Animated Traditional Andong (Horse Carriage) gliding along Malioboro!
+  const ax = ((t * 115 + 150) % (W + 300)) - 150;
+  ctx.save();
+  ctx.translate(ax, 1185);
+  // Carriage cabin
+  drawRoundedBox(-75, -72, 110, 62, 12, '#92400E', '#FDE047', 3);
+  drawRoundedBox(-82, -84, 126, 18, 8, '#78350F', '#FDE047', 2);
+  // Wheels rotating
+  for (const wx of [-48, 12]) {
+    ctx.strokeStyle = '#FACC15';
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(wx, 2, 22, 0, Math.PI * 2); ctx.stroke();
+  }
+  // Horse silhouette ahead
+  drawRoundedBox(55, -52, 62, 34, 12, '#78350F', '#1E293B', 3);
+  drawRoundedBox(102, -78, 22, 42, 8, '#78350F', '#1E293B', 3);
+  const legSwing = Math.sin(t * 10) * 8;
+  ctx.strokeStyle = '#78350F'; ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(68, -18); ctx.lineTo(68 + legSwing, 16);
+  ctx.moveTo(106, -18); ctx.lineTo(106 - legSwing, 16);
+  ctx.stroke();
+  ctx.restore();
+
+  // Floating Gumaton Night Card on Left
+  const pop = easeOutBack((localT - 0.1) * 2.5);
+  ctx.save();
+  ctx.translate(310, 565);
+  ctx.scale(pop, pop);
+  drawRoundedBox(-235, -125, 470, 250, 26, 'rgba(15, 23, 46, 0.90)', '#FFD166', 4, { blur: 24, y: 10 });
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(scene.cardTitle || '🏮 KAWASAN GUMATON', 0, -75, 430);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `800 25px ${FONT_BODY}`;
+  ctx.fillText(scene.line1 || '• Tugu – Malioboro – Kraton', 0, -22, 430);
+  ctx.fillText(scene.line2 || '• Simpul Utama Wisata Natal', 0, 22, 430);
+  ctx.fillStyle = '#86EFAC';
+  ctx.font = `900 24px ${FONT_HEAD}`;
+  ctx.fillText(scene.line3 || '➔ Arus Masuk Via Jl. Mataram', 0, 74, 430);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#FFD166');
+  drawMasPOV(195, 1180, 0.95, t, amp, scene.pose || 'wave', scene.mood || 'excited');
+}
+
+function drawAnimatedParkingPatrol(scene, t, localT, amp) {
+  drawSunsetSky(t, scene.sky || 'twilight');
+
+  const pop = easeOutBack(localT * 2.5);
+  ctx.save();
+  ctx.translate(540, 725);
+  ctx.scale(0.88 + 0.12 * pop, 0.88 + 0.12 * pop);
+
+  // Left Panel: PARKIR RESMI (Green)
+  drawRoundedBox(-445, -290, 425, 475, 28, 'rgba(12, 42, 34, 0.94)', '#22C55E', 5, { blur: 24, y: 10 });
+  ctx.fillStyle = '#86EFAC';
+  ctx.font = `900 34px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('✅ PARKIR RESMI', -232, -230);
+  // Blue P sign
+  drawRoundedBox(-282, -180, 100, 100, 18, '#2563EB', '#FFFFFF', 5);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 62px ${FONT_HEAD}`;
+  ctx.fillText('P', -232, -126);
+  ctx.fillStyle = '#DCFCE7';
+  ctx.font = `800 25px ${FONT_BODY}`;
+  ctx.fillText('Taman Parkir Resmi', -232, -32);
+  ctx.fillText('Tarif Jelas & Aman', -232, 8);
+  ctx.fillText('Tidak Bikin Macet', -232, 48);
+  // Neat car icon
+  drawRoundedBox(-310, 92, 156, 56, 14, '#22C55E', '#FFFFFF', 3);
+  ctx.fillStyle = '#0F172A';
+  ctx.font = `900 24px ${FONT_HEAD}`;
+  ctx.fillText('🚗 AMAN!', -232, 121);
+
+  // Right Panel: PARKIR LIAR (Red + Flashing Patrol Light)
+  const sirenRed = Math.sin(t * 14) > 0;
+  drawRoundedBox(20, -290, 425, 475, 28, 'rgba(54, 16, 26, 0.94)', sirenRed ? '#EF4444' : '#3B82F6', 6, { blur: 28, y: 10 });
+  ctx.fillStyle = '#FCA5A5';
+  ctx.font = `900 34px ${FONT_HEAD}`;
+  ctx.fillText('🚫 PARKIR LIAR', 232, -230);
+
+  // Flashing Police Light Bar
+  drawRoundedBox(142, -175, 90, 38, 10, sirenRed ? '#EF4444' : '#1E293B', '#FFFFFF', 2);
+  drawRoundedBox(232, -175, 90, 38, 10, !sirenRed ? '#3B82F6' : '#1E293B', '#FFFFFF', 2);
+
+  // Big Red Stat
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `900 68px ${FONT_HEAD}`;
+  ctx.fillText(scene.violationStat || '~400', 232, -75);
+  ctx.fillStyle = '#FECACA';
+  ctx.font = `800 24px ${FONT_BODY}`;
+  ctx.fillText('Pelanggaran Ditindak', 232, -16);
+  ctx.fillText('Sepanjang Des 2026', 232, 20);
+  drawRoundedBox(95, 82, 275, 64, 16, '#DC2626', '#FFFFFF', 3);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 24px ${FONT_HEAD}`;
+  ctx.fillText('🚓 SIAP DITERTIBKAN!', 232, 114);
+
+  // Bottom bar
+  drawRoundedBox(-445, 210, 890, 68, 18, 'rgba(15, 23, 46, 0.94)', '#FFD166', 3);
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `800 25px ${FONT_BODY}`;
+  ctx.fillText(scene.bottomTip || '💡 Jangan parkir di bahu jalan Malioboro — bikin macet & rawan tilang!', 0, 244, 850);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#EF4444');
+  drawMasPOV(185, 1190, 0.94, t, amp, scene.pose || 'caution', scene.mood || 'serious');
+}
+
+function drawAnimatedKrlStation(scene, t, localT, amp) {
+  drawSunsetSky(t, scene.sky || 'afternoon');
+
+  // Station Awning Roof (Stasiun Tugu Jogja vibe)
+  ctx.fillStyle = '#1E293B';
+  ctx.fillRect(0, 390, W, 62);
+  // Classic Javanese green-gold trim
+  ctx.fillStyle = '#0D6E48';
+  ctx.fillRect(0, 444, W, 24);
+  ctx.fillStyle = '#FACC15';
+  ctx.fillRect(0, 468, W, 8);
+
+  // Overhead Catenary Wires
+  ctx.strokeStyle = '#64748B';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(0, 560); ctx.lineTo(W, 560);
+  ctx.moveTo(0, 600); ctx.lineTo(W, 600);
+  ctx.stroke();
+
+  // Hanging Station Signboard
+  drawRoundedBox(210, 488, 660, 74, 16, '#0F294A', '#FFD166', 4, { blur: 16, y: 8 });
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(scene.stationName || '🚉 STASIUN TUGU YOGYAKARTA', 540, 525, 620);
+
+  // Railway tracks & Platform
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(0, 960, W, 110);
+  // Wooden sleepers
+  ctx.fillStyle = '#1E293B';
+  for (let x = 20; x < W; x += 55) {
+    ctx.fillRect(x, 975, 22, 80);
+  }
+  // Steel rails
+  ctx.fillStyle = '#CBD5E1';
+  ctx.fillRect(0, 985, W, 8);
+  ctx.fillRect(0, 1035, W, 8);
+
+  // Station Platform foreground
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(0, 1070, W, 850);
+  // Yellow safety tactile line
+  ctx.fillStyle = '#FACC15';
+  ctx.fillRect(0, 1090, W, 16);
+
+  // Animated Red-White KRL Commuter Line Train sliding smoothly into station!
+  const arrive = easeOutCubic(Math.min(localT / 1.8, 1));
+  const trainX = lerp(1150, 250, arrive) + Math.sin(t * 2) * 3;
+  ctx.save();
+  ctx.translate(trainX, 745);
+
+  // Pantograph on roof
+  ctx.strokeStyle = '#94A3B8';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(140, -145); ctx.lineTo(185, -185); ctx.lineTo(230, -145);
+  ctx.stroke();
+
+  // Main train body (white + red Commuter Line livery)
+  drawRoundedBox(0, -145, 860, 250, 32, '#F8FAFC', '#1E293B', 5, { blur: 24, y: 12 });
+  // Red nose & stripe
+  drawRoundedBox(0, -145, 110, 250, 32, '#DC2626');
+  ctx.fillStyle = '#DC2626';
+  ctx.fillRect(95, -8, 765, 42);
+  ctx.fillStyle = '#FACC15';
+  ctx.fillRect(95, 34, 765, 12);
+
+  // Front windshield
+  drawRoundedBox(14, -110, 74, 88, 14, '#0F172A', '#38BDF8', 3);
+  // Glowing headlights
+  ctx.fillStyle = '#FEF08A';
+  ctx.beginPath(); ctx.arc(28, 56, 14, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(68, 56, 14, 0, Math.PI * 2); ctx.fill();
+
+  // Passenger windows + sliding doors
+  for (let w = 0; w < 5; w++) {
+    drawRoundedBox(135 + w * 135, -108, 105, 80, 12, '#0EA5E9', '#1E293B', 3);
+  }
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 25px ${FONT_HEAD}`;
+  ctx.textAlign = 'left';
+  ctx.fillText('KRL COMMUTER LINE • JOGJA ⇄ SOLO', 145, 14);
+  ctx.restore();
+
+  // Floating Info Pill
+  drawRoundedBox(380, 1135, 620, 155, 24, 'rgba(15, 23, 46, 0.93)', '#22C55E', 4);
+  ctx.fillStyle = '#86EFAC';
+  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(scene.krlTitle || '🚆 ANTI MACET: NAIK KRL!', 690, 1178, 580);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `800 25px ${FONT_BODY}`;
+  ctx.fillText(scene.krlSub1 || 'Tarif Rp 8.000 • Turun Stasiun Tugu', 690, 1218, 580);
+  ctx.fillStyle = '#FFD166';
+  ctx.fillText(scene.krlSub2 || 'Tinggal jalan kaki langsung Malioboro!', 690, 1256, 580);
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#EF4444');
+  drawMasPOV(190, 1185, 0.98, t, amp, scene.pose || 'thumbs_up', scene.mood || 'excited');
+}
+
+function drawAnimatedWeatherBmkg(scene, t, localT, amp) {
+  // Stormy indigo sky
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0B132B');
+  g.addColorStop(0.5, '#1C2541');
+  g.addColorStop(1, '#1E293B');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle lightning flash
+  const flash = Math.sin(t * 3.7) > 0.94 ? 0.22 : 0;
+  if (flash > 0) {
+    ctx.fillStyle = `rgba(224, 242, 254, ${flash})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  drawRainStreaks(t, 85, 0.4, 1050);
+
+  // Main Weather Radar / BMKG Card
+  const pop = easeOutBack(localT * 2.5);
+  ctx.save();
+  ctx.translate(540, 725);
+  ctx.scale(0.88 + 0.12 * pop, 0.88 + 0.12 * pop);
+
+  drawRoundedBox(-445, -300, 890, 560, 34, 'rgba(15, 23, 46, 0.92)', '#38BDF8', 5, { blur: 32, y: 14 });
+
+  // Drifting animated storm clouds inside card
+  const cxShift = Math.sin(t * 1.4) * 26;
+  ctx.save();
+  ctx.translate(-140 + cxShift, -135);
+  ctx.fillStyle = '#475569';
+  ctx.beginPath();
+  ctx.arc(-55, 10, 54, 0, Math.PI * 2);
+  ctx.arc(10, -18, 68, 0, Math.PI * 2);
+  ctx.arc(78, 8, 52, 0, Math.PI * 2);
+  ctx.fill();
+  // Animated glowing lightning bolt under cloud
+  const boltAlpha = 0.55 + 0.45 * Math.sin(t * 8);
+  ctx.fillStyle = `rgba(250, 204, 21, ${boltAlpha})`;
+  ctx.beginPath();
+  ctx.moveTo(15, 38); ctx.lineTo(-18, 96); ctx.lineTo(8, 96);
+  ctx.lineTo(-10, 152); ctx.lineTo(44, 78); ctx.lineTo(14, 78);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // Animated Thermometer on Right
+  ctx.save();
+  ctx.translate(220, -110);
+  drawRoundedBox(-26, -115, 52, 195, 26, '#1E293B', '#94A3B8', 4);
+  const mercH = 85 + Math.sin(t * 2) * 18;
+  drawRoundedBox(-12, 65 - mercH, 24, mercH, 12, '#38BDF8');
+  ctx.fillStyle = '#38BDF8';
+  ctx.beginPath(); ctx.arc(0, 78, 30, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('23–33°C', 0, 134);
+  ctx.restore();
+
+  // BMKG Alert Text
+  drawRoundedBox(-395, 62, 790, 74, 18, 'rgba(239, 68, 68, 0.22)', '#EF4444', 3);
+  ctx.fillStyle = '#FCA5A5';
+  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(scene.bmkgDate || '⛈️ BMKG: PUNCAK MUSIM HUJAN 17–30 DES 2026', 0, 99, 750);
+
+  drawRoundedBox(-395, 154, 790, 74, 18, 'rgba(56, 189, 248, 0.16)', '#38BDF8', 2);
+  ctx.fillStyle = '#E0F2FE';
+  ctx.font = `800 25px ${FONT_BODY}`;
+  ctx.fillText(scene.bmkgArea || 'Jogja • Klaten • Solo: Potensi Hujan Ringan hingga Hujan Petir!', 0, 191, 750);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#38BDF8');
+  drawMasPOV(890, 1185, 0.94, t, amp, scene.pose || 'caution', scene.mood || 'serious');
+}
+
+function drawAnimatedRainDriving(scene, t, localT, amp) {
+  // POV Inside Car Windshield looking at wet Tol Jogja-Solo!
+  const sky = ctx.createLinearGradient(0, 0, 0, 1150);
+  sky.addColorStop(0, '#0B132B');
+  sky.addColorStop(0.55, '#1E293B');
+  sky.addColorStop(1, '#334155');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  // Perspective wet highway ahead
+  ctx.fillStyle = '#1E293B';
+  ctx.beginPath();
+  ctx.moveTo(410, 680); ctx.lineTo(670, 680);
+  ctx.lineTo(1080, 1360); ctx.lineTo(0, 1360);
+  ctx.closePath();
+  ctx.fill();
+
+  // Moving perspective center dashes
+  ctx.fillStyle = '#FACC15';
+  for (let i = 0; i < 6; i++) {
+    const p = ((t * 1.4 + i / 6) % 1);
+    const y = lerp(690, 1340, p * p);
+    const h = lerp(8, 56, p * p);
+    const w = lerp(4, 20, p * p);
+    ctx.fillRect(540 - w / 2, y, w, h);
+  }
+
+  // Glowing car headlights ahead
+  const glow = ctx.createRadialGradient(540, 1080, 30, 540, 1080, 420);
+  glow.addColorStop(0, 'rgba(254, 240, 138, 0.34)');
+  glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 650, W, 720);
+
+  // Heavy rain streaks on windshield
+  drawRainStreaks(t, 95, 0.45, 1150);
+
+  // Animated Sweeping Windshield Wipers!
+  const sweep = Math.sin(t * 3.8) * 0.72; // -0.72 .. +0.72 rad
+  for (const wx of [300, 740]) {
+    ctx.save();
+    ctx.translate(wx, 1210);
+    ctx.rotate(sweep - 0.15);
+    ctx.strokeStyle = '#0F172A';
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -420);
+    ctx.stroke();
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(0, -120);
+    ctx.lineTo(0, -420);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Car A-pillars & Roof Frame
+  ctx.fillStyle = '#0F172A';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(145, 0); ctx.lineTo(55, 1220); ctx.lineTo(0, 1220); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W - 145, 0); ctx.lineTo(W - 55, 1220); ctx.lineTo(W, 1220); ctx.fill();
+
+  // Dashboard
+  ctx.fillStyle = '#0F172A';
+  ctx.fillRect(0, 1185, W, 735);
+  ctx.fillStyle = '#1E293B';
+  ctx.fillRect(0, 1185, W, 24);
+
+  // Floating HUD Indicators on Windshield
+  drawRoundedBox(115, 420, 410, 108, 22, 'rgba(15, 45, 34, 0.92)', '#22C55E', 4);
+  ctx.fillStyle = '#86EFAC';
+  ctx.font = `900 28px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('💡 LAMPU UTAMA: ON', 320, 458);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `700 22px ${FONT_BODY}`;
+  ctx.fillText('Biar Mobil Terlihat Jelas', 320, 496);
+
+  drawRoundedBox(555, 420, 410, 108, 22, 'rgba(58, 16, 26, 0.92)', '#EF4444', 4);
+  ctx.fillStyle = '#FCA5A5';
+  ctx.font = `900 28px ${FONT_HEAD}`;
+  ctx.fillText('🚫 HAZARD: MATIKAN!', 760, 458);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `700 22px ${FONT_BODY}`;
+  ctx.fillText('Hazard Hanya Saat Darurat', 760, 496);
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#38BDF8');
+  drawMasPOV(540, 1185, 1.05, t, amp, 'drive_wheel', scene.mood || 'focused');
+}
+
+function drawAnimatedHydroplaning(scene, t, localT, amp) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0F172A');
+  g.addColorStop(0.55, '#1E3A5F');
+  g.addColorStop(1, '#0F172A');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  drawRainStreaks(t, 60, 0.32, 950);
+
+  const pop = easeOutBack(localT * 2.5);
+  ctx.save();
+  ctx.translate(540, 685);
+  ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop);
+
+  drawRoundedBox(-450, -250, 900, 500, 34, 'rgba(13, 21, 44, 0.94)', '#38BDF8', 5, { blur: 32, y: 14 });
+
+  // Wet asphalt surface + glowing blue puddle layer
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(-420, 55, 840, 85);
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.65)';
+  ctx.fillRect(-420, 38, 840, 26);
+
+  // Close-up Spinning Car Tire skimming on water film!
+  const bounce = Math.sin(t * 10) * 4;
+  ctx.save();
+  ctx.translate(-90, -52 + bounce);
+  // Tire outer
+  ctx.fillStyle = '#0F172A';
+  ctx.strokeStyle = '#64748B';
+  ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.arc(0, 0, 86, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  // Spinning rim spokes
+  ctx.save();
+  ctx.rotate(t * 9);
+  ctx.strokeStyle = '#CBD5E1';
+  ctx.lineWidth = 8;
+  for (let s = 0; s < 5; s++) {
+    const a = (s * Math.PI * 2) / 5;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 52, Math.sin(a) * 52); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.fillStyle = '#94A3B8';
+  ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // Dynamic water spray droplets flying behind the tire!
+  for (let d = 0; d < 18; d++) {
+    const prog = ((t * 2.4 + d * 0.17) % 1);
+    const dx = -165 - prog * 210;
+    const dy = 38 - Math.sin(prog * Math.PI) * (55 + (d % 4) * 24);
+    ctx.fillStyle = `rgba(125, 211, 252, ${1 - prog})`;
+    ctx.beginPath();
+    ctx.arc(dx, dy, 6 + (d % 3) * 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Label pointing to water film
+  drawRoundedBox(35, -160, 385, 168, 22, 'rgba(220, 38, 38, 0.22)', '#EF4444', 3);
+  ctx.fillStyle = '#FCA5A5';
+  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('⚠️ BAN MENGAMBANG!', 228, -118);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `800 24px ${FONT_BODY}`;
+  ctx.fillText('Air memisahkan ban & aspal', 228, -74);
+  ctx.fillStyle = '#FFD166';
+  ctx.fillText('Setir bisa kehilangan kendali!', 228, -36);
+
+  // 2 Action Chips at bottom of card
+  drawRoundedBox(-415, 162, 405, 68, 16, '#15803D', '#86EFAC', 3);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 24px ${FONT_HEAD}`;
+  ctx.fillText('✅ LEPAS GAS PERLAHAN', -212, 196);
+
+  drawRoundedBox(10, 162, 405, 68, 16, '#DC2626', '#FCA5A5', 3);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 24px ${FONT_HEAD}`;
+  ctx.fillText('🚫 JANGAN REM MENDADAK', 212, 196);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#EF4444');
+  drawMasPOV(890, 1185, 0.94, t, amp, scene.pose || 'caution', scene.mood || 'serious');
+}
+
+function drawAnimatedCulinaryWarung(scene, t, localT, amp) {
+  // Warm cozy rainy night atmosphere
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#141126');
+  g.addColorStop(0.5, '#2B1B36');
+  g.addColorStop(1, '#1A1424');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  drawRainStreaks(t, 40, 0.22, 820, '253, 224, 71');
+
+  // Warm Wooden Warung Awning + Hanging Edison Bulbs
+  ctx.fillStyle = '#78350F';
+  ctx.fillRect(0, 385, W, 46);
+  for (let i = 0; i < 6; i++) {
+    const bx = 110 + i * 172;
+    const sway = Math.sin(t * 2 + i) * 5;
+    ctx.strokeStyle = '#451A03'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(bx, 431); ctx.lineTo(bx + sway, 480); ctx.stroke();
+    const bg = ctx.createRadialGradient(bx + sway, 490, 4, bx + sway, 490, 62);
+    bg.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
+    bg.addColorStop(1, 'rgba(255, 140, 50, 0)');
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(bx + sway, 490, 62, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FEF08A';
+    ctx.beginPath(); ctx.arc(bx + sway, 490, 11, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Main Culinary Stage Card
+  const pop = easeOutBack(localT * 2.5);
+  ctx.save();
+  ctx.translate(540, 765);
+  ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop);
+
+  drawRoundedBox(-450, -245, 900, 490, 32, 'rgba(34, 20, 18, 0.92)', '#F59E0B', 5, { blur: 28, y: 12 });
+
+  // Wooden Counter Table inside card
+  drawRoundedBox(-420, 65, 840, 65, 14, '#92400E', '#F59E0B', 3);
+
+  // Animated Steaming Hot Bowl (Left-Center)
+  ctx.save();
+  ctx.translate(-210, 45);
+  // Rising curly steam waves!
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  for (let s = -1; s <= 1; s++) {
+    const syOff = ((t * 48 + (s + 1) * 28) % 85);
+    ctx.globalAlpha = 1 - syOff / 85;
+    ctx.beginPath();
+    ctx.moveTo(s * 34, -40 - syOff);
+    ctx.quadraticCurveTo(s * 34 + 14, -65 - syOff, s * 34 - 8, -90 - syOff);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // Bowl + golden broth
+  ctx.fillStyle = '#F59E0B';
+  ctx.beginPath(); ctx.ellipse(0, -18, 84, 24, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#F8FAFC';
+  ctx.strokeStyle = '#DC2626';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.arc(0, -16, 86, 0, Math.PI, false);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Hot Wedang Jahe Mug next to bowl
+  ctx.save();
+  ctx.translate(-35, 32);
+  drawRoundedBox(-28, -42, 56, 72, 10, '#FDE047', '#92400E', 4);
+  ctx.strokeStyle = '#92400E'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(28, -8, 16, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+  ctx.restore();
+
+  // 3 Highlight Menu Pills on Right
+  const dishes = scene.dishes || [
+    { icon: '🍢', title: 'Jogja: Angkringan & Teh Jahe', color: '#F59E0B' },
+    { icon: '🍜', title: 'Klaten: Sop Ayam Pak Min', color: '#22C55E' },
+    { icon: '🥣', title: 'Solo: Wedang Ronde / Tengkleng', color: '#38BDF8' }
+  ];
+  dishes.forEach((d, idx) => {
+    const dy = -168 + idx * 84;
+    drawRoundedBox(42, dy, 385, 68, 18, 'rgba(15, 23, 46, 0.9)', d.color, 3);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 23px ${FONT_HEAD}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`${d.icon} ${d.title}`, 60, dy + 34, 352);
+  });
+
+  // Cozy bottom strip
+  ctx.fillStyle = '#FDE68A';
+  ctx.font = `800 25px ${FONT_BODY}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(scene.warungNote || '☕ Hujan Malam Natal paling nikmat mampir kuliner hangat Jogja–Solo!', 0, 185, 820);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#F59E0B');
+  drawMasPOV(190, 1185, 0.96, t, amp, scene.pose || 'thumbs_up', scene.mood || 'excited');
+}
+
+function drawAnimatedEvCharging(scene, t, localT, amp) {
+  drawSunsetSky(t, scene.sky || 'twilight');
+  drawHighwayRoad(1085, t, 'tol');
+
+  const pop = easeOutBack(localT * 2.5);
+  ctx.save();
+  ctx.translate(540, 710);
+  ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop);
+
+  drawRoundedBox(-450, -285, 900, 540, 34, 'rgba(12, 24, 46, 0.94)', '#22C55E', 5, { blur: 32, y: 14 });
+
+  // SPKLU Charger Pillar (Left)
+  drawRoundedBox(-370, -185, 165, 315, 22, '#F8FAFC', '#22C55E', 5);
+  drawRoundedBox(-345, -155, 115, 95, 12, '#0F172A', '#38BDF8', 3);
+  ctx.fillStyle = '#22C55E';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('⚡SPKLU', -287, -108);
+  ctx.fillStyle = '#0F172A';
+  ctx.font = `900 22px ${FONT_HEAD}`;
+  ctx.fillText('FAST', -287, -25);
+  ctx.fillText('CHARGING', -287, 4);
+
+  // Animated Pulsing Charging Cable
+  const cablePulse = 0.55 + 0.45 * Math.sin(t * 7);
+  ctx.strokeStyle = `rgba(34, 197, 94, ${cablePulse})`;
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(-205, 15);
+  ctx.bezierCurveTo(-135, 95, -75, 95, -15, 35);
+  ctx.stroke();
+
+  // Animated Battery Progress Bar (Right-Top)
+  const chargePct = Math.round(25 + 75 * ((t * 0.32) % 1));
+  drawRoundedBox(-20, -175, 420, 125, 22, '#0F172A', '#38BDF8', 4);
+  drawRoundedBox(400, -135, 18, 46, 6, '#38BDF8');
+  const fillW = Math.max(24, (392 * chargePct) / 100);
+  drawRoundedBox(-6, -161, fillW, 97, 14, '#22C55E');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 44px ${FONT_HEAD}`;
+  ctx.fillText(`⚡ ${chargePct}%`, 190, -112);
+
+  // Sleek EV Car parked
+  ctx.save();
+  ctx.translate(185, 45);
+  drawRoundedBox(-170, -25, 340, 74, 24, '#38BDF8', '#0F172A', 5);
+  drawRoundedBox(-105, -72, 200, 56, 20, '#E0F2FE', '#0F172A', 5);
+  ctx.fillStyle = '#0F172A';
+  ctx.beginPath(); ctx.arc(-95, 52, 28, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(95, 52, 28, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#0F172A';
+  ctx.font = `900 24px ${FONT_HEAD}`;
+  ctx.fillText('MOBIL LISTRIK (EV)', 0, 14);
+  ctx.restore();
+
+  // Big Factual Stat Pill
+  drawRoundedBox(-405, 155, 810, 72, 18, 'rgba(34, 197, 94, 0.2)', '#22C55E', 3);
+  ctx.fillStyle = '#86EFAC';
+  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.fillText(scene.evStat || '⚡ 174 DISPENSER SPKLU SIAGA DI TOL TRANS JAWA!', 0, 191, 770);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#22C55E');
+  drawMasPOV(185, 1185, 0.94, t, amp, scene.pose || 'thumbs_up', scene.mood || 'excited');
+}
+
+// =========================================================================
 // MAIN FRAME RENDER ENTRYPOINT (CALLED BY PYTHON PLAYWRIGHT ENGINE)
 // =========================================================================
 
@@ -1959,6 +3122,42 @@ window.renderFrame = function(state) {
       break;
     case 'toll_exits_map':
       drawTollExitsMap(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_toll_gate':
+      drawAnimatedTollGate(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_traffic_counter':
+      drawAnimatedTrafficCounter(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_portal_height':
+      drawAnimatedPortalHeight(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_traffic_detour_live':
+      drawAnimatedTrafficDetourLive(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_malioboro_night':
+      drawAnimatedMalioboroNight(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_parking_patrol':
+      drawAnimatedParkingPatrol(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_krl_station':
+      drawAnimatedKrlStation(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_weather_bmkg':
+      drawAnimatedWeatherBmkg(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_rain_driving':
+      drawAnimatedRainDriving(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_hydroplaning':
+      drawAnimatedHydroplaning(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_culinary_warung':
+      drawAnimatedCulinaryWarung(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_ev_charging':
+      drawAnimatedEvCharging(scene, t, sceneLocalT, amp);
       break;
     default:
       drawDynamicHookBanner(scene, t, sceneLocalT, amp);

@@ -1,0 +1,91 @@
+{
+  "episode_id": "ep22_tol_jogja_solo_buka_tutup_800",
+  "episode_number": 22,
+  "date": "2026-12-23",
+  "schedule_wib": "Rabu, 23 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "UPDATE TOL NATARU",
+  "title": "RESMI BUKA! Tol Jogja-Solo Pakai Skema Buka-Tutup 800 Mobil/Jam & Portal 2,1 Meter!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "animated_toll_gate",
+      "sky": "day_gold",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#22C55E",
+      "gateTitle": "TOL FUNGSIONAL JOGJA – SOLO",
+      "gateStatus": "● RESMI DIBUKA 21 DES – 5 JAN 2027!",
+      "dateBadge": "🛣️ Prambanan–Purwomartani (12,23 km) & Trihanggo (3,24 km)",
+      "headline": "TOL FUNGSIONAL RESMI DIBUKA!",
+      "subheadline": "Beroperasi Gratis 21 Desember 2026 – 5 Januari 2027",
+      "narration": "Kabar resmi buat kamu yang mau ke Jogja lewat jalur tol! Dua ruas fungsional Tol Jogja Solo resmi dibuka gratis mulai 21 Desember 2026 sampai 5 Januari 2027, yakni Prambanan Purwomartani dan GT Trihanggo menuju Junction Sleman."
+    },
+    {
+      "id": "s2",
+      "type": "animated_traffic_counter",
+      "sky": "afternoon",
+      "pose": "point_up",
+      "mood": "focused",
+      "accent": "#FF6B1A",
+      "targetCount": 800,
+      "gaugeLabel": "SKEMA BUKA-TUTUP JALUR FUNGSIONAL",
+      "bottomNote": "📈 Prediksi puncak 35.000 kendaraan (19.000 via Prambanan–Purwomartani)",
+      "headline": "SKEMA BUKA-TUTUP 800 MOBIL/JAM",
+      "subheadline": "Antisipasi Lonjakan Puncak Libur Natal 2026",
+      "narration": "Tapi catat aturan barunya ya! Karena puncak kepadatan diprediksi tembus 35 ribu kendaraan, petugas menyiapkan skema buka tutup otomatis jika volume kendaraan mencapai 800 kendaraan per jam agar tidak terjadi antrean panjang di pintu keluar."
+    },
+    {
+      "id": "s3",
+      "type": "animated_portal_height",
+      "sky": "day_gold",
+      "pose": "caution",
+      "mood": "serious",
+      "accent": "#FACC15",
+      "portalNote": "💳 GT Trihanggo: Tanpa Transaksi — Tap E-Toll di GT Banyurejo!",
+      "headline": "PORTAL 2,1 METER DI GT TRIHANGGO!",
+      "subheadline": "Khusus Kendaraan Golongan I Non-Bus & Tanpa Transaksi",
+      "narration": "Khusus di Gerbang Tol Trihanggo, terpasang portal batas tinggi maksimal 2 koma 1 meter khusus kendaraan golongan satu non bus. Gerbang ini juga tidak melayani transaksi, jadi pembayaran e toll dilakukan di Gerbang Tol Banyurejo."
+    },
+    {
+      "id": "s4",
+      "type": "animated_traffic_detour_live",
+      "mode": "kalasan",
+      "sky": "afternoon",
+      "pose": "point_up",
+      "mood": "focused",
+      "accent": "#38BDF8",
+      "mapLabelTop": "KANALISASI U-TURN DEPAN PASAR KALASAN",
+      "mapNote": "🚧 Arus keluar Purwomartani dikanalisasi agar arteri Jogja–Solo lancar!",
+      "headline": "KANALISASI U-TURN PASAR KALASAN",
+      "subheadline": "Urai Antrean Pertemuan Tol & Jalan Arteri Jogja–Solo",
+      "narration": "Di sisi timur, petugas juga menerapkan kanalisasi putar balik di depan Pasar Kalasan agar kendaraan yang keluar dari tol Purwomartani bisa langsung mengalir rapi ke jalan arteri Jogja Solo."
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "KAMU KELUAR GERBANG MANA?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🛣️ EXIT PRAMBANAN",
+      "leftSub": "Lanjut Arteri Kalasan",
+      "rightTitle": "✨ EXIT PURWOMARTANI",
+      "rightSub": "Coba Tol Fungsional Gratis",
+      "narration": "Rencana libur Natal ini kamu pilih keluar Gerbang Tol Prambanan atau langsung jajal fungsional Purwomartani? Tulis di komentar, dan jangan lupa follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "RESMI DIBUKA! Catat skema buka-tutup 800 mobil/jam & portal 2,1 meter Tol Fungsional Jogja–Solo Nataru 2026! 🛣️⚠️",
+    "body": "Dua ruas fungsional Tol Jogja–Solo resmi dibuka GRATIS mulai 21 Desember 2026 – 5 Januari 2027:\n✅ Prambanan–Purwomartani (12,23 km)\n✅ GT Trihanggo–Junction Sleman (3,24 km)\n\n📌 Wajib tahu sebelum melintas:\n1️⃣ Skema buka-tutup diterapkan jika volume mencapai 800 kendaraan/jam (prediksi puncak 35.000 kendaraan)\n2️⃣ Di GT Trihanggo ada portal batas tinggi maksimal 2,1 meter (khusus Golongan I non-bus) & tanpa transaksi (tap e-toll di GT Banyurejo)\n3️⃣ Kanalisasi U-turn depan Pasar Kalasan disiapkan untuk mengurai kepadatan arus keluar Purwomartani\n\nSave & share ke rombongan mudik Natalmu ya! Kamu pilih keluar Prambanan atau Purwomartani? 👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #purwomartani #trihanggo #prambanan #nataru2026 #infojogja #infosolo #infoklaten #fypjogja #fypsolo",
+    "pinned_comment": "Sudah siap berangkat ke Jogja–Solo? Kamu bakal keluar Exit Prambanan atau langsung lanjut ke Purwomartani nih? Tulis di bawah! 🚗✨👇"
+  },
+  "youtube_shorts": {
+    "title": "RESMI BUKA! Tol Jogja-Solo Skema Buka-Tutup 800 Mobil/Jam & Portal 2,1m GT Trihanggo 🛣️ #shorts",
+    "tags": "tol jogja solo, tol fungsional purwomartani, gt trihanggo, portal 2.1 meter, buka tutup tol jogja solo, nataru 2026, info jogja, pov jogja solo, shorts"
+  }
+}

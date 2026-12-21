@@ -1,0 +1,93 @@
+{
+  "episode_id": "ep25_kuliner_hangat_malam_natal_spklu",
+  "episode_number": 25,
+  "date": "2026-12-24",
+  "schedule_wib": "Kamis, 24 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "MALAM NATAL & EV",
+  "title": "MALAM NATAL HUJAN DI JOGJA–SOLO? 3 Kuliner Hangat + Update 174 SPKLU Trans Jawa!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "animated_culinary_warung",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "accent": "#F59E0B",
+      "dishes": [
+        { "icon": "🍢", "title": "Jogja: Angkringan & Teh Jahe", "color": "#F59E0B" },
+        { "icon": "🍜", "title": "Klaten: Sop Ayam Pak Min", "color": "#22C55E" },
+        { "icon": "🥣", "title": "Solo: Wedang Ronde / Tengkleng", "color": "#38BDF8" }
+      ],
+      "warungNote": "☕ Malam Natal musim hujan paling nikmat kuliner hangat Jogja–Solo!",
+      "headline": "3 KULINER HANGAT JOGJA–SOLO!",
+      "subheadline": "Cocok Banget Dinikmati Saat Malam Natal Musim Hujan",
+      "narration": "Malam Natal di jalur Jogja Solo pas suasana gerimis paling nikmat mampir kuliner hangat! Di Jogja ada angkringan dan wedang jahe hangat, di Klaten wajib cicipi Sop Ayam Pak Min yang gurih, dan sampai Solo ada Wedang Ronde atau Tengkleng hangat!"
+    },
+    {
+      "id": "s2",
+      "type": "animated_malioboro_night",
+      "pose": "wave",
+      "mood": "happy",
+      "accent": "#FFD166",
+      "cardTitle": "✨ MALAM NATAL DI JOGJA–SOLO",
+      "line1": "• Suasana Syahdu & Ramah Keluarga",
+      "line2": "• Siapkan Payung / Jas Hujan",
+      "line3": "➔ Istirahat Cukup Sebelum Lanjut",
+      "headline": "SUASANA SYAHDU MALAM NATAL",
+      "subheadline": "Nikmati Perjalanan Santai Bareng Keluarga Tanpa Terburu-Buru",
+      "narration": "Sambil menikmati suasana lampu malam di koridor Jogja dan Solo, jangan lupa siapkan payung atau jas hujan di mobil, dan pastikan badan cukup istirahat sebelum melanjutkan perjalanan esok hari."
+    },
+    {
+      "id": "s3",
+      "type": "animated_ev_charging",
+      "sky": "twilight",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "accent": "#22C55E",
+      "evStat": "⚡ 174 DISPENSER SPKLU SIAGA DI TOL TRANS JAWA!",
+      "headline": "BAWA MOBIL LISTRIK? TENANG!",
+      "subheadline": "174 Dispenser SPKLU Siaga di Tol Trans Jawa Selama Nataru",
+      "narration": "Nah buat kamu yang mudik atau liburan ke Jogja Solo pakai mobil listrik, tidak perlu khawatir kehabisan daya! Selama libur Nataru 2026 ini sudah disiagakan 174 dispenser SPKLU di sepanjang jalur Tol Trans Jawa."
+    },
+    {
+      "id": "s4",
+      "type": "animated_toll_gate",
+      "sky": "twilight",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#38BDF8",
+      "gateTitle": "TIPS BERANGKAT HARI NATAL",
+      "gateStatus": "● CEK SALDO E-TOLL & JAM BUKA 07.00–17.00",
+      "dateBadge": "💳 Siapkan Saldo E-Toll + Cek Live CCTV di Aplikasi Travoy!",
+      "headline": "SIAPKAN PERJALANAN ESOK HARI!",
+      "subheadline": "Cek Saldo E-Toll, Baterai EV & Jam Buka Tol Fungsional",
+      "narration": "Jangan lupa isi saldo kartu e toll sejak malam ini dan pantau kondisi gerbang tol lewat aplikasi Travoy biar perjalanan Hari Natal besok lancar, nyaman, dan bebas drama antrean!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "TIM KULINER HANGAT MANA?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🍢 ANGKRINGAN / SOP KLATEN",
+      "leftSub": "Gurih Hangat di Jalan",
+      "rightTitle": "🥣 WEDANG RONDE SOLO",
+      "rightSub": "Manis Jahe Bikin Hangat",
+      "narration": "Selamat Malam Natal buat yang merayakan! Malam ini kamu paling pengin mampir Angkringan dan Sop Ayam Klaten, atau Wedang Ronde hangat di Solo? Tulis di komentar, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Malam Natal hujan di Jogja–Solo paling enak mampir 3 kuliner hangat ini + info 174 SPKLU Trans Jawa! 🍜⚡",
+    "body": "Selamat Malam Natal buat yang merayakan & selamat liburan di koridor Jogja–Solo! ✨\n\n🥣 3 Kuliner Hangat Favorit Musim Hujan:\n1️⃣ Jogja: Angkringan + Teh / Wedang Jahe\n2️⃣ Klaten: Sop Ayam Pak Min (kuah bening gurih!)\n3️⃣ Solo: Wedang Ronde / Tengkleng hangat\n\n⚡ Info buat pemudik Mobil Listrik (EV):\nSelama libur Nataru 2026/2027, tersedia 174 dispenser SPKLU di sepanjang Tol Trans Jawa! Jangan lupa cek saldo e-toll & pantau CCTV lewat aplikasi Travoy sebelum jalan besok.\n\nKamu paling kangen kuliner hangat mana nih: Jogja, Klaten, atau Solo? 👇",
+    "hashtags": "#povjogjasolo #kulinerjogja #kulinerklaten #kulinersolo #sopayampakmin #wedangronde #spklu #mobillistrik #nataru2026 #fypjogja #fypsolo",
+    "pinned_comment": "Malam Natal dingin-dingin begini kamu tim Angkringan Jogja, Sop Ayam Klaten, atau Wedang Ronde Solo nih? Komen di bawah! 🥣✨👇"
+  },
+  "youtube_shorts": {
+    "title": "Malam Natal Hujan di Jogja–Solo? 3 Kuliner Hangat + Update 174 SPKLU Trans Jawa! 🍜⚡ #shorts",
+    "tags": "kuliner hangat jogja solo, sop ayam pak min klaten, wedang ronde solo, angkringan jogja, 174 spklu tol trans jawa, mobil listrik nataru 2026, pov jogja solo, shorts"
+  }
+}

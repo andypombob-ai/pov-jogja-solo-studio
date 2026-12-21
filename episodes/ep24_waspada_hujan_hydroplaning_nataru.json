@@ -1,0 +1,84 @@
+{
+  "episode_id": "ep24_waspada_hujan_hydroplaning_nataru",
+  "episode_number": 24,
+  "date": "2026-12-24",
+  "schedule_wib": "Kamis, 24 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "SAFETY HUJAN TOL",
+  "title": "AWAS! Puncak Musim Hujan Nataru (BMKG 17–30 Des) & Bahaya Hydroplaning di Tol Jogja-Solo!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "animated_weather_bmkg",
+      "pose": "caution",
+      "mood": "serious",
+      "accent": "#38BDF8",
+      "bmkgDate": "⛈️ BMKG: PUNCAK MUSIM HUJAN 17–30 DES 2026",
+      "bmkgArea": "Jogja • Klaten • Solo: Potensi Hujan Ringan hingga Petir (23–33°C)",
+      "headline": "WASPADA PUNCAK MUSIM HUJAN!",
+      "subheadline": "Peringatan BMKG Periode Libur Nataru 17–30 Desember 2026",
+      "narration": "Buat kamu yang berkendara di Jalan dan Tol Jogja Solo hari ini, wajib ekstra waspada! BMKG memperingatkan puncak musim hujan di Pulau Jawa pada 17 sampai 30 Desember 2026, dengan potensi hujan ringan hingga hujan petir di Jogja, Klaten, dan Solo."
+    },
+    {
+      "id": "s2",
+      "type": "animated_hydroplaning",
+      "pose": "caution",
+      "mood": "serious",
+      "accent": "#EF4444",
+      "headline": "KENALI BAHAYA HYDROPLANING!",
+      "subheadline": "Ban Kehilangan Traksi di Atas Genangan Air Jalan Tol",
+      "narration": "Saat hujan deras di jalan tol, bahaya terbesarnya adalah hydroplaning, yaitu kondisi ban mengambang di atas lapisan air sehingga setir bisa hilang kendali. Kalau terasa melayang, jangan rem mendadak! Cukup lepas pedal gas perlahan dan pegang setir lurus."
+    },
+    {
+      "id": "s3",
+      "type": "animated_rain_driving",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#38BDF8",
+      "headline": "NYALAKAN LAMPU UTAMA, BUKAN HAZARD!",
+      "subheadline": "Aturan Aman Berkendara Saat Hujan Deras di Jalan Tol",
+      "narration": "Pastikan wiper bekerja bersih dan nyalakan lampu utama agar mobilmu terlihat jelas dari depan maupun belakang. Ingat ya, jangan menyalakan lampu hazard saat mobil sedang melaju karena membingungkan pengendara lain di belakangmu!"
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "pose": "point_up",
+      "mood": "focused",
+      "accent": "#22C55E",
+      "headline": "3 CHECKLIST AMAN HUJAN NATARU",
+      "subheadline": "Cek Sebelum Berangkat di Koridor Jogja–Solo",
+      "items": [
+        { "badge": "1", "badgeColor": "#38BDF8", "title": "Cek Alur Ban & Karet Wiper", "sub": "Ban botak sangat rawan selip & hydroplaning di genangan" },
+        { "badge": "2", "badgeColor": "#22C55E", "title": "Kurangi Kecepatan & Jaga Jarak", "sub": "Jarak pengereman di aspal basah jauh lebih panjang" },
+        { "badge": "3", "badgeColor": "#FF6B1A", "title": "Menepi di Rest Area Jika Deras", "sub": "Jangan berhenti di bahu jalan tol saat hujan lebat!" }
+      ],
+      "narration": "Sebelum berangkat, cek ketebalan alur ban dan karet wiper, kurangi kecepatan serta jaga jarak aman, dan kalau hujan terlalu deras sampai jarak pandang pendek, menepi lah di rest area, bukan di bahu jalan tol!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "KALAU HUJAN DERAS DI TOL?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🚗 PELAN-PELAN JALAN",
+      "leftSub": "Lampu Utama ON & Jaga Jarak",
+      "rightTitle": "☕ MAMPIR REST AREA",
+      "rightSub": "Ngopi Dulu Sampai Reda",
+      "narration": "Kalau ketemu hujan deras pas di Tol Jogja Solo, kamu tim jalan pelan pelan dengan lampu utama menyala, atau tim mampir ngopi dulu di rest area sampai reda? Tulis di komentar, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "AWAS! Puncak musim hujan Nataru (BMKG 17–30 Des) — kenali bahaya HYDROPLANING di Tol Jogja–Solo! ⛈️🚗",
+    "body": "BMKG meningkatkan kewaspadaan puncak musim hujan di Pulau Jawa periode 17–30 Desember 2026 (Jogja, Klaten, Solo berpotensi hujan ringan hingga hujan petir, suhu 23–33°C).\n\n🛡️ Wajib ingat saat menyetir di hujan deras:\n✅ Jika terjadi hydroplaning (ban mengambang): LEPAS GAS PERLAHAN & JANGAN REM MENDADAK\n✅ Nyalakan LAMPU UTAMA — JANGAN nyalakan lampu hazard saat mobil melaju!\n✅ Cek alur ban & wiper sebelum berangkat, jaga jarak aman\n✅ Jika jarak pandang sangat pendek, menepi di Rest Area (bukan bahu jalan tol!)\n\nShare ke keluarga & teman yang lagi di jalan mudik Natal ya! Hati-hati di jalan 🙏👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #hydroplaning #tipsmengemudi #cuacajogja #bmkg #nataru2026 #safetydriving #fypjogja #fypsolo",
+    "pinned_comment": "Kalau lagi hujan deras di Tol Jogja–Solo, kamu tim pelan-pelan lanjut atau tim minggir ngopi di rest area dulu nih? Tulis di bawah! ☕🌧️👇"
+  },
+  "youtube_shorts": {
+    "title": "AWAS HYDROPLANING! Puncak Musim Hujan Nataru (BMKG) di Tol Jogja-Solo — Wajib Tahu! ⛈️ #shorts",
+    "tags": "hydroplaning tol, tips menyetir saat hujan, bmkg nataru 2026, cuaca jogja solo, tol jogja solo, lampu hazard hujan, safety driving, pov jogja solo, shorts"
+  }
+}
