@@ -1564,10 +1564,10 @@ function drawDynamicFactCards(scene, t, localT, amp) {
     ctx.fillStyle = '#FFFFFF';
     ctx.font = `800 29px ${FONT_HEAD}`;
     ctx.textAlign = 'left';
-    ctx.fillText(row.left || '', -368, ry + 42);
+    ctx.fillText(row.left || '', -368, ry + 42, 355);
     ctx.fillStyle = '#FFD166';
     ctx.textAlign = 'right';
-    ctx.fillText(row.right || '', 368, ry + 42);
+    ctx.fillText(row.right || '', 368, ry + 42, 355);
     ctx.restore();
   });
 
@@ -1739,12 +1739,12 @@ function drawDynamicPollOutro(scene, t, localT, amp) {
 
   drawRoundedBox(-395, -130, 355, 155, 22, 'rgba(46, 196, 182, 0.22)', '#2EC4B6', 4);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.font = `900 28px ${FONT_HEAD}`;
   ctx.textAlign = 'center';
-  ctx.fillText(scene.leftTitle || 'PILIHAN A', -218, -68);
+  ctx.fillText(scene.leftTitle || 'PILIHAN A', -226, -68, 286);
   ctx.fillStyle = '#2EC4B6';
-  ctx.font = `800 23px ${FONT_BODY}`;
-  ctx.fillText(scene.leftSub || '', -218, -18);
+  ctx.font = `800 22px ${FONT_BODY}`;
+  ctx.fillText(scene.leftSub || '', -226, -18, 286);
 
   ctx.fillStyle = '#FF6B1A';
   ctx.strokeStyle = '#FFFFFF';
@@ -1759,11 +1759,11 @@ function drawDynamicPollOutro(scene, t, localT, amp) {
 
   drawRoundedBox(40, -130, 355, 155, 22, 'rgba(255, 107, 26, 0.22)', '#FF6B1A', 4);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = `900 30px ${FONT_HEAD}`;
-  ctx.fillText(scene.rightTitle || 'PILIHAN B', 218, -68);
+  ctx.font = `900 28px ${FONT_HEAD}`;
+  ctx.fillText(scene.rightTitle || 'PILIHAN B', 226, -68, 286);
   ctx.fillStyle = '#FFD166';
-  ctx.font = `800 23px ${FONT_BODY}`;
-  ctx.fillText(scene.rightSub || '', 218, -18);
+  ctx.font = `800 22px ${FONT_BODY}`;
+  ctx.fillText(scene.rightSub || '', 226, -18, 286);
 
   const ctaPulse = 1 + Math.sin(t * 7) * 0.03;
   ctx.save();
@@ -2529,8 +2529,8 @@ function drawAnimatedParkingPatrol(scene, t, localT, amp) {
   ctx.fillText(scene.violationStat || '~400', 232, -75);
   ctx.fillStyle = '#FECACA';
   ctx.font = `800 24px ${FONT_BODY}`;
-  ctx.fillText('Pelanggaran Ditindak', 232, -16);
-  ctx.fillText('Sepanjang Des 2026', 232, 20);
+  ctx.fillText(scene.statLine1 || 'Pelanggaran Ditindak', 232, -16, 380);
+  ctx.fillText(scene.statLine2 || 'Sepanjang Des 2026', 232, 20, 380);
   drawRoundedBox(95, 82, 275, 64, 16, '#DC2626', '#FFFFFF', 3);
   ctx.fillStyle = '#FFFFFF';
   ctx.font = `900 24px ${FONT_HEAD}`;
@@ -3073,6 +3073,183 @@ function drawAnimatedEvCharging(scene, t, localT, amp) {
   drawMasPOV(185, 1185, 0.94, t, amp, scene.pose || 'thumbs_up', scene.mood || 'excited');
 }
 
+function drawAnimatedSoloFireworks(scene, t, localT, amp) {
+  // Deep festive New Year night sky
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#070B1E');
+  g.addColorStop(0.5, '#191645');
+  g.addColorStop(1, '#26143A');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // Twinkling stars
+  for (let i = 0; i < 28; i++) {
+    const sx = ((i * 193 + 47) % (W - 60)) + 30;
+    const sy = 150 + ((i * 79) % 520);
+    const alpha = 0.25 + 0.55 * Math.abs(Math.sin(t * 2.2 + i));
+    ctx.fillStyle = `rgba(255, 248, 200, ${alpha})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 2 + (i % 3), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Animated colorful fireworks bursts in sky!
+  const bursts = [
+    { x: 250, y: 520, color: '#FFD166', phase: 0.0, rMax: 120 },
+    { x: 790, y: 495, color: '#38BDF8', phase: 0.35, rMax: 130 },
+    { x: 540, y: 455, color: '#FF6B1A', phase: 0.68, rMax: 110 }
+  ];
+  bursts.forEach(b => {
+    const cycle = (t * 0.65 + b.phase) % 1;
+    const expand = easeOutCubic(Math.min(cycle / 0.72, 1));
+    const fade = cycle < 0.72 ? 1 : Math.max(0, 1 - (cycle - 0.72) / 0.28);
+    ctx.save();
+    ctx.globalAlpha = fade;
+    for (let k = 0; k < 14; k++) {
+      const ang = (k / 14) * Math.PI * 2;
+      const r1 = expand * b.rMax * 0.35;
+      const r2 = expand * b.rMax;
+      ctx.strokeStyle = b.color;
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(b.x + Math.cos(ang) * r1, b.y + Math.sin(ang) * r1);
+      ctx.lineTo(b.x + Math.cos(ang) * r2, b.y + Math.sin(ang) * r2);
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(b.x + Math.cos(ang) * r2, b.y + Math.sin(ang) * r2, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+
+  // Main Festive CFN Solo Stage Card
+  const pop = easeOutBack(localT * 2.5);
+  ctx.save();
+  ctx.translate(540, 790);
+  ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop);
+
+  drawRoundedBox(-445, -215, 890, 445, 32, 'rgba(15, 18, 44, 0.93)', '#FFD166', 5, { blur: 32, y: 14 });
+
+  // Stylized Balai Kota Solo Javanese Pendopo Silhouette inside top-left
+  ctx.fillStyle = '#F59E0B';
+  ctx.beginPath();
+  ctx.moveTo(-220, -145); ctx.lineTo(-335, -75); ctx.lineTo(-105, -75); ctx.closePath();
+  ctx.fill();
+  drawRoundedBox(-365, -75, 290, 24, 6, '#FFD166', '#92400E', 2);
+  drawRoundedBox(-345, -51, 250, 92, 8, '#1E293B', '#FFD166', 3);
+  for (let p = -315; p <= -125; p += 47) {
+    ctx.fillStyle = '#FDE68A';
+    ctx.fillRect(p, -45, 12, 82);
+  }
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `900 22px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(scene.venueTag || '🏛️ BALAI KOTA & SLAMET RIYADI', -220, 74, 340);
+
+  // Right side highlights (3 festive pills)
+  const pills = scene.highlights || [
+    { icon: '🚧', text: 'Tutup 21.00–00.30 WIB', color: '#FF6B1A' },
+    { icon: '🎤', text: '13 Panggung Hiburan', color: '#38BDF8' },
+    { icon: '🎆', text: 'Kembang Api Balai Kota', color: '#22C55E' }
+  ];
+  pills.forEach((p, idx) => {
+    const py = -148 + idx * 78;
+    drawRoundedBox(15, py, 395, 62, 16, 'rgba(30, 41, 72, 0.92)', p.color, 3);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 24px ${FONT_HEAD}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`${p.icon} ${p.text}`, 36, py + 31, 355);
+  });
+
+  // Bottom notice strip
+  drawRoundedBox(-405, 118, 810, 72, 18, 'rgba(255, 209, 102, 0.16)', '#FFD166', 3);
+  ctx.fillStyle = '#FEF08A';
+  ctx.font = `800 24px ${FONT_BODY}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(scene.cfnNote || '✨ Crossing tetap dibuka di Simpang Gendengan, Ngapeman & Nonongan!', 0, 154, 770);
+  ctx.restore();
+
+  drawHighwayRoad(1125, t, 'arteri');
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#FFD166');
+  drawMasPOV(185, 1185, 0.94, t, amp, scene.pose || 'wave', scene.mood || 'excited');
+}
+
+function drawAnimatedTolDiscount(scene, t, localT, amp) {
+  drawSunsetSky(t, scene.sky || 'day_gold');
+  drawMerapiAndHills(1080, '#3D6185', '#274463');
+  drawHighwayRoad(1080, t, 'tol');
+
+  // Smooth cruising cars on highway
+  for (let i = 0; i < 3; i++) {
+    const cx = ((t * (225 + i * 25) + i * 370) % (W + 300)) - 150;
+    drawStylizedCar(cx, 1175 + (i % 2) * 105, 0.92, i === 0 ? '#FFFFFF' : (i === 1 ? '#38BDF8' : '#FFD166'), 1, t);
+  }
+
+  const pop = easeOutBack(localT * 2.5);
+  const pulse = 1 + Math.sin(t * 6.5) * 0.045;
+  ctx.save();
+  ctx.translate(540, 680);
+  ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop);
+
+  drawRoundedBox(-445, -245, 890, 490, 34, 'rgba(13, 22, 46, 0.94)', '#22C55E', 5, { blur: 32, y: 14 });
+
+  // Pulsing 30% OFF Discount Badge on Left
+  ctx.save();
+  ctx.translate(-235, -45);
+  ctx.scale(pulse, pulse);
+  drawRoundedBox(-165, -135, 330, 270, 30, '#16A34A', '#FFFFFF', 6, { blur: 24, y: 8 });
+  ctx.fillStyle = '#FEF08A';
+  ctx.font = `900 30px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('DISKON TOL', 0, -78);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 104px ${FONT_HEAD}`;
+  ctx.fillText(scene.discountText || '30%', 0, 8);
+  ctx.fillStyle = '#DCFCE7';
+  ctx.font = `900 24px ${FONT_HEAD}`;
+  ctx.fillText(scene.discountSub || 'ARUS BALIK', 0, 88);
+  ctx.restore();
+
+  // Animated E-Toll Card + Date Details on Right
+  drawRoundedBox(-20, -185, 425, 92, 20, 'rgba(255, 107, 26, 0.22)', '#FF6B1A', 4);
+  ctx.fillStyle = '#FFD166';
+  ctx.font = `900 24px ${FONT_HEAD}`;
+  ctx.textAlign = 'center';
+  ctx.fillText('📅 TANGGAL BERLAKU', 192, -158);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 32px ${FONT_HEAD}`;
+  ctx.fillText(scene.discountDate || '28 DESEMBER 2026', 192, -120, 390);
+
+  const infoRows = scene.discountRows || [
+    '🛣️ 7 Ruas Tol Trans Jawa & Bandung',
+    '💳 Wajib 1 Kartu E-Toll + Saldo Cukup',
+    '📞 Call Center Jasa Marga: 133 / 14080'
+  ];
+  infoRows.forEach((txt, idx) => {
+    const ry = -62 + idx * 66;
+    drawRoundedBox(-20, ry, 425, 54, 14, 'rgba(30, 41, 72, 0.92)', '#38BDF8', 2);
+    ctx.fillStyle = '#E0F2FE';
+    ctx.font = `800 22px ${FONT_BODY}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(txt, -2, ry + 27, 392);
+  });
+
+  // Bottom strip
+  drawRoundedBox(-405, 152, 810, 62, 16, 'rgba(56, 189, 248, 0.16)', '#38BDF8', 2);
+  ctx.fillStyle = '#E0F2FE';
+  ctx.font = `800 24px ${FONT_BODY}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(scene.discountNote || '✨ Plus Tol Fungsional Purwomartani tetap GRATIS s.d. 5 Jan 2027!', 0, 183, 770);
+  ctx.restore();
+
+  drawSceneHeaderCard(scene.headline, scene.subheadline, localT, scene.accent || '#22C55E');
+  drawMasPOV(890, 1185, 0.94, t, amp, scene.pose || 'thumbs_up', scene.mood || 'excited');
+}
+
 // =========================================================================
 // MAIN FRAME RENDER ENTRYPOINT (CALLED BY PYTHON PLAYWRIGHT ENGINE)
 // =========================================================================
@@ -3158,6 +3335,12 @@ window.renderFrame = function(state) {
       break;
     case 'animated_ev_charging':
       drawAnimatedEvCharging(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_solo_fireworks':
+      drawAnimatedSoloFireworks(scene, t, sceneLocalT, amp);
+      break;
+    case 'animated_tol_discount':
+      drawAnimatedTolDiscount(scene, t, sceneLocalT, amp);
       break;
     default:
       drawDynamicHookBanner(scene, t, sceneLocalT, amp);

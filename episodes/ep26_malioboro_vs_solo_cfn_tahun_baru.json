@@ -1,0 +1,96 @@
+{
+  "episode_id": "ep26_malioboro_vs_solo_cfn_tahun_baru",
+  "episode_number": 26,
+  "date": "2026-12-25",
+  "schedule_wib": "Jumat, 25 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "TAHUN BARU 2027",
+  "title": "BEDA NASIB! Malioboro TANPA Car Free Night vs Solo Gelar 13 Panggung CFN Slamet Riyadi!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "animated_malioboro_night",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#FFD166",
+      "cardTitle": "🏮 MALIOBORO TAHUN BARU",
+      "line1": "• TIDAK ADA Car Free Night",
+      "line2": "• Kendaraan Tetap Boleh Masuk",
+      "line3": "➔ Rekayasa Lalin Situasional",
+      "headline": "MALIOBORO TANPA CAR FREE NIGHT!",
+      "subheadline": "Resmi Pemkot & Polresta Yogyakarta Malam Tahun Baru 2027",
+      "narration": "Kabar penting buat rencana malam Tahun Baru 2027! Pemkot dan Polresta Yogyakarta resmi memutuskan tidak ada Car Free Night di Malioboro, jadi kendaraan tetap boleh masuk!"
+    },
+    {
+      "id": "s2",
+      "type": "animated_traffic_detour_live",
+      "mode": "malioboro",
+      "sky": "twilight",
+      "pose": "point_up",
+      "mood": "focused",
+      "accent": "#38BDF8",
+      "mapNote": "🚦 Polresta Yogyakarta: Rekayasa lalin hanya berlaku situasional jika macet!",
+      "headline": "REKAYASA LALIN SITUASIONAL!",
+      "subheadline": "Diberlakukan Hanya Jika Arus Malioboro Mulai Padat Stuck",
+      "narration": "Meski dibuka untuk kendaraan, polisi tetap menyiapkan rekayasa lalu lintas situasional. Pengalihan baru diberlakukan kalau arus kendaraan di Malioboro mulai berhenti total."
+    },
+    {
+      "id": "s3",
+      "type": "animated_solo_fireworks",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "accent": "#FFD166",
+      "venueTag": "🏛️ BALAI KOTA & SLAMET RIYADI",
+      "highlights": [
+        { "icon": "🚧", "text": "Tutup 21.00–00.30 WIB", "color": "#FF6B1A" },
+        { "icon": "🎤", "text": "13 Panggung Hiburan", "color": "#38BDF8" },
+        { "icon": "🎆", "text": "Kembang Api Balai Kota", "color": "#22C55E" }
+      ],
+      "cfnNote": "✨ Crossing tetap dibuka di Simpang Gendengan, Ngapeman & Nonongan!",
+      "headline": "BEDA! SOLO GELAR CAR FREE NIGHT!",
+      "subheadline": "Jl. Slamet Riyadi Ditutup 21.00–00.30 WIB + 13 Panggung!",
+      "narration": "Beda cerita di Kota Solo! Jalan Slamet Riyadi dari Gendengan sampai Balai Kota gelar Car Free Night jam sembilan malam dengan 13 panggung hiburan dan pesta kembang api!"
+    },
+    {
+      "id": "s4",
+      "type": "animated_parking_patrol",
+      "sky": "twilight",
+      "pose": "caution",
+      "mood": "serious",
+      "accent": "#EF4444",
+      "violationStat": "NO!",
+      "statLine1": "Larangan Parkir Ngepruk",
+      "statLine2": "Tegas di Jogja & Solo",
+      "bottomTip": "🅿️ Gunakan kantong parkir resmi atau naik KRL Jogja–Solo Rp 8.000!",
+      "headline": "WASPADA PARKIR NGEPRUK & LIAR!",
+      "subheadline": "Pemkot Solo & Jogja Tegas Tindak Parkir Liar Malam Tahun Baru",
+      "narration": "Mau ke Jogja atau Solo, pastikan parkir di kantong resmi ya! Pemkot Solo melarang keras parkir ngepruk, dan parkir liar di Jogja juga langsung ditindak petugas."
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "TAHUN BARUAN DI MANA NIH?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🏮 MALIOBORO JOGJA",
+      "leftSub": "Tanpa CFN • Bebas Masuk",
+      "rightTitle": "🎆 SLAMET RIYADI SOLO",
+      "rightSub": "CFN 13 Panggung + Kembang Api",
+      "narration": "Malam Tahun Baru 2027 nanti kamu pilih nongkrong di Malioboro Jogja atau seru seruan di Car Free Night Solo? Tulis di komentar, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "BEDA NASIB! Malioboro TANPA Car Free Night vs Solo gelar 13 panggung CFN + Kembang Api Tahun Baru 2027! 🏮🎆",
+    "body": "Wajib catat sebelum menentukan tujuan Malam Tahun Baru 2027 (31 Desember 2026) di koridor Jogja–Solo!\n\n🏮 MALIOBORO YOGYAKARTA:\n✅ Resmi TIDAK ADA Car Free Night — kendaraan tetap boleh masuk\n✅ Rekayasa lalu lintas bersifat situasional jika arus mulai stuck\n\n🎆 KOTA SOLO (JL. SLAMET RIYADI):\n✅ Car Free Night berlaku pukul 21.00–00.30 WIB (Simpang Gendengan – Balai Kota)\n✅ Ada 13 titik hiburan + pesta kembang api di Balai Kota & Taman Balekambang\n✅ Crossing kendaraan tetap dibuka di Simpang Gendengan, Ngapeman & Nonongan\n✅ Wali Kota Solo melarang keras praktik parkir ngepruk!\n\nSave & share ke circle tahun baruanmu! Kamu tim Jogja atau tim Solo nih? 👇",
+    "hashtags": "#povjogjasolo #tahunbaru2027 #malioboro #carfreenightsolo #slametriyadi #infojogja #infosolo #nataru2026 #wisatasolo #wisatajogja #fypjogja #fypsolo",
+    "pinned_comment": "Malam Tahun Baru 2027 nanti kamu tim merapat ke Malioboro Jogja atau Car Free Night 13 panggung di Solo nih? Tulis di bawah! 🎆🏮👇"
+  },
+  "youtube_shorts": {
+    "title": "BEDA! Malioboro TANPA Car Free Night vs Solo Gelar 13 Panggung CFN Tahun Baru 2027! 🏮🎆 #shorts",
+    "tags": "malioboro tanpa car free night, car free night solo 2027, malam tahun baru jogja solo, jalan slamet riyadi solo, info jogja, info solo, pov jogja solo, shorts"
+  }
+}

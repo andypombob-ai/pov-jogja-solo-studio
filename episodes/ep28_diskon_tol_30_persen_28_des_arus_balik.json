@@ -1,0 +1,97 @@
+{
+  "episode_id": "ep28_diskon_tol_30_persen_28_des_arus_balik",
+  "episode_number": 28,
+  "date": "2026-12-26",
+  "schedule_wib": "Sabtu, 26 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "DISKON TOL 30%",
+  "title": "CATAT 28 DESEMBER! Diskon Tarif Tol 30% Arus Balik + Akses 7 Menit GT Purwomartani!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "animated_tol_discount",
+      "sky": "day_gold",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "accent": "#22C55E",
+      "discountText": "30%",
+      "discountSub": "ARUS BALIK",
+      "discountDate": "28 DESEMBER 2026",
+      "discountRows": [
+        "🛣️ 7 Ruas Tol Trans Jawa & Bandung",
+        "💳 Wajib 1 Kartu E-Toll + Saldo Cukup",
+        "📞 One Call Center Jasa Marga: 133"
+      ],
+      "discountNote": "✨ Plus Tol Fungsional Purwomartani tetap GRATIS s.d. 5 Jan 2027!",
+      "headline": "DISKON TOL 30% ARUS BALIK 28 DES!",
+      "subheadline": "Berlaku di 7 Ruas Tol Trans Jawa & Bandung Menuju Jakarta",
+      "narration": "Buat pemudik Natal yang siap pulang ke arah barat, catat tanggal 28 Desember 2026! Jasa Marga kasih diskon tarif tol 30 persen di tujuh ruas Trans Jawa dan Bandung!"
+    },
+    {
+      "id": "s2",
+      "type": "animated_toll_gate",
+      "sky": "afternoon",
+      "pose": "point_up",
+      "mood": "happy",
+      "accent": "#38BDF8",
+      "gateTitle": "ON-RAMP GT PURWOMARTANI (2 ARAH)",
+      "gateStatus": "● BUKA 06.00–18.00 WIB • GRATIS!",
+      "dateBadge": "✈️ Cuma 3,8 Km (±7 Menit) dari Bandara Adisutjipto!",
+      "headline": "7 MENIT DARI ADISUTJIPTO KE TOL!",
+      "subheadline": "Masuk Langsung On-Ramp Purwomartani Arah Prambanan–Solo",
+      "narration": "Dari Jogja makin sat set! Kamu bisa masuk on ramp GT Purwomartani, cuma 3 koma 8 kilometer dari Adisutjipto, buka jam enam pagi sampai enam sore."
+    },
+    {
+      "id": "s3",
+      "type": "animated_traffic_detour_live",
+      "mode": "kalasan",
+      "sky": "afternoon",
+      "pose": "caution",
+      "mood": "focused",
+      "accent": "#F59E0B",
+      "mapLabelTop": "KANALISASI 200M & SIMPANG Y KM 30",
+      "mapNote": "🚌 Bus pariwisata arah timur dialihkan lewat Piyungan — Tol khusus Gol I!",
+      "headline": "CEK KANALISASI & BUKA-TUTUP!",
+      "subheadline": "Khusus Golongan I Non-Bus Maks 40 Km/Jam • Pantau Travoy",
+      "narration": "Ingat, tol fungsional khusus golongan satu non bus maks 40 kilometer per jam! Polisi siapkan kanalisasi 200 meter dan buka tutup bila arus padat."
+    },
+    {
+      "id": "s4",
+      "type": "animated_ev_charging",
+      "sky": "twilight",
+      "pose": "thumbs_up",
+      "mood": "happy",
+      "accent": "#22C55E",
+      "evStat": "💳 Cek Saldo E-Toll, BBM & 174 SPKLU Sebelum Arus Balik!",
+      "headline": "SIAPKAN E-TOLL & SPKLU ARUS BALIK!",
+      "subheadline": "Wajib Pakai 1 Kartu E-Toll Sama Agar Diskon 30% Terpotong",
+      "narration": "Supaya diskon 30 persen terpotong, wajib tap pakai satu kartu e toll yang sama dengan saldo cukup. Pengguna EV juga tenang karena tersedia 174 SPKLU!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "KAPAN PULANG ARUS BALIK?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🚗 BALIK 28 DES",
+      "leftSub": "Incar Diskon Tol 30%!",
+      "rightTitle": "🎉 LANJUT TAHUN BARU",
+      "rightSub": "Puasin Liburan Jogja–Solo",
+      "narration": "Rencana arus balikmu tanggal 28 Desember kejar diskon 30 persen, atau lanjut Tahun Baruan di Jogja Solo? Komen, lalu follow dan subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "JANGAN LUPA 28 DESEMBER! Diskon Tarif Tol 30% Arus Balik Trans Jawa + Akses 7 Menit ke GT Purwomartani! 🛣️💸",
+    "body": "Wajib save buat yang liburan Natal di Jogja–Solo dan bersiap arus balik ke arah barat/Jakarta:\n\n💸 DISKON TARIF TOL 30% (28 Desember 2026):\n✅ Berlaku untuk arus balik menuju Jakarta di 7 ruas Trans Jawa & Bandung (Semarang ABC, Batang–Semarang, Palikanci, Japek, MBZ, Cipularang, Padaleunyi)\n✅ Syarat: pakai 1 kartu e-toll yang sama & pastikan saldo mencukupi!\n\n🛣️ AKSES CEPAT ON-RAMP GT PURWOMARTANI:\n✅ Jarak cuma ±3,8 km (±7 menit) dari Bandara Adisutjipto\n✅ Beroperasi 2 arah (GRATIS) pukul 06.00–18.00 WIB s.d. 5 Jan 2027 (situasional)\n✅ Khusus Golongan I non-bus, kecepatan maks 40 km/jam (bus wisata diarahkan lewat jalur Piyungan)\n📞 Cek live CCTV di aplikasi Travoy & simpan One Call Center Jasa Marga: 133 / 14080!\n\nKamu pilih balik 28 Des incar diskon tol atau lanjut sampai Tahun Baru 2027 nih? 👇",
+    "hashtags": "#povjogjasolo #diskontol30persen #toljogjasolo #gtpurwomartani #arusbaliknatal #toltransjawa #nataru2026 #infojogja #infosolo #fypjogja #fypsolo",
+    "pinned_comment": "Rencana balik tanggal 28 Desember incar diskon tol 30%, atau masih lanjut liburan Tahun Baru di Jogja–Solo nih? Tulis di bawah! 🚗💸👇"
+  },
+  "youtube_shorts": {
+    "title": "CATAT 28 DESEMBER! Diskon Tol 30% Arus Balik + Akses 7 Menit GT Purwomartani Jogja! 🛣️💸 #shorts",
+    "tags": "diskon tarif tol 30 persen 28 desember, arus balik natal 2026, gt purwomartani jogja, tol jogja solo fungsional, tol trans jawa, jasa marga 133, pov jogja solo, shorts"
+  }
+}

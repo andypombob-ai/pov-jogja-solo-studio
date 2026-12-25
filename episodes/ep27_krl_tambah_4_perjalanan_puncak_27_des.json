@@ -1,0 +1,103 @@
+{
+  "episode_id": "ep27_krl_tambah_4_perjalanan_puncak_27_des",
+  "episode_number": 27,
+  "date": "2026-12-25",
+  "schedule_wib": "Jumat, 25 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "UPDATE KRL NATARU",
+  "title": "KRL JOGJA–SOLO TAMBAH 4 PERJALANAN! Cek Puncak Penumpang 27 Des & Aturan Study Tour!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "animated_krl_station",
+      "sky": "afternoon",
+      "pose": "wave",
+      "mood": "excited",
+      "accent": "#EF4444",
+      "stationName": "🚉 KRL JOGJA ⇄ SOLO (PALUR)",
+      "krlTitle": "🚆 TAMBAH 4 PERJALANAN NATARU!",
+      "krlSub1": "Total 1.650 Perjalanan • 17 Des 2026 – 3 Jan 2027",
+      "krlSub2": "Tarif Tetap Flat Rp 8.000 Sekali Jalan!",
+      "headline": "KRL JOGJA–SOLO TAMBAH 4 TRIP!",
+      "subheadline": "KAI Commuter Siapkan 1.650 Perjalanan Hingga 3 Januari 2027",
+      "narration": "Liburan Jogja Solo males kena macet? KAI Commuter resmi menambah 4 perjalanan KRL Yogyakarta Palur selama Nataru hingga 3 Januari 2027, dengan total 1650 perjalanan!"
+    },
+    {
+      "id": "s2",
+      "type": "fact_cards",
+      "sky": "day_gold",
+      "roadStyle": "arteri",
+      "pose": "point_up",
+      "mood": "focused",
+      "accent": "#F59E0B",
+      "stampText": "CATAT!",
+      "stampColor": "#DC2626",
+      "bigStat": "27 DES",
+      "statLabel": "Prediksi Puncak Penumpang KRL Jogja–Solo",
+      "rows": [
+        { "left": "🚉 Stasiun Palur", "right": "Akses Masuk Ditambah" },
+        { "left": "💳 Tarif Flat KRL", "right": "Rp 8.000 (KMT/QRIS)" }
+      ],
+      "headline": "PUNCAK PENUMPANG 27 DESEMBER!",
+      "subheadline": "Stasiun Palur Tambah Akses Masuk Antisipasi Lonjakan Libur",
+      "narration": "Catat ya, puncak penumpang KRL diprediksi jatuh pada 27 Desember 2026! Stasiun Palur bahkan sudah menambah pintu masuk, dan tarifnya tetap delapan ribu rupiah flat."
+    },
+    {
+      "id": "s3",
+      "type": "dual_cards",
+      "sky": "afternoon",
+      "pose": "caution",
+      "mood": "serious",
+      "accent": "#EF4444",
+      "cards": [
+        { "icon": "🚫", "title": "STUDY TOUR STOP", "sub": "C-Taditur Tutup s.d. 3 Jan", "color": "#EF4444" },
+        { "icon": "👨‍👩‍👧", "title": "UMUM PRIORITAS", "sub": "Penumpang Lebih Nyaman", "color": "#22C55E" }
+      ],
+      "headline": "ROMBONGAN STUDY TOUR DISTOP!",
+      "subheadline": "Layanan C-Taditur Dihentikan Sementara Sampai 3 Januari 2027",
+      "narration": "Ada aturan baru juga! Layanan rombongan study tour lewat program C Taditur dihentikan sementara sampai 3 Januari 2027 agar penumpang umum dan wisatawan tetap lega."
+    },
+    {
+      "id": "s4",
+      "type": "checklist_cards",
+      "sky": "twilight",
+      "pose": "hold_phone",
+      "mood": "happy",
+      "accent": "#22C55E",
+      "headline": "3 TRIK NAIK KRL ANTI BERDESAKAN",
+      "subheadline": "Biar Perjalanan Libur Sekolah Jogja–Solo Makin Santai",
+      "items": [
+        { "badge": "1", "badgeColor": "#38BDF8", "title": "Siapkan KMT / E-Money / QRIS", "sub": "Pastikan saldo cukup sebelum antre di gate stasiun" },
+        { "badge": "2", "badgeColor": "#22C55E", "title": "Pilih Jam Pagi Lebih Lengang", "sub": "Keberangkatan awal Palur 05.10 & Tugu 04.55 WIB" },
+        { "badge": "3", "badgeColor": "#FF6B1A", "title": "Naik dari Stasiun Awal", "sub": "Peluang dapat kursi lebih besar di Tugu atau Palur" }
+      ],
+      "narration": "Tips anti antre: siapkan kartu KMT, uang elektronik, atau QRIS sebelum gate, pilih jadwal pagi agar lebih lengang, dan naiklah dari stasiun awal biar kebagian kursi!"
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "TURUN STASIUN MANA FAVORITMU?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🚉 STASIUN TUGU JOGJA",
+      "leftSub": "Langsung Jalan ke Malioboro",
+      "rightTitle": "🏙️ SOLO BALAPAN",
+      "rightSub": "Gas Kulineran Kota Solo",
+      "narration": "Libur Natal dan sekolah ini kamu rencana naik KRL turun Stasiun Tugu Jogja atau Solo Balapan nih? Tulis di komentar, dan follow serta subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "KRL Jogja–Solo TAMBAH 4 perjalanan (total 1.650 trip) hingga 3 Jan 2027! Cek prediksi puncak 27 Des & aturan study tour! 🚆✨",
+    "body": "Solusi anti macet paling hemat buat liburan Natal & sekolah di koridor Jogja–Klaten–Solo:\n1️⃣ KAI Commuter menambah 4 perjalanan KRL Yogyakarta–Palur (total 1.650 perjalanan periode 17 Des 2026 – 3 Jan 2027)\n2️⃣ Puncak penumpang diprediksi 27 Desember 2026 — Stasiun Palur sudah menambah akses masuk penumpang\n3️⃣ Layanan rombongan study tour (C-Taditur) dihentikan sementara hingga 3 Januari 2027 demi kenyamanan penumpang umum\n4️⃣ Tarif tetap Rp 8.000 flat! Bayar pakai KMT, e-Money, Flazz, TapCash, atau QRIS\n\nSave & share ke bestie yang mau main Jogja–Solo naik KRL! Kamu biasa naik dari stasiun mana nih? 👇",
+    "hashtags": "#povjogjasolo #krljogjasolo #commuterline #stasiuntugu #stasiunpalur #solobalapan #nataru2026 #infojogja #infosolo #infoklaten #fypjogja #fypsolo",
+    "pinned_comment": "Tim KRL Jogja–Solo absen dulu! Libur Natal ini rencana turun Stasiun Tugu Jogja atau Solo Balapan nih? 🚆✨👇"
+  },
+  "youtube_shorts": {
+    "title": "KRL Jogja–Solo Tambah 4 Perjalanan Nataru! Puncak 27 Des & Study Tour Distop 🚆 #shorts",
+    "tags": "krl jogja solo desember 2026, jadwal krl jogja solo nataru, puncak penumpang krl 27 desember, stasiun palur, stasiun tugu, study tour krl dilarang, pov jogja solo, shorts"
+  }
+}

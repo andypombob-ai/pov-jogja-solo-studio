@@ -34,6 +34,10 @@ on:
           - episodes/ep23_rekayasa_malioboro_jalan_mataram.json
           - episodes/ep24_waspada_hujan_hydroplaning_nataru.json
           - episodes/ep25_kuliner_hangat_malam_natal_spklu.json
+          - episodes/ep26_malioboro_vs_solo_cfn_tahun_baru.json
+          - episodes/ep27_krl_tambah_4_perjalanan_puncak_27_des.json
+          - episodes/ep28_diskon_tol_30_persen_28_des_arus_balik.json
+          - episodes/ep29_waspada_hujan_wisata_prambanan_klaten_solo.json
       voice_rate:
         description: 'Kecepatan suara narator (+0% = normal santai, -5% = lebih pelan)'
         required: false

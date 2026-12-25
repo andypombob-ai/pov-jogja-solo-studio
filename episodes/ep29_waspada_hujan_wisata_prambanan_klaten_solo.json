@@ -1,0 +1,85 @@
+{
+  "episode_id": "ep29_waspada_hujan_wisata_prambanan_klaten_solo",
+  "episode_number": 29,
+  "date": "2026-12-26",
+  "schedule_wib": "Sabtu, 26 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "WISATA & CUACA",
+  "title": "WEEKEND NATAL HUJAN DI JOGJA–SOLO? Siaga Hujan Jateng & Tips Aman Wisata Prambanan–Solo!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+0%",
+  "voice_pitch": "+0Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "animated_weather_bmkg",
+      "pose": "caution",
+      "mood": "serious",
+      "accent": "#38BDF8",
+      "bmkgDate": "⛈️ BMKG: 17 DAERAH JATENG SIAGA HUJAN LEBAT!",
+      "bmkgArea": "Jogja • Klaten • Solo: Hujan Ringan–Lebat (23–34°C • Lembap 95%)",
+      "headline": "SIAGA HUJAN LEBAT WEEKEND NATAL!",
+      "subheadline": "BMKG Akhir Desember 2026: Curah Hujan Atas Normal di Jawa",
+      "narration": "Buat kamu yang jalan jalan akhir pekan Natal di koridor Jogja, Klaten, sampai Solo, wajib cek cuaca! BMKG mencatat 17 daerah Jawa Tengah masuk siaga hujan lebat."
+    },
+    {
+      "id": "s2",
+      "type": "animated_rain_driving",
+      "pose": "drive_wheel",
+      "mood": "focused",
+      "accent": "#38BDF8",
+      "headline": "66% WISATAWAN BAWA MOBIL PRIBADI!",
+      "subheadline": "Arus Wisata Prambanan & Solo Padat — Nyalakan Lampu Utama!",
+      "narration": "Apalagi 66 persen perjalanan Nataru pakai mobil pribadi, dan Prambanan membidik 170 ribu wisatawan! Saat hujan deras, nyalakan lampu utama, bukan hazard."
+    },
+    {
+      "id": "s3",
+      "type": "animated_hydroplaning",
+      "pose": "caution",
+      "mood": "serious",
+      "accent": "#EF4444",
+      "headline": "WASPADA GENANGAN DI TOL & ARTERI!",
+      "subheadline": "Kurangi Kecepatan di Ruas Prambanan–Klaten Saat Aspal Basah",
+      "narration": "Jaga kecepatan di tol maupun arteri Prambanan Klaten agar bebas hydroplaning. Kalau ban mengambang di genangan, lepas gas perlahan, jangan rem mendadak!"
+    },
+    {
+      "id": "s4",
+      "type": "animated_culinary_warung",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "accent": "#F59E0B",
+      "dishes": [
+        { "icon": "🍵", "title": "Jogja: Wedang Uwuh & Bakmi", "color": "#F59E0B" },
+        { "icon": "🍜", "title": "Klaten: Soto Garing & Sop Ayam", "color": "#22C55E" },
+        { "icon": "🥣", "title": "Solo: Selat Solo & Wedang Asle", "color": "#38BDF8" }
+      ],
+      "warungNote": "☕ Hujan sore turun? Mampir kuliner hangat dulu sambil tunggu jalan aman!",
+      "headline": "HUJAN TURUN? MAMPIR KULINER HANGAT!",
+      "subheadline": "3 Pilihan Singgah Nyaman di Sepanjang Jalur Jogja–Klaten–Solo",
+      "narration": "Kalau hujan sore deras, mending menepi sebentar sambil kulineran hangat! Ada Wedang Uwuh Jogja, Sop atau Soto Klaten, sampai Selat dan Wedang Asle Solo."
+    },
+    {
+      "id": "s5",
+      "type": "poll_outro",
+      "pose": "thumbs_up",
+      "mood": "excited",
+      "headline": "WEEKEND NATAL KE MANA NIH?",
+      "subheadline": "Follow & Subscribe @POVJOGJASOLO!",
+      "leftTitle": "🏛️ WISATA PRAMBANAN",
+      "leftSub": "Explore Jogja & Sekitarnya",
+      "rightTitle": "🍲 KULINER KLATEN–SOLO",
+      "rightSub": "Berburu Kuliner Hangat",
+      "narration": "Weekend Natal ini kamu pilih wisata ke Prambanan dan Jogja, atau berburu kuliner hangat di Klaten dan Solo? Komen, lalu follow dan subscribe POV Jogja Solo!"
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Weekend Natal hujan di Jogja–Solo? Cek peringatan siaga hujan Jateng + tips aman wisata Prambanan & 3 kuliner hangat! ⛈️🍲",
+    "body": "Info penting buat yang jalan-jalan akhir pekan libur Natal di jalur Jogja–Klaten–Solo:\n1️⃣ BMKG mencatat 17 daerah Jawa Tengah masuk status siaga hujan lebat & Dasarian III Des 2026 didominasi hujan atas normal (Jogja–Klaten–Solo 23–34°C)\n2️⃣ Survei Kemenhub: 66,15% perjalanan Nataru didominasi mobil pribadi (dari proyeksi 127,78 juta pergerakan nasional) & Candi Prambanan bidik 170 ribu wisatawan!\n3️⃣ Saat hujan deras: nyalakan LAMPU UTAMA (jangan hazard!), jaga jarak aman & lepas gas perlahan jika ketemu genangan air\n4️⃣ Hujan turun? Menepi santai sambil nikmati Wedang Uwuh & Bakmi Jogja, Sop/Soto Klaten, atau Selat & Wedang Asle Solo! ☕🍜\n\nSave & share ke rombongan liburanmu biar tetap aman dan nyaman di jalan! 👇",
+    "hashtags": "#povjogjasolo #cuacajogja #bmkg #prambanan #kulinerjogja #kulinerklaten #kulinersolo #nataru2026 #tipsperjalanan #infojogja #infosolo #fypjogja #fypsolo",
+    "pinned_comment": "Weekend Natal ini kamu lagi otw wisata ke Prambanan & Jogja, atau lagi berburu kuliner hangat di Klaten & Solo nih? Spill lokasimu! 🏛️🍲👇"
+  },
+  "youtube_shorts": {
+    "title": "Weekend Natal Hujan di Jogja–Solo? Siaga Hujan Jateng & Tips Aman Wisata Prambanan! ⛈️🍲 #shorts",
+    "tags": "cuaca jogja solo natal 2026, bmkg siaga hujan jateng, wisata candi prambanan nataru, kuliner hangat jogja klaten solo, tips berkendara hujan, pov jogja solo, shorts"
+  }
+}
