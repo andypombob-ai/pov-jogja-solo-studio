@@ -1,8 +1,8 @@
 {
   "episode_id": "ep29_waspada_hujan_wisata_prambanan_klaten_solo",
   "episode_number": 29,
-  "date": "2026-12-26",
-  "schedule_wib": "Sabtu, 26 Desember 2026 — 19:00 WIB",
+  "date": "2026-12-27",
+  "schedule_wib": "Minggu, 27 Desember 2026 — 19:00 WIB",
   "account": "@pov_jogja_solo",
   "badge": "WISATA & CUACA",
   "title": "WEEKEND NATAL HUJAN DI JOGJA–SOLO? Siaga Hujan Jateng & Tips Aman Wisata Prambanan–Solo!",
@@ -49,9 +49,21 @@
       "mood": "excited",
       "accent": "#F59E0B",
       "dishes": [
-        { "icon": "🍵", "title": "Jogja: Wedang Uwuh & Bakmi", "color": "#F59E0B" },
-        { "icon": "🍜", "title": "Klaten: Soto Garing & Sop Ayam", "color": "#22C55E" },
-        { "icon": "🥣", "title": "Solo: Selat Solo & Wedang Asle", "color": "#38BDF8" }
+        {
+          "icon": "🍵",
+          "title": "Jogja: Wedang Uwuh & Bakmi",
+          "color": "#F59E0B"
+        },
+        {
+          "icon": "🍜",
+          "title": "Klaten: Soto Garing & Sop Ayam",
+          "color": "#22C55E"
+        },
+        {
+          "icon": "🥣",
+          "title": "Solo: Selat Solo & Wedang Asle",
+          "color": "#38BDF8"
+        }
       ],
       "warungNote": "☕ Hujan sore turun? Mampir kuliner hangat dulu sambil tunggu jalan aman!",
       "headline": "HUJAN TURUN? MAMPIR KULINER HANGAT!",

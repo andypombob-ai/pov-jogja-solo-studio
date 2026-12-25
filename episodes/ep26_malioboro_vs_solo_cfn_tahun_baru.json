@@ -1,8 +1,8 @@
 {
   "episode_id": "ep26_malioboro_vs_solo_cfn_tahun_baru",
   "episode_number": 26,
-  "date": "2026-12-25",
-  "schedule_wib": "Jumat, 25 Desember 2026 — 12:00 WIB",
+  "date": "2026-12-26",
+  "schedule_wib": "Sabtu, 26 Desember 2026 — 12:00 WIB",
   "account": "@pov_jogja_solo",
   "badge": "TAHUN BARU 2027",
   "title": "BEDA NASIB! Malioboro TANPA Car Free Night vs Solo Gelar 13 Panggung CFN Slamet Riyadi!",
@@ -45,9 +45,21 @@
       "accent": "#FFD166",
       "venueTag": "🏛️ BALAI KOTA & SLAMET RIYADI",
       "highlights": [
-        { "icon": "🚧", "text": "Tutup 21.00–00.30 WIB", "color": "#FF6B1A" },
-        { "icon": "🎤", "text": "13 Panggung Hiburan", "color": "#38BDF8" },
-        { "icon": "🎆", "text": "Kembang Api Balai Kota", "color": "#22C55E" }
+        {
+          "icon": "🚧",
+          "text": "Tutup 21.00–00.30 WIB",
+          "color": "#FF6B1A"
+        },
+        {
+          "icon": "🎤",
+          "text": "13 Panggung Hiburan",
+          "color": "#38BDF8"
+        },
+        {
+          "icon": "🎆",
+          "text": "Kembang Api Balai Kota",
+          "color": "#22C55E"
+        }
       ],
       "cfnNote": "✨ Crossing tetap dibuka di Simpang Gendengan, Ngapeman & Nonongan!",
       "headline": "BEDA! SOLO GELAR CAR FREE NIGHT!",

@@ -1,8 +1,8 @@
 {
   "episode_id": "ep27_krl_tambah_4_perjalanan_puncak_27_des",
   "episode_number": 27,
-  "date": "2026-12-25",
-  "schedule_wib": "Jumat, 25 Desember 2026 — 19:00 WIB",
+  "date": "2026-12-26",
+  "schedule_wib": "Sabtu, 26 Desember 2026 — 19:00 WIB",
   "account": "@pov_jogja_solo",
   "badge": "UPDATE KRL NATARU",
   "title": "KRL JOGJA–SOLO TAMBAH 4 PERJALANAN! Cek Puncak Penumpang 27 Des & Aturan Study Tour!",
@@ -38,8 +38,14 @@
       "bigStat": "27 DES",
       "statLabel": "Prediksi Puncak Penumpang KRL Jogja–Solo",
       "rows": [
-        { "left": "🚉 Stasiun Palur", "right": "Akses Masuk Ditambah" },
-        { "left": "💳 Tarif Flat KRL", "right": "Rp 8.000 (KMT/QRIS)" }
+        {
+          "left": "🚉 Stasiun Palur",
+          "right": "Akses Masuk Ditambah"
+        },
+        {
+          "left": "💳 Tarif Flat KRL",
+          "right": "Rp 8.000 (KMT/QRIS)"
+        }
       ],
       "headline": "PUNCAK PENUMPANG 27 DESEMBER!",
       "subheadline": "Stasiun Palur Tambah Akses Masuk Antisipasi Lonjakan Libur",
@@ -53,8 +59,18 @@
       "mood": "serious",
       "accent": "#EF4444",
       "cards": [
-        { "icon": "🚫", "title": "STUDY TOUR STOP", "sub": "C-Taditur Tutup s.d. 3 Jan", "color": "#EF4444" },
-        { "icon": "👨‍👩‍👧", "title": "UMUM PRIORITAS", "sub": "Penumpang Lebih Nyaman", "color": "#22C55E" }
+        {
+          "icon": "🚫",
+          "title": "STUDY TOUR STOP",
+          "sub": "C-Taditur Tutup s.d. 3 Jan",
+          "color": "#EF4444"
+        },
+        {
+          "icon": "👨‍👩‍👧",
+          "title": "UMUM PRIORITAS",
+          "sub": "Penumpang Lebih Nyaman",
+          "color": "#22C55E"
+        }
       ],
       "headline": "ROMBONGAN STUDY TOUR DISTOP!",
       "subheadline": "Layanan C-Taditur Dihentikan Sementara Sampai 3 Januari 2027",
@@ -70,9 +86,24 @@
       "headline": "3 TRIK NAIK KRL ANTI BERDESAKAN",
       "subheadline": "Biar Perjalanan Libur Sekolah Jogja–Solo Makin Santai",
       "items": [
-        { "badge": "1", "badgeColor": "#38BDF8", "title": "Siapkan KMT / E-Money / QRIS", "sub": "Pastikan saldo cukup sebelum antre di gate stasiun" },
-        { "badge": "2", "badgeColor": "#22C55E", "title": "Pilih Jam Pagi Lebih Lengang", "sub": "Keberangkatan awal Palur 05.10 & Tugu 04.55 WIB" },
-        { "badge": "3", "badgeColor": "#FF6B1A", "title": "Naik dari Stasiun Awal", "sub": "Peluang dapat kursi lebih besar di Tugu atau Palur" }
+        {
+          "badge": "1",
+          "badgeColor": "#38BDF8",
+          "title": "Siapkan KMT / E-Money / QRIS",
+          "sub": "Pastikan saldo cukup sebelum antre di gate stasiun"
+        },
+        {
+          "badge": "2",
+          "badgeColor": "#22C55E",
+          "title": "Pilih Jam Pagi Lebih Lengang",
+          "sub": "Keberangkatan awal Palur 05.10 & Tugu 04.55 WIB"
+        },
+        {
+          "badge": "3",
+          "badgeColor": "#FF6B1A",
+          "title": "Naik dari Stasiun Awal",
+          "sub": "Peluang dapat kursi lebih besar di Tugu atau Palur"
+        }
       ],
       "narration": "Tips anti antre: siapkan kartu KMT, uang elektronik, atau QRIS sebelum gate, pilih jadwal pagi agar lebih lengang, dan naiklah dari stasiun awal biar kebagian kursi!"
     },
