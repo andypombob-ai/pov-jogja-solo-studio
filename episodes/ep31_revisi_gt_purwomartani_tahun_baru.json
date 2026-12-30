@@ -1,0 +1,150 @@
+{
+  "engine": "v5_colab_clips",
+  "episode_id": "ep31_revisi_gt_purwomartani_tahun_baru",
+  "episode_number": 31,
+  "date": "2026-12-30",
+  "schedule_wib": "Rabu, 30 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "AI VIDEO V5 • COLAB",
+  "title": "Revisi Jam GT Purwomartani & Aturan Malam Tahun Baru 2027 Jogja-Solo!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+3%",
+  "voice_pitch": "-4Hz",
+  "colab_job_dir": "ep31",
+  "scenes": [
+    {
+      "id": "s1",
+      "clip_file": "scene_01.mp4",
+      "keyframe": "scene_01.jpg",
+      "location": "Teras Rumah Kalasan, Sleman",
+      "wan_prompt": "Two young Indonesian men sitting at a cozy wooden house terrace in golden afternoon light, left man with glasses talking and gesturing calmly while holding smartphone, right man holding a glass of hot tea nodding and listening, gentle breeze moving tropical leaves, subtle natural head and hand movement, cinematic anime motion, smooth 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Gas, besok sore mau lewat Tol Purwomartani nih, buka terus kan?"
+        },
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Eh cek dulu, Nang! Jadwal Gerbang Tol Purwomartani baru aja direvisi!"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "clip_file": "scene_02.mp4",
+      "keyframe": "scene_02.jpg",
+      "location": "GT Purwomartani – Tol Jogja–Solo",
+      "wan_prompt": "Young Indonesian man with glasses and orange-navy jacket standing by toll road viewpoint at golden sunset, speaking calmly and pointing toward the toll gate in background, cars driving smoothly through toll lanes below, warm clouds drifting slowly across Mount Merapi sky, natural hair and clothing motion, cinematic anime, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Mulai 28 Desember sampai 5 Januari, masuk Purwomartani buka jam tujuh pagi sampai enam sore, tapi keluarnya cuma sampai jam lima sore! Tol fungsional ini udah tembus 116 ribu kendaraan dan tetap tap e-toll nol rupiah."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "clip_file": "scene_03.mp4",
+      "keyframe": "scene_03.jpg",
+      "location": "Jl. Malioboro, Yogyakarta",
+      "wan_prompt": "Young Indonesian man in navy denim shirt standing on Jalan Malioboro sidewalk at night looking surprised and speaking with gentle hand gesture, cars and motorcycles with glowing headlights driving smoothly along the street behind him, warm vintage street lamps twinkling, pedestrians strolling, cinematic anime motion, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Terus malam Tahun Baru besok, Malioboro beneran nggak ditutup?"
+        },
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Iya, nggak ada Car Free Night! Kendaraan tetap boleh melintas biar jalan sekitar nggak macet, tapi biasanya jam sembilan malam udah penuh sendiri."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "clip_file": "scene_04.mp4",
+      "keyframe": "scene_04.jpg",
+      "location": "CFN Jl. Slamet Riyadi, Solo",
+      "wan_prompt": "Young Indonesian man with glasses and orange-navy jacket standing cheerfully on wide car-free street in Solo at night, waving and speaking enthusiastically, colorful fireworks bursting and sparkling in the dark night sky behind him, pedestrians walking happily along festive street, smooth cinematic anime motion, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Kebalikannya di Solo, Jalan Slamet Riyadi justru Car Free Night lengkap sama panggung hiburan dan kembang api!"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "clip_file": "scene_05.mp4",
+      "keyframe": "scene_05.jpg",
+      "location": "Stasiun Tugu – KRL Jogja–Solo",
+      "wan_prompt": "Two young Indonesian men standing on Yogyakarta train station platform at sunset dusk, red and white electric commuter train arriving smoothly on the tracks behind them with glowing headlights, subtle breeze moving their hair and jackets, warm sunset clouds drifting, cinematic anime motion, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Wah, biar nggak kejebak macet sama susah parkir, mending naik KRL aja dong?"
+        },
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Betul! KRL Jogja–Solo cuma delapan ribu rupiah, anti macet dan jadwalnya ditambah!"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "clip_file": "scene_06.mp4",
+      "keyframe": "scene_06.jpg",
+      "location": "Angkringan Jalur Jogja–Solo",
+      "wan_prompt": "Two young Indonesian men sitting together at a warm traditional Javanese angkringan stall at night, smiling warmly at camera and speaking, steam rising gently from hot wedang jahe glasses and boiling kettle, warm glowing light bulbs swaying slightly, soft traffic bokeh passing in background, cinematic anime motion, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Nah, kalian tim lewat Tol Purwomartani atau naik KRL nih?"
+        },
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Tulis di komentar, dan follow POV Jogja Solo!"
+        }
+      ]
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "PENTING! Jangan sampai salah jam pas lewat Tol Purwomartani & Malam Tahun Baru 2027 di Jogja–Solo! 🚗🎆",
+    "body": "Update resmi arus liburan Tahun Baru 2027 jalur Jogja–Solo:\n\n🛣️ REVISI JAM GT PURWOMARTANI (28 Des 2026 – 5 Jan 2027):\n• Akses MASUK (Entrance): 07.00 – 18.00 WIB\n• Akses KELUAR (Exit): 07.00 – 17.00 WIB\n• Khusus Golongan I non-bus, maks 40 km/jam, wajib tap e-toll (tarif Rp 0)\n• Sudah tembus 116.931 kendaraan!\n\n🎆 MALAM TAHUN BARU 2027:\n• Malioboro Jogja: TIDAK ada Car Free Night, kendaraan boleh melintas (padat mulai ±21.00 WIB)\n• Slamet Riyadi Solo: ADA Car Free Night & pesta kembang api!\n\n🚆 Anti macet & anti pusing parkir: naik KRL Jogja–Solo cuma Rp 8.000!\n\nKalian tim lewat Tol Purwomartani atau naik KRL besok? Tulis di komentar! 👇",
+    "hashtags": "#povjogjasolo #toljogjasolo #gtpurwomartani #tahunbaru2027 #malioboro #slametriyadi #krljogjasolo #infojogja #infosolo #fypjogja",
+    "pinned_comment": "Catat jam baru GT Purwomartani: masuk maks 18.00 WIB, keluar maks 17.00 WIB! Jangan lupa share ke rombongan liburanmu ya lur 🚗👇"
+  },
+  "youtube_shorts": {
+    "title": "Revisi Jam GT Purwomartani & Aturan Malam Tahun Baru 2027 Jogja-Solo! 🚗🎆 #shorts",
+    "tags": "gt purwomartani, tol jogja solo, revisi jam tol purwomartani, malam tahun baru 2027 jogja, malioboro tahun baru, car free night solo, krl jogja solo, pov jogja solo, shorts"
+  }
+}

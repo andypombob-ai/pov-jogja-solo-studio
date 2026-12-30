@@ -895,6 +895,267 @@ def render_episode_v4_anime(ep: dict, ep_path: Path, rate_override: str = None):
     print(f"Caption ready: {cap_file}")
 
 
+def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = None):
+    import cv2
+    from PIL import Image, ImageDraw, ImageFont
+
+    base_dir = ep_path.parent.parent
+    out_dir = base_dir / "output"
+    preview_dir = out_dir / "previews"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    preview_dir.mkdir(parents=True, exist_ok=True)
+
+    ep_id = ep["episode_id"]
+    job_dir_name = ep.get("colab_job_dir", ep_id)
+    clips_dir = base_dir / "assets" / "colab_clips" / job_dir_name
+    scenes = ep["scenes"]
+
+    # Verify all Colab clips exist
+    missing = [sc["clip_file"] for sc in scenes if not (clips_dir / sc["clip_file"]).exists()]
+    if missing:
+        raise FileNotFoundError(
+            f"Colab clips belum ada di {clips_dir}: {missing}. "
+            f"Jalankan notebook Colab lalu download dari Drive Tiktok/colab_jobs/{job_dir_name}/clips/"
+        )
+
+    default_voice = ep.get("voice", "id-ID-ArdiNeural")
+    default_rate = rate_override if rate_override else ep.get("voice_rate", "+3%")
+    default_pitch = ep.get("voice_pitch", "-4Hz")
+
+    print(f"[1/4] [V5 Colab AI Video] Synthesizing multi-speaker dialogue for {len(scenes)} scenes...")
+    tmpdir = Path(tempfile.mkdtemp(prefix="pov_jogja_v5_"))
+
+    scene_timings = []
+    all_words = []
+    vo_segments = []
+    cur_time_sec = 0.22
+    vo_segments.append(np.zeros(int(cur_time_sec * SAMPLE_RATE), dtype=np.float32))
+
+    async def run_all_dialogue_tts():
+        nonlocal cur_time_sec
+        for s_idx, sc in enumerate(scenes):
+            sc_start = cur_time_sec
+            turns = sc.get("dialogue", [])
+            sc_voice_dur = 0.0
+            for t_idx, turn in enumerate(turns):
+                spk = turn.get("speaker", "Mas Bagas")
+                t_voice = turn.get("voice", default_voice)
+                t_rate = rate_override if rate_override else turn.get("rate", default_rate)
+                t_pitch = turn.get("pitch", default_pitch)
+                t_text = turn["text"]
+
+                mp3_file = str(tmpdir / f"scene_{s_idx}_turn_{t_idx}.mp3")
+                raw_words = await synthesize_scene_tts(t_text, t_voice, t_rate, t_pitch, mp3_file)
+                pcm = decode_mp3_to_float(mp3_file, SAMPLE_RATE)
+                dur_sec = len(pcm) / SAMPLE_RATE
+
+                turn_start = cur_time_sec
+                for w in raw_words:
+                    w["speaker"] = spk
+                aligned_words = align_punctuation_to_words(raw_words, t_text)
+                for w in aligned_words:
+                    all_words.append({
+                        "text": w["text"],
+                        "start_ms": w["start_ms"] + turn_start * 1000.0,
+                        "end_ms": w["end_ms"] + turn_start * 1000.0,
+                        "speaker": spk,
+                    })
+
+                vo_segments.append(pcm)
+                cur_time_sec += dur_sec
+                sc_voice_dur += dur_sec
+
+                if t_idx < len(turns) - 1:
+                    vo_segments.append(np.zeros(int(TURN_GAP_SEC * SAMPLE_RATE), dtype=np.float32))
+                    cur_time_sec += TURN_GAP_SEC
+                    sc_voice_dur += TURN_GAP_SEC
+
+            gap = OUTRO_PAD_SEC_V3 if s_idx == len(scenes) - 1 else 0.26
+            vo_segments.append(np.zeros(int(gap * SAMPLE_RATE), dtype=np.float32))
+            cur_time_sec += gap
+
+            scene_timings.append({
+                "index": s_idx,
+                "scene": sc,
+                "start_sec": sc_start,
+                "end_sec": cur_time_sec,
+                "voice_dur_sec": sc_voice_dur,
+            })
+
+    asyncio.run(run_all_dialogue_tts())
+
+    vo_full = np.concatenate(vo_segments)
+    total_duration = len(vo_full) / SAMPLE_RATE
+    total_frames = int(math.ceil(total_duration * FPS))
+
+    print("[2/4] Generating Lo-Fi Roadtrip BGM & mixing master audio...")
+    scene_starts = [st["start_sec"] for st in scene_timings]
+    bgm = generate_lofi_bgm(total_duration, scene_starts, SAMPLE_RATE)
+    min_len = min(len(vo_full), len(bgm))
+    mixed = vo_full[:min_len] * 0.94 + bgm[:min_len] * 0.24
+    master_wav = str(tmpdir / "master_audio.wav")
+    write_wav(master_wav, mixed, SAMPLE_RATE)
+
+    caption_chunks = build_caption_chunks(all_words, max_words=5, max_chars=32)
+
+    def get_caption_chunk(t_ms: float):
+        for ch in caption_chunks:
+            if ch["start_ms"] - 80 <= t_ms <= ch["end_ms"] + 260:
+                return ch
+        return None
+
+    # Load all scene video frames into ping-pong buffers (1080x1920 BGR)
+    scene_frames = []
+    for st in scene_timings:
+        clip_path = str(clips_dir / st["scene"]["clip_file"])
+        cap = cv2.VideoCapture(clip_path)
+        frames = []
+        while True:
+            ok, frm = cap.read()
+            if not ok:
+                break
+            frm = cv2.resize(frm, (WIDTH, HEIGHT), interpolation=cv2.INTER_LANCZOS4)
+            frames.append(frm)
+        cap.release()
+        if not frames:
+            raise RuntimeError(f"Empty video clip: {clip_path}")
+        # Create smooth ping-pong loop so longer scenes have zero jump cuts
+        ping_pong = frames + frames[-2:0:-1] if len(frames) > 2 else frames
+        scene_frames.append(ping_pong)
+
+    # Fonts for HUD
+    try:
+        font_bold = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 40)
+        font_sub = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
+        font_wm = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
+    except Exception:
+        font_bold = ImageFont.load_default()
+        font_sub = font_bold
+        font_wm = font_bold
+
+    preview_frames = {}
+    for st in scene_timings:
+        mid_t = st["start_sec"] + st["voice_dur_sec"] * 0.52
+        preview_frames[int(mid_t * FPS)] = st["index"] + 1
+
+    print(f"[3/4] Compositing {total_frames} frames (1080x1920 @ {FPS}fps) -> FFmpeg...")
+    out_mp4 = str(out_dir / f"{ep_id}.mp4")
+    ffmpeg_cmd = [
+        "ffmpeg", "-y", "-v", "warning",
+        "-thread_queue_size", "64",
+        "-f", "rawvideo", "-pix_fmt", "bgr24",
+        "-s", f"{WIDTH}x{HEIGHT}", "-r", str(FPS),
+        "-i", "pipe:0",
+        "-i", master_wav,
+        "-c:v", "libx264", "-preset", "fast", "-crf", "19",
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
+        "-shortest", "-movflags", "+faststart",
+        out_mp4,
+    ]
+    ff_proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
+
+    def get_scene_at(t_sec: float):
+        for st in scene_timings:
+            if st["start_sec"] <= t_sec < st["end_sec"]:
+                return st
+        return scene_timings[-1]
+
+    account = ep.get("account", "@pov_jogja_solo")
+    badge = ep.get("badge", "AI VIDEO V5")
+
+    for fi in range(total_frames):
+        t_sec = fi / FPS
+        t_ms = t_sec * 1000.0
+        st = get_scene_at(t_sec)
+        local_t = max(0.0, t_sec - st["start_sec"])
+        buf = scene_frames[st["index"]]
+        frame_idx = int(local_t * FPS) % len(buf)
+        bgr = buf[frame_idx]
+
+        # Convert to PIL RGBA for crisp semi-transparent HUD & karaoke pill
+        rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+        img = Image.fromarray(rgb).convert("RGBA")
+        overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(overlay)
+
+        # Top location pill
+        loc = st["scene"].get("location", "")
+        if loc:
+            loc_txt = f"📍 {loc}"
+            bbox = draw.textbbox((0, 0), loc_txt, font=font_sub)
+            tw = bbox[2] - bbox[0]
+            px = (WIDTH - tw - 48) // 2
+            draw.rounded_rectangle([px, 92, px + tw + 48, 148], radius=26, fill=(15, 23, 42, 185), outline=(251, 146, 60, 210), width=2)
+            draw.text((px + 24, 105), loc_txt, font=font_sub, fill=(255, 255, 255, 245))
+
+        # Top-left watermark + badge
+        draw.rounded_rectangle([36, 34, 330, 78], radius=18, fill=(15, 23, 42, 170))
+        draw.text((52, 43), f"{account} • {badge}", font=font_wm, fill=(253, 186, 116, 245))
+
+        # Bottom karaoke subtitle pill
+        chunk = get_caption_chunk(t_ms)
+        if chunk:
+            words = chunk["words"]
+            spk = chunk.get("speaker") or words[0].get("speaker", "Mas Bagas")
+            spk_color = (251, 146, 60, 255) if "Bagas" in spk else (56, 189, 248, 255)
+            # Speaker tag
+            sb = draw.textbbox((0, 0), spk, font=font_sub)
+            sw = sb[2] - sb[0]
+            sx = (WIDTH - sw - 36) // 2
+            draw.rounded_rectangle([sx, 1475, sx + sw + 36, 1518], radius=16, fill=(15, 23, 42, 220), outline=spk_color, width=2)
+            draw.text((sx + 18, 1482), spk, font=font_sub, fill=spk_color)
+
+            # Words line
+            full_line = " ".join(w["text"] for w in words)
+            lb = draw.textbbox((0, 0), full_line, font=font_bold)
+            lw = lb[2] - lb[0]
+            box_w = min(980, lw + 64)
+            bx0 = (WIDTH - box_w) // 2
+            draw.rounded_rectangle([bx0, 1528, bx0 + box_w, 1612], radius=24, fill=(15, 23, 42, 215))
+
+            cur_x = (WIDTH - lw) // 2
+            for w in words:
+                wt = w["text"] + " "
+                active = w["start_ms"] <= t_ms <= w["end_ms"] + 90
+                col = (250, 204, 21, 255) if active else (248, 250, 252, 255)
+                draw.text((cur_x, 1546), wt, font=font_bold, fill=col)
+                wb = draw.textbbox((0, 0), wt, font=font_bold)
+                cur_x += wb[2] - wb[0]
+
+        composited = Image.alpha_composite(img, overlay).convert("RGB")
+        out_bgr = cv2.cvtColor(np.array(composited), cv2.COLOR_RGB2BGR)
+        ff_proc.stdin.write(out_bgr.tobytes())
+
+        if fi in preview_frames:
+            sc_num = preview_frames[fi]
+            composited.save(preview_dir / f"{ep_id}_scene{sc_num}.png")
+
+    ff_proc.stdin.close()
+    ret = ff_proc.wait()
+    if ret != 0:
+        raise RuntimeError(f"FFmpeg exited with code {ret}")
+
+    print(f"[4/4] Writing TikTok caption & posting guide for {ep_id}...")
+    cap = ep["tiktok_caption"]
+    sched = ep.get("schedule_wib", "19:00 WIB")
+    pin_comment = cap.get("pinned_comment", "")
+    caption_text = (
+        f"=== CAPTION TIKTOK SIAP COPY-PASTE ({ep_id}) ===\n"
+        f"Jadwal Upload Disarankan: {sched}\n"
+        f"Tag Lokasi: Yogyakarta / Jalan Jogja-Solo\n\n"
+        f"{cap['hook_line']}\n\n"
+        f"{cap['body']}\n\n"
+        f"{cap['hashtags']}\n\n"
+        f"=== KOMENTAR PERTAMA UNTUK DI-PIN ===\n"
+        f"{pin_comment}\n"
+    )
+    cap_file = out_dir / f"{ep_id}_caption_tiktok.txt"
+    cap_file.write_text(caption_text, encoding="utf-8")
+    size_mb = os.path.getsize(out_mp4) / (1024 * 1024)
+    print(f"DONE! Video ready: {out_mp4} ({size_mb:.2f} MB)")
+
+
 def render_episode(episode_json_path: str, rate_override: str = None):
     ep_path = Path(episode_json_path).resolve()
     base_dir = ep_path.parent.parent
@@ -905,6 +1166,10 @@ def render_episode(episode_json_path: str, rate_override: str = None):
 
     with open(ep_path, "r", encoding="utf-8") as f:
         ep = json.load(f)
+
+    if ep.get("engine") == "v5_colab_clips":
+        render_episode_v5_colab_clips(ep, ep_path, rate_override=rate_override)
+        return
 
     if ep.get("engine") == "v4_anime":
         render_episode_v4_anime(ep, ep_path, rate_override=rate_override)
