@@ -1,146 +1,145 @@
 {
-  "engine": "v3_anime",
+  "engine": "v4_anime",
   "episode_id": "ep30_anime_tahun_baru_jogja_vs_solo",
   "episode_number": 30,
   "date": "2026-12-30",
   "schedule_wib": "Rabu, 30 Desember 2026 — 19:00 WIB",
   "account": "@pov_jogja_solo",
-  "badge": "GAYA BARU ANIME V3",
+  "badge": "ANIME BERGERAK V4",
   "title": "Malam Tahun Baru 2027: Malioboro Jogja Tetap Buka, Slamet Riyadi Solo Justru Ditutup!",
   "voice": "id-ID-ArdiNeural",
-  "voice_rate": "+1%",
-  "voice_pitch": "-5Hz",
+  "voice_rate": "+3%",
+  "voice_pitch": "-4Hz",
   "scenes": [
     {
       "id": "s1",
-      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene1.jpg",
-      "camera": "zoom_in",
-      "fx": "porch_night",
-      "location": "Teras Kos Kalasan, Sleman",
+      "world": "teras_night_live",
+      "location": "Teras Rumah Kalasan, Sleman",
+      "walkIn": true,
       "dialogue": [
         {
-          "speaker": "Dimas",
+          "speaker": "Mas Danang",
           "voice": "id-ID-ArdiNeural",
-          "rate": "+5%",
-          "pitch": "+7Hz",
-          "text": "Mas, besok malam Tahun Baru jadi motoran ke Malioboro nggak? Katanya Malioboro ditutup total ya?"
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "pose": "talk",
+          "text": "Gas, besok Malioboro beneran ditutup total nggak sih?"
         },
         {
-          "speaker": "Mas POV",
+          "speaker": "Mas Bagas",
           "voice": "id-ID-ArdiNeural",
-          "rate": "+1%",
-          "pitch": "-5Hz",
-          "text": "Eits, jangan salah info dulu, Dim! Malam Tahun Baru ini aturan Jogja sama Solo ternyata kebalikannya lho."
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Jangan salah info, Nang! Malam Tahun Baru besok, Jogja sama Solo justru kebalikannya."
         }
       ]
     },
     {
       "id": "s2",
-      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene2.jpg",
-      "camera": "pan_right",
-      "fx": "malioboro_bokeh",
+      "world": "malioboro_traffic",
       "location": "Jl. Malioboro, Yogyakarta",
+      "walkIn": false,
       "dialogue": [
         {
-          "speaker": "Mas POV",
+          "speaker": "Mas Bagas",
           "voice": "id-ID-ArdiNeural",
-          "rate": "+1%",
-          "pitch": "-5Hz",
-          "text": "Polresta Yogyakarta resmi memastikan nggak ada Car Free Night di Malioboro. Mobil dan motor masih boleh lewat, dijaga 791 personel polisi dengan buka tutup kalau padat."
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Di Malioboro nggak ada Car Free Night. Mobil dan motor tetap boleh lewat, dijaga 791 personel polisi dengan buka tutup kalau padat."
         }
       ]
     },
     {
       "id": "s3",
-      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene3.jpg",
-      "camera": "tilt_up",
-      "fx": "solo_fireworks",
+      "world": "solo_fireworks_live",
       "location": "CFN Jl. Slamet Riyadi – Balai Kota Solo",
+      "walkIn": true,
       "dialogue": [
         {
-          "speaker": "Dimas",
+          "speaker": "Mas Danang",
           "voice": "id-ID-ArdiNeural",
-          "rate": "+5%",
-          "pitch": "+7Hz",
-          "text": "Walah, kirain ditutup! Lha terus kalau di Solo gimana Mas?"
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "pose": "react",
+          "text": "Lah, terus kalau di Solo gimana?"
         },
         {
-          "speaker": "Mas POV",
+          "speaker": "Mas Bagas",
           "voice": "id-ID-ArdiNeural",
-          "rate": "+1%",
-          "pitch": "-5Hz",
-          "text": "Nah kalau Solo justru gelar Car Free Night! Jalan Slamet Riyadi dari Gendengan sampai Balai Kota ditutup total buat kendaraan. Ada 13 titik hiburan plus kembang api!"
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Solo justru Car Free Night! Slamet Riyadi dari Gendengan sampai Balai Kota ditutup total, ada 13 panggung hiburan plus kembang api!"
         }
       ]
     },
     {
       "id": "s4",
-      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene4.jpg",
-      "camera": "pan_left",
-      "fx": "golden_sunbeams",
-      "location": "Akses Tol Fungsional Jogja–Solo",
+      "world": "highway_traffic",
+      "location": "Tol Fungsional Jogja–Solo",
+      "walkIn": false,
       "dialogue": [
         {
-          "speaker": "Dimas",
+          "speaker": "Mas Danang",
           "voice": "id-ID-ArdiNeural",
-          "rate": "+5%",
-          "pitch": "+7Hz",
-          "text": "Pantesan jalur Jogja Solo udah rame pol ya Mas dari kemarin!"
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "pose": "talk",
+          "text": "Pantesan jalur Jogja Solo rame banget!"
         },
         {
-          "speaker": "Mas POV",
+          "speaker": "Mas Bagas",
           "voice": "id-ID-ArdiNeural",
-          "rate": "+1%",
-          "pitch": "-5Hz",
-          "text": "Iya, tol fungsional Jogja Solo aja udah tembus 116 ribu kendaraan dan masih gratis sampai 5 Januari. Tapi waspada puncak arus balik tanggal 3 Januari nanti!"
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Iya, tol fungsionalnya udah tembus 116 ribu kendaraan dan gratis sampai 5 Januari. Waspada puncak arus balik 3 Januari ya!"
         }
       ]
     },
     {
       "id": "s5",
-      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene5.jpg",
-      "camera": "zoom_in",
-      "fx": "station_glow",
+      "world": "krl_arrival",
       "location": "Stasiun Tugu – KRL Jogja–Solo",
+      "walkIn": true,
       "dialogue": [
         {
-          "speaker": "Mas POV",
+          "speaker": "Mas Bagas",
           "voice": "id-ID-ArdiNeural",
-          "rate": "+1%",
-          "pitch": "-5Hz",
-          "text": "Makanya kalau mau bolak balik Jogja Solo pas malam Tahun Baru tanpa pusing cari parkir, paling santai naik KRL delapan ribu rupiah, jadwalnya juga lagi ditambah!"
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Biar nggak pusing cari parkir, paling santai naik KRL delapan ribu rupiah. Jadwalnya lagi ditambah lho!"
         }
       ]
     },
     {
       "id": "s6",
-      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene6.jpg",
-      "camera": "zoom_out",
-      "fx": "angkringan_steam",
+      "world": "angkringan_night_traffic",
       "location": "Angkringan Jalur Jogja–Solo",
+      "walkIn": false,
       "dialogue": [
         {
-          "speaker": "Dimas",
+          "speaker": "Mas Danang",
           "voice": "id-ID-ArdiNeural",
-          "rate": "+5%",
-          "pitch": "+7Hz",
-          "text": "Sip wis jelas! Kalau kalian malam Tahun Baru besok pilih nongkrong Malioboro Jogja atau jalan kaki di Slamet Riyadi Solo lur?"
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "pose": "react",
+          "text": "Nah, kalian tim Malioboro Jogja atau Slamet Riyadi Solo nih?"
         },
         {
-          "speaker": "Mas POV",
+          "speaker": "Mas Bagas",
           "voice": "id-ID-ArdiNeural",
-          "rate": "+1%",
-          "pitch": "-5Hz",
-          "text": "Tulis di komentar ya, dan ikuti terus cerita jalanan kita di POV Jogja Solo!"
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "pose": "point",
+          "text": "Tulis di komentar, dan follow POV Jogja Solo!"
         }
       ]
     }
   ],
   "tiktok_caption": {
-    "hook_line": "Jangan salah info lur! Malam Tahun Baru 2027 ini aturan Malioboro Jogja sama Slamet Riyadi Solo ternyata kebalikannya! 🎆🛵",
+    "hook_line": "Jangan salah info lur! Malam Tahun Baru 2027 ini aturan Malioboro Jogja sama Slamet Riyadi Solo justru kebalikannya! 🎆🛵",
     "body": "Biar nggak salah jalan pas malam pergantian tahun 31 Desember 2026:\n\n📍 YOGYAKARTA (Malioboro):\n• Polresta Yogyakarta memastikan TIDAK ADA Car Free Night di Malioboro — mobil & motor tetap boleh lewat!\n• 791 personel disiagakan dengan skema buka-tutup situasional kalau padat.\n\n📍 SOLO (Jl. Slamet Riyadi):\n• Justru digelar Car Free Night! Ruas Simpang Gendengan sampai Balai Kota ditutup total untuk kendaraan.\n• Ada 13 titik hiburan & pesta kembang api di Balai Kota + Taman Balekambang!\n\n🛣️ Update jalur Jogja–Solo:\n• Tol fungsional Jogja–Solo sudah tembus 116.931 kendaraan & masih GRATIS s.d. 5 Januari 2027\n• Waspada puncak arus balik 3 Januari 2027\n• Paling santai tanpa pusing parkir: naik KRL Jogja–Solo (Rp 8.000), jadwalnya juga ditambah selama Nataru!\n\nMalam Tahun Baru besok kamu tim Malioboro Jogja atau CFN Slamet Riyadi Solo nih? 👇",
     "hashtags": "#povjogjasolo #tahunbaru2027 #malioboro #slametriyadi #infojogja #infosolo #toljogjasolo #krljogjasolo #carfreenightsolo #fypjogja #fypsolo",
-    "pinned_comment": "Gimana lur sama tampilan visual anime baru Mas POV & Dimas ngobrol santai kayak gini? Lebih enak dilihat nggak? Sekalian absen malam Tahun Baru tim Jogja atau tim Solo! 🎆👇"
+    "pinned_comment": "Kenalin karakter original baru kita: Mas Bagas & Mas Danang! Sekarang sudah bergerak & ngobrol hidup kan? Absen malam Tahun Baru tim Jogja atau Solo! 🎆👇"
   },
   "youtube_shorts": {
     "title": "Jangan Salah Info! Malioboro Jogja Buka, Slamet Riyadi Solo Ditutup Tahun Baru 2027 🎆 #shorts",

@@ -580,6 +580,321 @@ def render_episode_v3_anime(ep: dict, ep_path: Path, rate_override: str = None):
     print(f"Caption ready: {cap_file}")
 
 
+def render_episode_v4_anime(ep: dict, ep_path: Path, rate_override: str = None):
+    base_dir = ep_path.parent.parent
+    out_dir = base_dir / "output"
+    preview_dir = out_dir / "previews"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    preview_dir.mkdir(parents=True, exist_ok=True)
+
+    ep_id = ep["episode_id"]
+    default_voice = ep.get("voice", "id-ID-ArdiNeural")
+    default_rate = rate_override if rate_override else ep.get("voice_rate", "+3%")
+    default_pitch = ep.get("voice_pitch", "-4Hz")
+    scenes = ep["scenes"]
+
+    print(f"[1/4] [V4 Moving Anime] Synthesizing multi-speaker dialogue for {len(scenes)} scenes...")
+    tmpdir = Path(tempfile.mkdtemp(prefix="pov_jogja_v4_"))
+
+    scene_timings = []
+    all_words = []
+    vo_segments = []
+    speaker_timeline = []  # (start_sec, end_sec, speaker, explicit_pose)
+    cur_time_sec = 0.22
+    vo_segments.append(np.zeros(int(cur_time_sec * SAMPLE_RATE), dtype=np.float32))
+
+    async def run_all_dialogue_tts():
+        nonlocal cur_time_sec
+        for s_idx, sc in enumerate(scenes):
+            sc_start = cur_time_sec
+            turns = sc.get("dialogue", [])
+            sc_voice_dur = 0.0
+            for t_idx, turn in enumerate(turns):
+                spk = turn.get("speaker", "Mas Bagas")
+                t_voice = turn.get("voice", default_voice)
+                t_rate = rate_override if rate_override else turn.get("rate", default_rate)
+                t_pitch = turn.get("pitch", default_pitch)
+                t_text = turn["text"]
+
+                mp3_file = str(tmpdir / f"scene_{s_idx}_turn_{t_idx}.mp3")
+                raw_words = await synthesize_scene_tts(t_text, t_voice, t_rate, t_pitch, mp3_file)
+                pcm = decode_mp3_to_float(mp3_file, SAMPLE_RATE)
+                dur_sec = len(pcm) / SAMPLE_RATE
+
+                turn_start = cur_time_sec
+                for w in raw_words:
+                    w["speaker"] = spk
+                aligned_words = align_punctuation_to_words(raw_words, t_text)
+                for w in aligned_words:
+                    all_words.append({
+                        "text": w["text"],
+                        "start_ms": w["start_ms"] + turn_start * 1000.0,
+                        "end_ms": w["end_ms"] + turn_start * 1000.0,
+                        "speaker": spk,
+                    })
+
+                speaker_timeline.append((turn_start, turn_start + dur_sec, spk, turn.get("pose")))
+                vo_segments.append(pcm)
+                cur_time_sec += dur_sec
+                sc_voice_dur += dur_sec
+
+                if t_idx < len(turns) - 1:
+                    vo_segments.append(np.zeros(int(TURN_GAP_SEC * SAMPLE_RATE), dtype=np.float32))
+                    cur_time_sec += TURN_GAP_SEC
+                    sc_voice_dur += TURN_GAP_SEC
+
+            gap = OUTRO_PAD_SEC_V3 if s_idx == len(scenes) - 1 else 0.26
+            vo_segments.append(np.zeros(int(gap * SAMPLE_RATE), dtype=np.float32))
+            cur_time_sec += gap
+
+            scene_timings.append({
+                "index": s_idx,
+                "scene": sc,
+                "start_sec": sc_start,
+                "end_sec": cur_time_sec,
+                "voice_dur_sec": sc_voice_dur,
+                "duration_sec": cur_time_sec - sc_start,
+            })
+            print(f"  - Scene {s_idx+1} ({sc['id']} | {sc['world']}): {sc_voice_dur:.2f}s")
+
+    asyncio.run(run_all_dialogue_tts())
+
+    total_duration = cur_time_sec
+    total_frames = int(math.ceil(total_duration * FPS))
+    print(f"Total V4 Moving Anime duration: {total_duration:.2f}s ({total_frames} frames @ {FPS}fps)")
+
+    vo_full = np.concatenate(vo_segments)
+    vo_peak = np.max(np.abs(vo_full)) + 1e-6
+    vo_full = vo_full / vo_peak * 0.92
+
+    samples_per_frame = SAMPLE_RATE / FPS
+
+    def get_turn_at(t_sec: float):
+        for s0, s1, spk, exp_pose in speaker_timeline:
+            if s0 <= t_sec < s1:
+                return s0, s1, spk, exp_pose
+        return None
+
+    # Compute separate per-frame RMS envelopes for Mas Bagas and Mas Danang
+    raw_bagas = []
+    raw_danang = []
+    for fi in range(total_frames):
+        t_sec = fi / FPS
+        s0 = int(fi * samples_per_frame)
+        s1 = min(len(vo_full), int((fi + 1) * samples_per_frame))
+        amp = min(1.0, float(np.sqrt(np.mean(vo_full[s0:s1] ** 2))) * 4.5) if s0 < s1 else 0.0
+        turn_info = get_turn_at(t_sec)
+        if turn_info:
+            spk_low = turn_info[2].lower()
+            raw_bagas.append(amp if "bagas" in spk_low else 0.0)
+            raw_danang.append(amp if "danang" in spk_low else 0.0)
+        else:
+            raw_bagas.append(0.0)
+            raw_danang.append(0.0)
+
+    def smooth_env(vals):
+        out, prev = [], 0.0
+        for v in vals:
+            p = prev * 0.30 + v * 0.70
+            out.append(0.0 if p < 0.03 else p)
+            prev = p
+        return out
+
+    bagas_amps = smooth_env(raw_bagas)
+    danang_amps = smooth_env(raw_danang)
+
+    print("[2/4] [V4 Moving Anime] Mixing crisp dialogue + subtle Lo-Fi mood + evening ambience...")
+    scene_starts = [st["start_sec"] for st in scene_timings]
+    bgm = generate_lofi_bgm(len(vo_full) / SAMPLE_RATE, scene_starts, SAMPLE_RATE)
+    amb = generate_evening_ambience(len(vo_full) / SAMPLE_RATE, SAMPLE_RATE)
+    min_len = min(len(vo_full), len(bgm), len(amb))
+    mixed = vo_full[:min_len] * 0.96 + bgm[:min_len] * 0.11 + amb[:min_len] * 0.018
+    master_wav = str(tmpdir / "master_audio_v4.wav")
+    write_wav(master_wav, mixed, SAMPLE_RATE)
+
+    caption_chunks = build_caption_chunks_v3(all_words, max_words=6, max_chars=38)
+
+    def get_caption_chunk(t_ms: float):
+        for ch in caption_chunks:
+            if ch["start_ms"] - 60 <= t_ms <= ch["end_ms"] + 220:
+                return ch
+        return None
+
+    def get_scene_at(t_sec: float):
+        for st in scene_timings:
+            if st["start_sec"] <= t_sec < st["end_sec"]:
+                return st
+        return scene_timings[-1]
+
+    def get_poses_at(t_sec: float):
+        turn_info = get_turn_at(t_sec)
+        if not turn_info:
+            return "idle", "idle", "Mas Bagas"
+        s0, s1, spk, exp_pose = turn_info
+        dur = s1 - s0
+        prog = t_sec - s0
+        spk_low = spk.lower()
+        if "bagas" in spk_low:
+            if exp_pose in ("idle", "talk", "point"):
+                bp = exp_pose
+            else:
+                # Switch gesture dynamically mid-turn for lively acting
+                bp = "point" if (dur > 3.8 and prog > dur * 0.48) else "talk"
+            return bp, "idle", spk
+        else:
+            if exp_pose in ("idle", "talk", "react"):
+                dp = exp_pose
+            else:
+                dp = "react" if (dur > 3.8 and prog > dur * 0.45) else "talk"
+            return "idle", dp, spk
+
+    # Preload 6 rigged character PNG cutouts + rig_config.json
+    char_dir = base_dir / "assets" / "characters_v4"
+    rig_config = json.loads((char_dir / "rig_config.json").read_text(encoding="utf-8"))
+
+    def encode_png(p: Path) -> str:
+        return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
+
+    preload_payload = {
+        "rigConfig": rig_config,
+        "characters": {
+            "bagas": {
+                "idle": encode_png(char_dir / "bagas_idle.png"),
+                "talk": encode_png(char_dir / "bagas_talk.png"),
+                "point": encode_png(char_dir / "bagas_point.png"),
+            },
+            "danang": {
+                "idle": encode_png(char_dir / "danang_idle.png"),
+                "talk": encode_png(char_dir / "danang_talk.png"),
+                "react": encode_png(char_dir / "danang_react.png"),
+            },
+        },
+        "backgrounds": {},
+    }
+
+    preview_frames = {}
+    for st in scene_timings:
+        sample_t = st["start_sec"] + (1.5 if st["index"] == 0 else min(st["duration_sec"] * 0.55, 2.8))
+        preview_frames[int(sample_t * FPS)] = st["index"] + 1
+
+    print(f"[3/4] [V4 Moving Anime] Rendering {total_frames} frames (1080x1920 @ {FPS}fps) via animator_v4.html -> FFmpeg...")
+    out_mp4 = str(out_dir / f"{ep_id}.mp4")
+
+    ffmpeg_cmd = [
+        "ffmpeg", "-y", "-v", "warning",
+        "-thread_queue_size", "64",
+        "-f", "image2pipe",
+        "-vcodec", "mjpeg",
+        "-r", str(FPS),
+        "-i", "pipe:0",
+        "-i", master_wav,
+        "-c:v", "libx264",
+        "-preset", "fast",
+        "-crf", "19",
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac",
+        "-b:a", "192k",
+        "-ar", "44100",
+        "-shortest",
+        "-movflags", "+faststart",
+        out_mp4
+    ]
+    ff_proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
+
+    animator_url = (base_dir / "animator_v4.html").as_uri()
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            executable_path="/usr/bin/google-chrome",
+            args=["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"]
+        )
+        page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
+        page.goto(animator_url, wait_until="load")
+        page.evaluate("(payload) => window.preloadAssets(payload)", preload_payload)
+        print("  Preloaded 6 rigged character sprites (Mas Bagas & Mas Danang) + rig_config.json.")
+
+        for fi in range(total_frames):
+            t_sec = fi / FPS
+            t_ms = t_sec * 1000.0
+            st = get_scene_at(t_sec)
+            idx = st["index"]
+            prev_scene = scenes[idx - 1] if idx > 0 else None
+            local_t = max(0.0, t_sec - st["start_sec"])
+            b_pose, d_pose, active_spk = get_poses_at(t_sec)
+
+            state = {
+                "t": t_sec,
+                "totalDuration": total_duration,
+                "scene": st["scene"],
+                "prevScene": prev_scene,
+                "sceneLocalT": local_t,
+                "sceneDuration": st["duration_sec"],
+                "sceneIndex": idx,
+                "bagasAmp": bagas_amps[fi],
+                "danangAmp": danang_amps[fi],
+                "activeSpeaker": active_spk,
+                "bagasPose": b_pose,
+                "danangPose": d_pose,
+                "account": ep.get("account", "@pov_jogja_solo"),
+                "locationTag": st["scene"].get("location", ""),
+                "captionChunk": get_caption_chunk(t_ms),
+                "currentTimeMs": t_ms,
+            }
+
+            data_url = page.evaluate(
+                """(st) => {
+                    window.renderFrame(st);
+                    return document.getElementById('stage').toDataURL('image/jpeg', 0.92);
+                }""",
+                state
+            )
+            ff_proc.stdin.write(base64.b64decode(data_url.split(",", 1)[1]))
+
+            if fi in preview_frames:
+                sc_num = preview_frames[fi]
+                png_url = page.evaluate("() => document.getElementById('stage').toDataURL('image/png')")
+                (preview_dir / f"{ep_id}_scene{sc_num}.png").write_bytes(base64.b64decode(png_url.split(",", 1)[1]))
+
+            if (fi + 1) % 200 == 0 or fi == total_frames - 1:
+                print(f"  [{ep_id}] Rendered {fi + 1}/{total_frames} frames ({(fi + 1) * 100 / total_frames:.1f}%)", flush=True)
+
+        browser.close()
+
+    ff_proc.stdin.close()
+    ret = ff_proc.wait()
+    if ret != 0:
+        raise RuntimeError(f"FFmpeg exited with code {ret}")
+
+    print(f"[4/4] Writing TikTok + YouTube Shorts caption guide for {ep_id}...", flush=True)
+    cap = ep["tiktok_caption"]
+    yt = ep.get("youtube_shorts", {})
+    sched = ep.get("schedule_wib", "19:00 WIB")
+    pin_comment = cap.get("pinned_comment", "")
+    caption_text = (
+        f"=== CAPTION TIKTOK SIAP COPY-PASTE ({ep_id}) ===\n"
+        f"Jadwal Upload Disarankan: {sched}\n"
+        f"Tag Lokasi: Yogyakarta / Jalan Jogja-Solo\n"
+        f"Karakter: Mas Bagas & Mas Danang (100% Original @pov_jogja_solo)\n\n"
+        f"{cap['hook_line']}\n\n"
+        f"{cap['body']}\n\n"
+        f"{cap['hashtags']}\n\n"
+        f"=== JUDUL YOUTUBE SHORTS (@POVJOGJASOLO) ===\n"
+        f"{yt.get('title', ep.get('title', ''))}\n\n"
+        f"=== DESKRIPSI YOUTUBE SHORTS ===\n"
+        f"{cap['hook_line']}\n\n"
+        f"{cap['body']}\n\n"
+        f"{cap['hashtags']} #shorts #POVJOGJASOLO\n"
+        f"Tags: {yt.get('tags', '')}\n\n"
+        f"=== KOMENTAR PERTAMA UNTUK DI-PIN ===\n"
+        f"{pin_comment}\n"
+    )
+    cap_file = out_dir / f"{ep_id}_caption_tiktok.txt"
+    cap_file.write_text(caption_text, encoding="utf-8")
+
+    size_mb = os.path.getsize(out_mp4) / (1024 * 1024)
+    print(f"DONE! V4 Moving Anime Video ready: {out_mp4} ({size_mb:.2f} MB)")
+    print(f"Caption ready: {cap_file}")
+
+
 def render_episode(episode_json_path: str, rate_override: str = None):
     ep_path = Path(episode_json_path).resolve()
     base_dir = ep_path.parent.parent
@@ -590,6 +905,10 @@ def render_episode(episode_json_path: str, rate_override: str = None):
 
     with open(ep_path, "r", encoding="utf-8") as f:
         ep = json.load(f)
+
+    if ep.get("engine") == "v4_anime":
+        render_episode_v4_anime(ep, ep_path, rate_override=rate_override)
+        return
 
     if ep.get("engine") == "v3_anime":
         render_episode_v3_anime(ep, ep_path, rate_override=rate_override)

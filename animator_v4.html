@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>POV Jogja-Solo V4 Moving Anime Renderer (1080x1920)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; overflow: hidden; width: 1080px; height: 1920px; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920;
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+
+const FONT_UI = '"Noto Sans", "DejaVu Sans", "Liberation Sans", sans-serif';
+const INK = '#231B18';
+
+let charImages = { bagas: {}, danang: {} };
+let rigConfig = null;
+let bgImages = {};
+const poseState = {
+  bagas: { cur: 'idle', changeT: -10 },
+  danang: { cur: 'idle', changeT: -10 },
+};
+
+// Easing & math helpers
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+const easeInOutSine = t => -(Math.cos(Math.PI * clamp(t, 0, 1)) - 1) / 2;
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const smoothstep = (e0, e1, x) => {
+  const t = clamp((x - e0) / (e1 - e0), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+function roundRectPath(c, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+
+function loadImg(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      if (img.decode) img.decode().then(() => resolve(img)).catch(() => resolve(img));
+      else resolve(img);
+    };
+    img.onerror = (e) => reject(new Error('Image load failed: ' + e));
+    img.src = src;
+  });
+}
+
+window.preloadAssets = async function(payload) {
+  rigConfig = payload.rigConfig || {};
+  charImages = { bagas: {}, danang: {} };
+  bgImages = {};
+  const tasks = [];
+  for (const [charName, poses] of Object.entries(payload.characters || {})) {
+    for (const [poseName, src] of Object.entries(poses)) {
+      tasks.push(loadImg(src).then(img => { charImages[charName][poseName] = img; }));
+    }
+  }
+  for (const [bgKey, src] of Object.entries(payload.backgrounds || {})) {
+    tasks.push(loadImg(src).then(img => { bgImages[bgKey] = img; }));
+  }
+  await Promise.all(tasks);
+  return true;
+};
+
+// =========================================================================
+// REUSABLE ANIME CEL-SHADED PROPS & MOVING VEHICLES
+// =========================================================================
+
+function drawSteamWisps(t, anchors, height = 130, alphaScale = 0.28) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  anchors.forEach(([ax, ay], i) => {
+    for (let s = 0; s < 3; s++) {
+      const cycle = (t * 0.48 + i * 0.29 + s * 0.33) % 1;
+      const yOff = cycle * height;
+      const sway = Math.sin(t * 2.8 + s * 2.1 + i) * 16;
+      const a = Math.sin(cycle * Math.PI) * alphaScale;
+      ctx.strokeStyle = `rgba(255, 250, 238, ${a})`;
+      ctx.lineWidth = 5 + (1 - cycle) * 4;
+      ctx.beginPath();
+      ctx.moveTo(ax + (s - 1) * 11, ay - yOff * 0.1);
+      ctx.quadraticCurveTo(ax + sway, ay - yOff * 0.55, ax - sway * 0.8, ay - yOff);
+      ctx.stroke();
+    }
+  });
+  ctx.restore();
+}
+
+function drawFloatingMotes(t, count, rgb, yMin, yMax, alphaMax, speed = 15) {
+  ctx.save();
+  for (let i = 0; i < count; i++) {
+    const seed = i * 137.508;
+    const baseX = (seed * 7.3) % W;
+    const span = Math.max(10, yMax - yMin);
+    const baseY = yMin + ((seed * 11.7) % span);
+    const x = (baseX + Math.sin(t * 0.7 + i * 1.9) * 32 + W) % W;
+    const y = yMin + (((baseY - yMin - t * speed * (0.6 + (i % 3) * 0.25)) % span + span) % span);
+    const pulse = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.1 + i * 2.3));
+    const r = 2.0 + (i % 4) * 1.4;
+    ctx.fillStyle = `rgba(${rgb}, ${pulse * alphaMax})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawBokeh(t, count, colors, yMin, yMax) {
+  ctx.save();
+  for (let i = 0; i < count; i++) {
+    const seed = i * 91.7;
+    const span = Math.max(10, yMax - yMin);
+    const x = ((seed * 13.1 + Math.sin(t * 0.5 + i) * 40 + t * (12 + (i % 3) * 6)) % (W + 140)) - 70;
+    const y = yMin + ((seed * 5.9 + Math.cos(t * 0.55 + i * 1.3) * 18) % span);
+    const r = 14 + (i % 5) * 10;
+    const a = 0.06 + 0.08 * Math.abs(Math.sin(t * 1.6 + i * 1.7));
+    const rgb = colors[i % colors.length];
+    const g = ctx.createRadialGradient(x, y, r * 0.1, x, y, r);
+    g.addColorStop(0, `rgba(${rgb}, ${a * 1.4})`);
+    g.addColorStop(1, `rgba(${rgb}, 0)`);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawAnimeCarSide(x, y, scale, bodyColor, dir, t, nightMode = true) {
+  ctx.save();
+  const bounce = Math.sin(t * 18 + x * 0.05) * 1.6;
+  ctx.translate(x, y + bounce);
+  ctx.scale(dir * scale, scale);
+
+  // Subtle headlight beam at night
+  if (nightMode) {
+    const beam = ctx.createLinearGradient(88, -14, 240, 10);
+    beam.addColorStop(0, 'rgba(255, 244, 175, 0.52)');
+    beam.addColorStop(1, 'rgba(255, 244, 175, 0)');
+    ctx.fillStyle = beam;
+    ctx.beginPath();
+    ctx.moveTo(86, -24); ctx.lineTo(240, -52); ctx.lineTo(240, 22); ctx.lineTo(86, -4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Soft contact shadow
+  ctx.fillStyle = 'rgba(10, 8, 12, 0.35)';
+  ctx.beginPath(); ctx.ellipse(0, 16, 98, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Body (sleek Indonesian MPV silhouette)
+  ctx.fillStyle = bodyColor;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-92, 6);
+  ctx.lineTo(-92, -32);
+  ctx.lineTo(-76, -64);
+  ctx.lineTo(18, -64);
+  ctx.lineTo(54, -32);
+  ctx.lineTo(92, -26);
+  ctx.lineTo(96, 6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Roof highlight cel band
+  ctx.fillStyle = 'rgba(255,255,255,0.28)';
+  ctx.fillRect(-70, -61, 82, 8);
+
+  // Dark tinted anime windows
+  ctx.fillStyle = '#24344D';
+  ctx.beginPath();
+  ctx.moveTo(-74, -34); ctx.lineTo(-64, -56); ctx.lineTo(12, -56); ctx.lineTo(42, -34);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  // Window pillar divider + glint
+  ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-24, -56); ctx.lineTo(-24, -34); ctx.stroke();
+  ctx.fillStyle = 'rgba(186, 230, 253, 0.32)';
+  ctx.beginPath(); ctx.moveTo(-10, -55); ctx.lineTo(6, -55); ctx.lineTo(-4, -35); ctx.lineTo(-20, -35); ctx.closePath(); ctx.fill();
+
+  // Headlight & Taillight
+  ctx.fillStyle = '#FEF08A';
+  roundRectPath(ctx, 82, -23, 14, 10, 3); ctx.fill();
+  ctx.fillStyle = '#EF4444';
+  roundRectPath(ctx, -93, -24, 10, 14, 3); ctx.fill();
+
+  // Spinning Wheels
+  for (const wx of [-54, 56]) {
+    ctx.save();
+    ctx.translate(wx, 8);
+    ctx.fillStyle = '#18181B';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.rotate(t * 14 * dir);
+    ctx.fillStyle = '#CBD5E1';
+    ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.5;
+    for (let s = 0; s < 4; s++) {
+      const a = s * Math.PI / 2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 10, Math.sin(a) * 10); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawAnimeScooterRider(x, y, scale, jacketColor, dir, t, nightMode = true) {
+  ctx.save();
+  const bob = Math.sin(t * 16 + x * 0.08) * 2.0;
+  ctx.translate(x, y + bob);
+  ctx.scale(dir * scale, scale);
+
+  if (nightMode) {
+    const beam = ctx.createLinearGradient(58, -36, 175, -10);
+    beam.addColorStop(0, 'rgba(255, 245, 180, 0.45)');
+    beam.addColorStop(1, 'rgba(255, 245, 180, 0)');
+    ctx.fillStyle = beam;
+    ctx.beginPath();
+    ctx.moveTo(56, -44); ctx.lineTo(175, -62); ctx.lineTo(175, 4); ctx.lineTo(56, -24);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // Contact shadow
+  ctx.fillStyle = 'rgba(10, 8, 12, 0.35)';
+  ctx.beginPath(); ctx.ellipse(0, 16, 62, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Wheels
+  for (const wx of [-38, 42]) {
+    ctx.save();
+    ctx.translate(wx, 4);
+    ctx.fillStyle = '#18181B';
+    ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.rotate(t * 18);
+    ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(9, 0); ctx.moveTo(0, -9); ctx.lineTo(0, 9); ctx.stroke();
+    ctx.restore();
+  }
+
+  // Matic scooter body
+  ctx.fillStyle = '#1E293B';
+  ctx.strokeStyle = INK; ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  ctx.moveTo(-54, -8); ctx.lineTo(-42, -34); ctx.lineTo(6, -32);
+  ctx.lineTo(18, -8); ctx.lineTo(34, -56); ctx.lineTo(54, -46);
+  ctx.lineTo(54, -14); ctx.lineTo(20, 4); ctx.lineTo(-46, 4);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Red taillight + yellow headlight
+  ctx.fillStyle = '#EF4444'; ctx.fillRect(-55, -26, 7, 10);
+  ctx.fillStyle = '#FEF08A'; ctx.fillRect(46, -46, 9, 11);
+
+  // Rider legs
+  ctx.fillStyle = '#334155';
+  roundRectPath(ctx, -18, -42, 34, 22, 8); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, 2, -32, 16, 30, 6); ctx.fill(); ctx.stroke();
+
+  // Rider jacket torso
+  ctx.fillStyle = jacketColor;
+  ctx.beginPath();
+  ctx.moveTo(-26, -38); ctx.lineTo(-14, -92); ctx.lineTo(14, -90); ctx.lineTo(6, -38);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Rider arm reaching handlebars
+  ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.fillStyle = jacketColor;
+  ctx.beginPath();
+  ctx.moveTo(0, -82); ctx.lineTo(34, -64); ctx.lineTo(30, -54); ctx.lineTo(-8, -70);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Helmet + visor
+  ctx.fillStyle = '#0F172A';
+  ctx.beginPath(); ctx.arc(-4, -108, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#38BDF8';
+  ctx.beginPath(); ctx.arc(7, -109, 10, -0.7, 0.7); ctx.lineTo(2, -109); ctx.closePath(); ctx.fill();
+
+  ctx.restore();
+}
+
+function drawPerspectiveFirework(cx, startY, burstY, cycle, colorRgb, sparkCount = 26) {
+  if (cycle < 0 || cycle > 1.2) return;
+  ctx.save();
+  if (cycle < 0.28) {
+    // Rising rocket trail
+    const p = easeOutCubic(cycle / 0.28);
+    const ry = lerp(startY, burstY, p);
+    const tail = ctx.createLinearGradient(cx, ry + 110, cx, ry);
+    tail.addColorStop(0, 'rgba(255, 224, 150, 0)');
+    tail.addColorStop(1, 'rgba(255, 240, 190, 0.9)');
+    ctx.strokeStyle = tail;
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(cx, ry + 95); ctx.lineTo(cx, ry); ctx.stroke();
+    ctx.fillStyle = '#FFF7D6';
+    ctx.beginPath(); ctx.arc(cx, ry, 4.5, 0, Math.PI * 2); ctx.fill();
+  } else {
+    // Expanding radial chrysanthemum burst
+    const bp = clamp((cycle - 0.28) / 0.85, 0, 1);
+    const exp = easeOutCubic(bp);
+    const fade = 1 - Math.pow(bp, 1.7);
+
+    const halo = ctx.createRadialGradient(cx, burstY, 8, cx, burstY, 175 * (0.4 + 0.6 * exp));
+    halo.addColorStop(0, `rgba(${colorRgb}, ${fade * 0.40})`);
+    halo.addColorStop(1, `rgba(${colorRgb}, 0)`);
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(cx, burstY, 190, 0, Math.PI * 2); ctx.fill();
+
+    for (let ring = 0; ring < 2; ring++) {
+      const rScale = ring === 0 ? 1.0 : 0.62;
+      const count = ring === 0 ? sparkCount : Math.floor(sparkCount * 0.65);
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2 + ring * 0.22;
+        const maxR = (105 + (i % 3) * 32) * rScale;
+        const d1 = maxR * Math.max(0.08, exp - 0.14);
+        const d2 = maxR * exp;
+        const gx = Math.cos(ang);
+        const gy = Math.sin(ang);
+        const grav = bp * bp * 34;
+
+        ctx.strokeStyle = `rgba(${colorRgb}, ${fade * (ring === 0 ? 0.92 : 0.72)})`;
+        ctx.lineWidth = ring === 0 ? 3.2 : 2.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx + gx * d1, burstY + gy * d1 + grav * 0.6);
+        ctx.lineTo(cx + gx * d2, burstY + gy * d2 + grav);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 252, 235, ${fade * 0.9})`;
+        ctx.beginPath();
+        ctx.arc(cx + gx * d2, burstY + gy * d2 + grav, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+// =========================================================================
+// 6 RICH PERSPECTIVE ANIME CEL-SHADED WORLDS
+// =========================================================================
+
+function drawWorld_TerasNight(t) {
+  // Subtle camera pan
+  const pan = Math.sin(t * 0.42) * 14;
+  ctx.save();
+  ctx.translate(pan, 0);
+
+  // Dark night sky visible on right side courtyard
+  const sky = ctx.createLinearGradient(0, 0, 0, 1280);
+  sky.addColorStop(0, '#0C142B');
+  sky.addColorStop(0.55, '#19294D');
+  sky.addColorStop(1, '#223254');
+  ctx.fillStyle = sky;
+  ctx.fillRect(-30, 0, W + 60, H);
+
+  // Stars & soft crescent moon
+  drawFloatingMotes(t * 0.3, 18, '255, 248, 215', 40, 620, 0.5, 0);
+  ctx.fillStyle = '#FEF3C7';
+  ctx.beginPath(); ctx.arc(920, 210, 38, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#121E3A';
+  ctx.beginPath(); ctx.arc(935, 200, 33, 0, Math.PI * 2); ctx.fill();
+
+  // Swaying tropical banana leaves in dark courtyard
+  for (let i = 0; i < 4; i++) {
+    const sway = Math.sin(t * 1.4 + i) * 0.05;
+    ctx.save();
+    ctx.translate(930 + (i % 2) * 60, 760 + i * 35);
+    ctx.rotate(-0.7 + i * 0.35 + sway);
+    ctx.fillStyle = i % 2 === 0 ? '#183C32' : '#1E4D3E';
+    ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(0, -140, 42, 165, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#2B6E57'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -280); ctx.stroke();
+    ctx.restore();
+  }
+
+  // Garden low wall
+  ctx.fillStyle = '#4A5161';
+  ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.fillRect(740, 880, 380, 280);
+  ctx.strokeRect(740, 880, 380, 280);
+
+  // Main warm cream Javanese plaster house wall
+  ctx.fillStyle = '#C9AE82';
+  ctx.fillRect(-30, 0, 785, 1180);
+  ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.strokeRect(-30, 0, 785, 1180);
+
+  // Warm ambient wall bounce from hanging bulb
+  const bulbGlow = ctx.createRadialGradient(360, 340, 12, 360, 460, 680);
+  bulbGlow.addColorStop(0, 'rgba(255, 224, 140, 0.72)');
+  bulbGlow.addColorStop(0.45, 'rgba(255, 190, 95, 0.25)');
+  bulbGlow.addColorStop(1, 'rgba(255, 180, 80, 0)');
+  ctx.fillStyle = bulbGlow;
+  ctx.fillRect(-30, 0, 920, 1320);
+
+  // Wooden ceiling rafters (teras)
+  ctx.fillStyle = '#3D271C';
+  ctx.fillRect(-30, 0, W + 60, 110);
+  for (let x = 20; x < W + 60; x += 150) {
+    ctx.fillStyle = '#523424';
+    ctx.fillRect(x, 0, 32, 120);
+    ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    ctx.strokeRect(x, 0, 32, 120);
+  }
+
+  // Traditional teakwood double window with glowing interior panes
+  const wx = 175, wy = 390, ww = 415, wh = 560;
+  ctx.fillStyle = '#5B3A29';
+  ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.fillRect(wx - 16, wy - 16, ww + 32, wh + 32);
+  ctx.strokeRect(wx - 16, wy - 16, ww + 32, wh + 32);
+  // Warm diamond ventilasi transom
+  ctx.fillStyle = '#3D271C';
+  ctx.fillRect(wx, wy, ww, 88);
+  for (let dx = 68; dx < ww; dx += 102) {
+    ctx.fillStyle = '#F5B971';
+    ctx.beginPath();
+    ctx.moveTo(wx + dx, wy + 14); ctx.lineTo(wx + dx + 38, wy + 44);
+    ctx.lineTo(wx + dx, wy + 74); ctx.lineTo(wx + dx - 38, wy + 44);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  // Double glass panes
+  for (const px of [wx + 12, wx + ww / 2 + 6]) {
+    const pw = ww / 2 - 18;
+    const gg = ctx.createLinearGradient(px, wy + 105, px, wy + wh - 12);
+    gg.addColorStop(0, '#E8A86B');
+    gg.addColorStop(1, '#B36D42');
+    ctx.fillStyle = gg;
+    ctx.fillRect(px, wy + 105, pw, wh - 117);
+    ctx.strokeRect(px, wy + 105, pw, wh - 117);
+    // Lattice wood bars
+    ctx.strokeStyle = '#5B3A29'; ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(px + pw / 2, wy + 105); ctx.lineTo(px + pw / 2, wy + wh - 12);
+    ctx.moveTo(px, wy + 290); ctx.lineTo(px + pw, wy + 290);
+    ctx.stroke();
+    ctx.strokeStyle = INK; ctx.lineWidth = 2;
+    ctx.strokeRect(px + 2, wy + 107, pw - 4, wh - 121);
+  }
+
+  // Porch ceramic tile floor
+  ctx.fillStyle = '#B8A894';
+  ctx.fillRect(-30, 1140, W + 60, 780);
+  ctx.strokeStyle = '#8F7F6C'; ctx.lineWidth = 2;
+  for (let y = 1140; y < H; y += 90) {
+    ctx.beginPath(); ctx.moveTo(-30, y); ctx.lineTo(W + 30, y); ctx.stroke();
+  }
+  for (let x = -20; x < W + 60; x += 120) {
+    ctx.beginPath(); ctx.moveTo(x, 1140); ctx.lineTo(x + (x - 540) * 0.45, H); ctx.stroke();
+  }
+  // Low red-cream porch curb
+  ctx.fillStyle = '#8C4034';
+  ctx.fillRect(-30, 1130, W + 60, 18);
+
+  // Small wooden table with 2 steaming tea mugs right in the middle foreground
+  ctx.fillStyle = '#5B3A29';
+  ctx.strokeStyle = INK; ctx.lineWidth = 3.5;
+  ctx.fillRect(425, 1185, 230, 26); ctx.strokeRect(425, 1185, 230, 26);
+  ctx.fillRect(450, 1211, 20, 120); ctx.strokeRect(450, 1211, 20, 120);
+  ctx.fillRect(610, 1211, 20, 120); ctx.strokeRect(610, 1211, 20, 120);
+  for (const mx of [488, 592]) {
+    ctx.fillStyle = 'rgba(255, 248, 235, 0.85)';
+    ctx.fillRect(mx - 18, 1138, 36, 48); ctx.strokeRect(mx - 18, 1138, 36, 48);
+    ctx.fillStyle = '#9A3412';
+    ctx.fillRect(mx - 15, 1152, 30, 31);
+  }
+  drawSteamWisps(t, [[488, 1134], [592, 1134]], 110, 0.34);
+
+  // Parked scooter silhouette in courtyard on right
+  drawAnimeScooterRider(885, 1085, 0.92, '#334155', -1, 0, false);
+
+  // Swaying hanging Edison lightbulb
+  const bulbSway = Math.sin(t * 1.9) * 10;
+  ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(360, 95); ctx.lineTo(360 + bulbSway, 290); ctx.stroke();
+  ctx.fillStyle = '#27272A';
+  ctx.fillRect(348 + bulbSway, 278, 24, 24);
+  const pulse = 0.85 + 0.15 * Math.sin(t * 5);
+  const bg = ctx.createRadialGradient(360 + bulbSway, 318, 6, 360 + bulbSway, 318, 180);
+  bg.addColorStop(0, `rgba(255, 248, 190, ${pulse})`);
+  bg.addColorStop(0.35, `rgba(255, 208, 102, ${0.42 * pulse})`);
+  bg.addColorStop(1, 'rgba(255, 180, 60, 0)');
+  ctx.fillStyle = bg;
+  ctx.beginPath(); ctx.arc(360 + bulbSway, 318, 180, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FEF9C3';
+  ctx.beginPath(); ctx.arc(360 + bulbSway, 318, 17, 0, Math.PI * 2); ctx.fill();
+
+  drawFloatingMotes(t, 16, '255, 232, 155', 220, 1380, 0.42, 12);
+  ctx.restore();
+}
+
+function drawWorld_MalioboroTraffic(t) {
+  const pan = Math.sin(t * 0.38) * 12;
+  ctx.save();
+  ctx.translate(pan, 0);
+
+  // Night sky
+  const sky = ctx.createLinearGradient(0, 0, 0, 920);
+  sky.addColorStop(0, '#0B1328');
+  sky.addColorStop(0.55, '#19294C');
+  sky.addColorStop(1, '#2D3C5C');
+  ctx.fillStyle = sky;
+  ctx.fillRect(-30, 0, W + 60, 950);
+
+  // Stars & distant soft warm horizon haze
+  drawFloatingMotes(t * 0.2, 22, '255, 245, 210', 30, 480, 0.48, 0);
+  const hz = ctx.createRadialGradient(540, 720, 40, 540, 720, 520);
+  hz.addColorStop(0, 'rgba(255, 185, 105, 0.32)');
+  hz.addColorStop(1, 'rgba(255, 185, 105, 0)');
+  ctx.fillStyle = hz;
+  ctx.fillRect(-30, 380, W + 60, 620);
+
+  // Distant silhouettes of trees & buildings along vanishing point (x=610, y=735)
+  const vx = 610, vy = 735;
+  ctx.fillStyle = '#1D2940';
+  ctx.fillRect(460, 610, 120, 140);
+  ctx.fillRect(640, 590, 135, 160);
+  ctx.fillStyle = '#1C3630';
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath(); ctx.arc(420 + i * 115, 680 - (i % 2) * 28, 62, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Left colonial-Javanese Malioboro arcade shopfronts receding toward (vx, vy)
+  ctx.fillStyle = '#D9C5A0';
+  ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-30, 170); ctx.lineTo(vx - 115, 615); ctx.lineTo(vx - 115, 760); ctx.lineTo(-30, 1040);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Warm recessed shop arcade arches
+  for (let i = 0; i < 4; i++) {
+    const p0 = i / 4.2;
+    const p1 = (i + 0.72) / 4.2;
+    const x0 = lerp(-20, vx - 120, p0);
+    const x1 = lerp(-20, vx - 120, p1);
+    const topY0 = lerp(420, 650, p0), topY1 = lerp(420, 650, p1);
+    const botY0 = lerp(1020, 760, p0), botY1 = lerp(1020, 760, p1);
+    const sg = ctx.createLinearGradient(x0, topY0, x1, botY0);
+    sg.addColorStop(0, '#FFCC70'); sg.addColorStop(1, '#B3672E');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.moveTo(x0, topY0); ctx.lineTo(x1, topY1); ctx.lineTo(x1, botY1); ctx.lineTo(x0, botY0); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+
+  // Right-side Malioboro buildings receding
+  ctx.fillStyle = '#BFA888';
+  ctx.beginPath();
+  ctx.moveTo(W + 30, 270); ctx.lineTo(vx + 115, 635); ctx.lineTo(vx + 115, 760); ctx.lineTo(W + 30, 990);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  for (let i = 0; i < 4; i++) {
+    const p0 = i / 4.2, p1 = (i + 0.7) / 4.2;
+    const x0 = lerp(W + 10, vx + 125, p0), x1 = lerp(W + 10, vx + 125, p1);
+    const ty0 = lerp(480, 665, p0), ty1 = lerp(480, 665, p1);
+    const by0 = lerp(940, 760, p0), by1 = lerp(940, 760, p1);
+    ctx.fillStyle = i % 2 === 0 ? '#E8B268' : '#C9894C';
+    ctx.beginPath(); ctx.moveTo(x0, ty0); ctx.lineTo(x1, ty1); ctx.lineTo(x1, by1); ctx.lineTo(x0, by0); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+
+  // Wide Asphalt Road (dark wet sheen)
+  const rg = ctx.createLinearGradient(0, vy, 0, H);
+  rg.addColorStop(0, '#273044'); rg.addColorStop(0.5, '#1D2434'); rg.addColorStop(1, '#121722');
+  ctx.fillStyle = rg;
+  ctx.beginPath();
+  ctx.moveTo(vx - 115, vy); ctx.lineTo(vx + 115, vy); ctx.lineTo(W + 260, H); ctx.lineTo(-100, H);
+  ctx.closePath(); ctx.fill();
+
+  // Moving dashed center road markings
+  ctx.fillStyle = '#FACC15';
+  for (let i = 0; i < 8; i++) {
+    const p = (t * 0.45 + i / 8) % 1;
+    const y1 = lerp(vy + 8, 1280, p * p);
+    const y2 = lerp(vy + 8, 1280, Math.min(1, (p + 0.05) * (p + 0.05)));
+    const x1 = lerp(vx + 18, 720, p * p);
+    const x2 = lerp(vx + 18, 720, Math.min(1, (p + 0.05) * (p + 0.05)));
+    const w = lerp(3, 12, p);
+    ctx.beginPath();
+    ctx.moveTo(x1 - w / 2, y1); ctx.lineTo(x1 + w / 2, y1);
+    ctx.lineTo(x2 + w / 2, y2); ctx.lineTo(x2 - w / 2, y2);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // Left wide teraso sidewalk
+  ctx.fillStyle = '#9C9488';
+  ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-40, 1020); ctx.lineTo(vx - 115, vy); ctx.lineTo(vx - 45, vy); ctx.lineTo(420, H); ctx.lineTo(-40, H);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Curb black-white stripes
+  for (let i = 0; i < 12; i++) {
+    const p0 = i / 12, p1 = (i + 1) / 12;
+    ctx.strokeStyle = i % 2 === 0 ? '#E2E8F0' : '#0F172A';
+    ctx.lineWidth = lerp(4, 18, p0);
+    ctx.beginPath();
+    ctx.moveTo(lerp(vx - 45, 420, p0), lerp(vy, H, p0));
+    ctx.lineTo(lerp(vx - 45, 420, p1), lerp(vy, H, p1));
+    ctx.stroke();
+  }
+
+  // Receding Ornamental Green-Gold Malioboro Double Streetlamps
+  const lampPos = [0.06, 0.24, 0.48, 0.78];
+  for (const p of lampPos) {
+    const lx = lerp(320, vx - 62, 1 - p);
+    const baseY = lerp(1140, vy + 8, 1 - p);
+    const h = lerp(680, 180, 1 - p);
+    const arm = lerp(90, 26, 1 - p);
+    ctx.strokeStyle = '#1C4E3C';
+    ctx.lineWidth = lerp(18, 5, 1 - p);
+    ctx.beginPath(); ctx.moveTo(lx, baseY); ctx.lineTo(lx, baseY - h); ctx.stroke();
+    ctx.strokeStyle = '#D4AF37';
+    ctx.lineWidth = lerp(8, 2.5, 1 - p);
+    ctx.beginPath();
+    ctx.moveTo(lx - arm, baseY - h + 32);
+    ctx.quadraticCurveTo(lx, baseY - h - 18, lx + arm, baseY - h + 32);
+    ctx.stroke();
+    for (const dx of [-arm, arm]) {
+      const gx = lx + dx, gy = baseY - h + 28;
+      const lr = lerp(120, 34, 1 - p);
+      const gl = ctx.createRadialGradient(gx, gy, 3, gx, gy, lr);
+      gl.addColorStop(0, 'rgba(255, 240, 175, 0.92)');
+      gl.addColorStop(0.35, 'rgba(255, 196, 95, 0.35)');
+      gl.addColorStop(1, 'rgba(255, 180, 70, 0)');
+      ctx.fillStyle = gl;
+      ctx.beginPath(); ctx.arc(gx, gy, lr, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FEF08A';
+      ctx.beginPath(); ctx.arc(gx, gy, lerp(15, 4, 1 - p), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Animated Vehicles CRUSING strictly inside the receding asphalt road lanes!
+  const c1 = ((t * 0.22 + 0.15) % 1);
+  const c2 = ((t * 0.26 + 0.65) % 1);
+  const s1 = ((t * 0.34 + 0.05) % 1);
+  const s2 = ((t * 0.30 + 0.55) % 1);
+  // Right lane (coming toward viewer)
+  drawAnimeCarSide(lerp(vx + 65, 890, c1 * c1), lerp(760, 1140, c1 * c1), lerp(0.28, 0.96, c1), '#F1F5F9', 1, t, true);
+  drawAnimeScooterRider(lerp(vx + 30, 795, s1 * s1), lerp(765, 1150, s1 * s1), lerp(0.26, 0.88, s1), '#991B1B', 1, t, true);
+  // Left lane (going further away toward horizon)
+  drawAnimeCarSide(lerp(vx - 25, 575, c2 * c2), lerp(755, 1110, c2 * c2), lerp(0.24, 0.84, c2), '#94A3B8', -1, t, true);
+  drawAnimeScooterRider(lerp(vx - 5, 650, s2 * s2), lerp(768, 1145, s2 * s2), lerp(0.24, 0.86, s2), '#1D4ED8', -1, t, true);
+
+  drawBokeh(t, 12, ['255, 210, 110', '255, 130, 80', '255, 240, 180'], 580, 1080);
+  ctx.restore();
+}
+
+function drawWorld_SoloFireworks(t) {
+  const pan = Math.sin(t * 0.4) * 14;
+  ctx.save();
+  ctx.translate(pan, 0);
+
+  // Festive indigo night sky
+  const sky = ctx.createLinearGradient(0, 0, 0, 1100);
+  sky.addColorStop(0, '#070C1F');
+  sky.addColorStop(0.55, '#121D42');
+  sky.addColorStop(1, '#2B2B57');
+  ctx.fillStyle = sky;
+  ctx.fillRect(-30, 0, W + 60, 1160);
+  drawFloatingMotes(t * 0.15, 24, '255, 248, 220', 25, 560, 0.55, 0);
+
+  // Continuous Live Launching & Exploding Fireworks in Sky!
+  drawPerspectiveFirework(230, 820, 270, (t * 0.42 + 0.05) % 1.3, '255, 210, 102', 26);
+  drawPerspectiveFirework(790, 820, 230, (t * 0.39 + 0.55) % 1.35, '255, 118, 128', 24);
+  drawPerspectiveFirework(520, 820, 350, (t * 0.36 + 0.92) % 1.4, '102, 217, 255', 22);
+  drawPerspectiveFirework(370, 820, 420, (t * 0.45 + 0.32) % 1.5, '167, 243, 208', 18);
+
+  // Grand Illuminated Joglo Pendopo of Balai Kota Solo
+  const px = 540, baseY = 980;
+  // Golden warm halo behind Pendopo
+  const halo = ctx.createRadialGradient(px, baseY - 120, 30, px, baseY - 120, 460);
+  halo.addColorStop(0, 'rgba(255, 205, 110, 0.38)');
+  halo.addColorStop(1, 'rgba(255, 205, 110, 0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(-30, 500, W + 60, 620);
+
+  // Base platform
+  ctx.fillStyle = '#E7D8C3'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5;
+  ctx.fillRect(px - 390, baseY - 38, 780, 48); ctx.strokeRect(px - 390, baseY - 38, 780, 48);
+  // Warm interior glow
+  ctx.fillStyle = '#F59E0B';
+  ctx.globalAlpha = 0.28 + 0.05 * Math.sin(t * 3);
+  ctx.fillRect(px - 340, baseY - 210, 680, 172);
+  ctx.globalAlpha = 1;
+  // Golden Joglo Pillars
+  for (let i = -3; i <= 3; i++) {
+    ctx.fillStyle = '#6B3E26';
+    ctx.fillRect(px + i * 102 - 12, baseY - 212, 24, 174);
+    ctx.strokeRect(px + i * 102 - 12, baseY - 212, 24, 174);
+  }
+  // Multi-tier Terracotta Joglo Roof
+  ctx.fillStyle = '#8C3B2B';
+  ctx.beginPath(); ctx.moveTo(px - 440, baseY - 206); ctx.lineTo(px + 440, baseY - 206); ctx.lineTo(px + 250, baseY - 315); ctx.lineTo(px - 250, baseY - 315); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#A84832';
+  ctx.beginPath(); ctx.moveTo(px - 280, baseY - 312); ctx.lineTo(px + 280, baseY - 312); ctx.lineTo(px + 65, baseY - 430); ctx.lineTo(px - 65, baseY - 430); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Gold crown finial
+  ctx.fillStyle = '#FACC15';
+  ctx.fillRect(px - 10, baseY - 468, 20, 40);
+
+  // Side Festival Stage Glowing Lights
+  const stgGlow = ctx.createRadialGradient(930, 880, 10, 930, 880, 180);
+  stgGlow.addColorStop(0, Math.sin(t * 4.5) > 0 ? 'rgba(56, 189, 248, 0.55)' : 'rgba(244, 114, 182, 0.55)');
+  stgGlow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = stgGlow;
+  ctx.fillRect(720, 680, 380, 320);
+
+  // Wide Pedestrianized Slamet Riyadi Street
+  const st = ctx.createLinearGradient(0, baseY, 0, H);
+  st.addColorStop(0, '#2B3145'); st.addColorStop(1, '#161A28');
+  ctx.fillStyle = st;
+  ctx.fillRect(-30, baseY, W + 60, H - baseY);
+
+  // Walking silhouette crowd gently bobbing in the mid-background
+  ctx.fillStyle = '#181E30';
+  for (let i = 0; i < 18; i++) {
+    const cx = 40 + i * 60 + Math.sin(t * 0.8 + i * 2) * 14;
+    const cy = 995 + (i % 3) * 16 + Math.abs(Math.sin(t * 4 + i)) * 3;
+    ctx.beginPath(); ctx.arc(cx, cy - 34, 11, 0, Math.PI * 2); ctx.fill();
+    roundRectPath(ctx, cx - 12, cy - 22, 24, 42, 8); ctx.fill();
+  }
+
+  // Orange-white CFN Barriers along edge
+  for (const bx of [80, 210, 770, 900]) {
+    ctx.fillStyle = '#EA580C'; ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
+    roundRectPath(ctx, bx, 1025, 92, 46, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(bx + 12, 1037, 26, 20); ctx.fillRect(bx + 54, 1037, 26, 20);
+  }
+
+  // Swaying overhead festival string lights
+  const sSway = Math.sin(t * 1.6) * 8;
+  for (const rowY of [580, 680]) {
+    ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-30, rowY - 30); ctx.quadraticCurveTo(540, rowY + 60 + sSway, W + 30, rowY - 20); ctx.stroke();
+    for (let i = 0; i < 11; i++) {
+      const u = i / 10;
+      const bx = lerp(-20, W + 20, u);
+      const by = (1 - u) * (1 - u) * (rowY - 30) + 2 * (1 - u) * u * (rowY + 60 + sSway) + u * u * (rowY - 20);
+      const gl = ctx.createRadialGradient(bx, by, 2, bx, by, 26);
+      gl.addColorStop(0, i % 2 === 0 ? 'rgba(254, 240, 138, 0.95)' : 'rgba(255, 180, 100, 0.95)');
+      gl.addColorStop(1, 'rgba(255, 200, 100, 0)');
+      ctx.fillStyle = gl;
+      ctx.beginPath(); ctx.arc(bx, by, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FEF9C3'; ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function drawWorld_HighwayMerapi(t) {
+  const pan = Math.sin(t * 0.35) * 14;
+  ctx.save();
+  ctx.translate(pan, 0);
+
+  // Makoto-Shinkai Golden Hour Sky
+  const sky = ctx.createLinearGradient(0, 0, 0, 1000);
+  sky.addColorStop(0.0, '#1B4978');
+  sky.addColorStop(0.32, '#4E7AA8');
+  sky.addColorStop(0.62, '#EE9B5B');
+  sky.addColorStop(0.86, '#FFD28A');
+  sky.addColorStop(1.0, '#FFF1C2');
+  ctx.fillStyle = sky;
+  ctx.fillRect(-30, 0, W + 60, 1040);
+
+  // Glowing sunset sun
+  const sunG = ctx.createRadialGradient(840, 480, 20, 840, 480, 320);
+  sunG.addColorStop(0, 'rgba(255, 250, 210, 0.95)');
+  sunG.addColorStop(0.35, 'rgba(255, 205, 115, 0.45)');
+  sunG.addColorStop(1, 'rgba(255, 180, 90, 0)');
+  ctx.fillStyle = sunG;
+  ctx.fillRect(460, 120, 680, 680);
+
+  // Slowly drifting golden-lit clouds
+  for (let i = 0; i < 4; i++) {
+    const cx = ((i * 340 + t * (10 + i * 3)) % (W + 380)) - 190;
+    const cy = 220 + (i % 3) * 110;
+    ctx.fillStyle = 'rgba(255, 232, 186, 0.72)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 130, 32, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx - 45, cy - 18, 65, 28, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + 50, cy - 12, 70, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Majestic Mount Merapi silhouette
+  ctx.fillStyle = '#5D6585';
+  ctx.strokeStyle = '#3B425E'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-40, 780); ctx.lineTo(190, 620); ctx.lineTo(445, 395);
+  ctx.lineTo(485, 382); ctx.lineTo(525, 396);
+  ctx.lineTo(760, 610); ctx.lineTo(1120, 760); ctx.lineTo(1120, 900); ctx.lineTo(-40, 900);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Warm golden right-slope highlight
+  ctx.fillStyle = 'rgba(255, 200, 120, 0.34)';
+  ctx.beginPath();
+  ctx.moveTo(485, 382); ctx.lineTo(525, 396); ctx.lineTo(760, 610); ctx.lineTo(540, 740);
+  ctx.closePath(); ctx.fill();
+
+  // Gentle volcanic smoke wisp drifting from peak
+  drawSteamWisps(t * 0.6, [[485, 384]], 140, 0.25);
+
+  // Rolling emerald-gold Javanese sawah (rice terraces)
+  const hills = ctx.createLinearGradient(0, 740, 0, H);
+  hills.addColorStop(0, '#5B8A4F'); hills.addColorStop(0.45, '#3E6B3C'); hills.addColorStop(1, '#264427');
+  ctx.fillStyle = hills;
+  ctx.fillRect(-30, 740, W + 60, H - 740);
+  ctx.strokeStyle = 'rgba(255, 224, 140, 0.28)'; ctx.lineWidth = 3;
+  for (let y = 780; y < 1200; y += 38) {
+    ctx.beginPath(); ctx.moveTo(-30, y); ctx.quadraticCurveTo(540, y + (y % 76 === 0 ? 18 : -14), W + 30, y + 6); ctx.stroke();
+  }
+
+  // Elevated Concrete Tol Jogja-Solo Viaduct
+  ctx.fillStyle = '#9CA3AF';
+  ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  for (let px = 90; px < W; px += 220) {
+    ctx.fillRect(px - 18, 935, 36, 220); ctx.strokeRect(px - 18, 935, 36, 220);
+  }
+  // Highway deck
+  ctx.fillStyle = '#374151';
+  ctx.fillRect(-40, 860, W + 80, 90);
+  ctx.strokeRect(-40, 860, W + 80, 90);
+  ctx.fillStyle = '#E5E7EB'; ctx.fillRect(-40, 852, W + 80, 12); ctx.fillRect(-40, 940, W + 80, 16);
+  // Center dashes
+  ctx.fillStyle = '#FDE047';
+  for (let x = -20; x < W + 40; x += 68) ctx.fillRect(x, 902, 34, 6);
+
+  // Continuous streams of Anime Cars CRUISING along BOTH highway lanes!
+  const carColors = ['#F8FAFC', '#EF4444', '#38BDF8', '#E2E8F0', '#F59E0B'];
+  for (let i = 0; i < 4; i++) {
+    const cxR = ((t * 170 + i * 320) % (W + 260)) - 130;
+    drawAnimeCarSide(cxR, 918, 0.34, carColors[i], 1, t, false);
+    const cxL = W + 130 - ((t * 145 + i * 310 + 140) % (W + 260));
+    drawAnimeCarSide(cxL, 882, 0.30, carColors[(i + 2) % 5], -1, t, false);
+  }
+
+  // Swaying coconut palm silhouette on left
+  ctx.save();
+  ctx.translate(65, 920);
+  const pSway = Math.sin(t * 1.6) * 0.04;
+  ctx.rotate(pSway);
+  ctx.fillStyle = '#5C4033'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-16, 40); ctx.quadraticCurveTo(22, -160, 48, -320); ctx.lineTo(66, -316); ctx.quadraticCurveTo(42, -160, 12, 40); ctx.closePath(); ctx.fill(); ctx.stroke();
+  for (let f = 0; f < 6; f++) {
+    ctx.save(); ctx.translate(58, -318); ctx.rotate(-2.2 + f * 0.85);
+    ctx.fillStyle = '#255233';
+    ctx.beginPath(); ctx.ellipse(90, 0, 95, 18, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+
+  // Foreground roadside lookout pavement
+  ctx.fillStyle = '#6B665F';
+  ctx.fillRect(-30, 1135, W + 60, 800);
+  ctx.fillStyle = '#94A3B8'; ctx.fillRect(-30, 1125, W + 60, 16);
+
+  // Diagonal warm golden sunbeams
+  ctx.save();
+  ctx.translate(860, 100);
+  ctx.rotate(0.45);
+  for (let i = 0; i < 3; i++) {
+    const pulse = 0.06 + 0.03 * Math.sin(t * 1.2 + i * 1.5);
+    const ray = ctx.createLinearGradient(0, 0, 0, 1300);
+    ray.addColorStop(0, `rgba(255, 240, 175, ${pulse * 1.8})`);
+    ray.addColorStop(1, 'rgba(255, 200, 100, 0)');
+    ctx.fillStyle = ray;
+    ctx.fillRect(-120 - i * 190, 0, 90, 1300);
+  }
+  ctx.restore();
+  drawFloatingMotes(t, 16, '255, 238, 175', 240, 1280, 0.45, 14);
+  ctx.restore();
+}
+
+function drawWorld_KrlArrival(t, localT) {
+  const pan = Math.sin(t * 0.35) * 10;
+  ctx.save();
+  ctx.translate(pan, 0);
+
+  // Evening twilight blue-amber sky
+  const sky = ctx.createLinearGradient(0, 0, 0, 980);
+  sky.addColorStop(0, '#101D3D'); sky.addColorStop(0.55, '#2A426B'); sky.addColorStop(1, '#E09B63');
+  ctx.fillStyle = sky;
+  ctx.fillRect(-30, 0, W + 60, 1020);
+
+  // Railway tracks bed on right side
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(540, 880, 620, 440);
+  ctx.fillStyle = '#CBD5E1';
+  ctx.fillRect(560, 970, 580, 8);
+  ctx.fillRect(560, 1035, 580, 8);
+  ctx.fillStyle = '#1E293B';
+  for (let x = 560; x < 1140; x += 48) ctx.fillRect(x, 960, 18, 92);
+
+  // Overhead catenary wires
+  ctx.strokeStyle = '#64748B'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(520, 565); ctx.lineTo(1140, 565); ctx.moveTo(520, 605); ctx.lineTo(1140, 605); ctx.stroke();
+
+  // Animated KRL Commuter Line Train GLIDING smoothly into Stasiun Tugu!
+  const arrive = easeOutCubic(clamp(localT / 4.0, 0, 1));
+  const vib = arrive < 0.99 ? Math.sin(t * 32) * 1.4 : 0;
+  const tx = lerp(1140, 445, arrive);
+  const doorOpen = arrive > 0.96 ? easeOutCubic(clamp((localT - 3.9) / 0.7, 0, 1)) : 0;
+
+  ctx.save();
+  ctx.translate(tx, 610 + vib);
+  // Pantograph
+  ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(220, 0); ctx.lineTo(260, -35); ctx.lineTo(300, 0); ctx.stroke();
+  // Train Body (White + Iconic Red KRL Livery)
+  ctx.fillStyle = '#F8FAFC'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  roundRectPath(ctx, 0, 0, 760, 345, 34); ctx.fill(); ctx.stroke();
+  // Red nose band + horizontal stripe
+  ctx.fillStyle = '#DC2626';
+  roundRectPath(ctx, 0, 0, 118, 345, 34); ctx.fill();
+  ctx.fillRect(92, 188, 668, 52);
+  ctx.fillStyle = '#FACC15'; ctx.fillRect(92, 240, 668, 14);
+  // Windshield
+  ctx.fillStyle = '#1E293B';
+  roundRectPath(ctx, 18, 38, 76, 120, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(186,230,253,0.28)'; ctx.fillRect(28, 48, 22, 96);
+  // Warm Headlights
+  ctx.fillStyle = '#FEF08A';
+  ctx.beginPath(); ctx.arc(36, 265, 16, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(78, 265, 16, 0, Math.PI * 2); ctx.fill();
+  // Headlight glow halo
+  const hlg = ctx.createRadialGradient(45, 265, 10, -40, 265, 140);
+  hlg.addColorStop(0, 'rgba(255, 240, 170, 0.52)'); hlg.addColorStop(1, 'rgba(255, 240, 170, 0)');
+  ctx.fillStyle = hlg; ctx.fillRect(-160, 140, 260, 260);
+  // Passenger windows
+  for (let w = 0; w < 3; w++) {
+    ctx.fillStyle = '#FDE68A';
+    roundRectPath(ctx, 150 + w * 195, 58, 118, 104, 12); ctx.fill(); ctx.stroke();
+  }
+  // Sliding passenger doors (animated open when train stops!)
+  for (const dx of [290, 485]) {
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(dx, 56, 78, 248);
+    // Warm lit cabin visible inside open door
+    ctx.fillStyle = '#FEF3C7';
+    ctx.fillRect(dx + 39 - doorOpen * 26, 62, doorOpen * 52, 236);
+    // Sliding door leaves
+    ctx.fillStyle = '#E2E8F0'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    const leafW = 39 - doorOpen * 26;
+    ctx.fillRect(dx, 56, leafW, 248); ctx.strokeRect(dx, 56, leafW, 248);
+    ctx.fillRect(dx + 78 - leafW, 56, leafW, 248); ctx.strokeRect(dx + 78 - leafW, 56, leafW, 248);
+  }
+  ctx.restore();
+
+  // Heritage Stasiun Tugu Green-White Steel Canopy & Pillars
+  ctx.fillStyle = '#183C32'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.fillRect(-30, 0, W + 60, 315);
+  ctx.fillStyle = '#E7E5E4'; ctx.fillRect(-30, 295, W + 60, 26);
+  ctx.fillStyle = '#0D5C40'; ctx.fillRect(-30, 321, W + 60, 30);
+  ctx.fillStyle = '#FACC15'; ctx.fillRect(-30, 351, W + 60, 10);
+  // Diagonal steel roof trusses
+  ctx.strokeStyle = '#0F2E26'; ctx.lineWidth = 10;
+  for (let x = 30; x < W + 60; x += 180) {
+    ctx.beginPath(); ctx.moveTo(x, 295); ctx.lineTo(x + 90, 90); ctx.lineTo(x + 180, 295); ctx.stroke();
+  }
+  // Heritage Columns
+  for (const cx of [145, 455]) {
+    ctx.fillStyle = '#0D5C40'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5;
+    ctx.fillRect(cx - 18, 355, 36, 760); ctx.strokeRect(cx - 18, 355, 36, 760);
+    ctx.fillStyle = '#F1F5F9'; ctx.fillRect(cx - 18, 760, 36, 175);
+  }
+  // Warm Glowing Hanging Station Lamps
+  for (const lx of [295, 760]) {
+    ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(lx, 360); ctx.lineTo(lx, 440); ctx.stroke();
+    const lg = ctx.createRadialGradient(lx, 455, 8, lx, 455, 190);
+    lg.addColorStop(0, 'rgba(255, 244, 185, 0.85)'); lg.addColorStop(1, 'rgba(255, 220, 140, 0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lx, 455, 190, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FEF08A'; ctx.beginPath(); ctx.arc(lx, 455, 20, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Clean Tiled Platform Foreground
+  ctx.fillStyle = '#C9C4BA'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.fillRect(-30, 1020, W + 60, 920);
+  // Yellow Tactile Strip
+  ctx.fillStyle = '#EAB308';
+  ctx.fillRect(-30, 1038, W + 60, 28);
+  ctx.strokeStyle = '#9C9488'; ctx.lineWidth = 2;
+  for (let x = -20; x < W + 60; x += 120) {
+    ctx.beginPath(); ctx.moveTo(x, 1066); ctx.lineTo(x + (x - 540) * 0.35, H); ctx.stroke();
+  }
+  drawFloatingMotes(t, 12, '186, 230, 253', 380, 1180, 0.32, 10);
+  ctx.restore();
+}
+
+function drawWorld_AngkringanNight(t) {
+  const pan = Math.sin(t * 0.4) * 12;
+  ctx.save();
+  ctx.translate(pan, 0);
+
+  // Cozy night sky
+  const sky = ctx.createLinearGradient(0, 0, 0, 820);
+  sky.addColorStop(0, '#0C1226'); sky.addColorStop(1, '#1F2940');
+  ctx.fillStyle = sky; ctx.fillRect(-30, 0, W + 60, 860);
+  drawFloatingMotes(t * 0.2, 18, '255, 240, 200', 30, 420, 0.45, 0);
+
+  // Distant Jogja-Solo houses & trees silhouette
+  ctx.fillStyle = '#182032';
+  ctx.fillRect(-30, 620, W + 60, 220);
+  ctx.fillStyle = '#1B3830';
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath(); ctx.arc(80 + i * 195, 650, 75, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Night Asphalt Street behind Angkringan
+  ctx.fillStyle = '#1E2430'; ctx.fillRect(-30, 790, W + 60, 260);
+  ctx.fillStyle = '#FACC15';
+  for (let x = -10; x < W + 60; x += 90) ctx.fillRect(x, 912, 46, 8);
+
+  // Occasional animated scooters & cars CRUISING behind cart!
+  const scX = ((t * 235 + 100) % (W + 300)) - 150;
+  const carX = W + 220 - ((t * 165 + 420) % (W + 440));
+  drawAnimeCarSide(carX, 870, 0.62, '#94A3B8', -1, t, true);
+  drawAnimeScooterRider(scX, 945, 0.68, '#B45309', 1, t, true);
+
+  // Sidewalk ground
+  ctx.fillStyle = '#47433E'; ctx.fillRect(-30, 1020, W + 60, 920);
+  ctx.fillStyle = '#6B665F'; ctx.fillRect(-30, 1020, W + 60, 24);
+
+  // Traditional Teakwood Gerobak Angkringan (Center-Back Stage)
+  const gx = 540, gy = 980;
+  // Support posts
+  ctx.fillStyle = '#5C3A21'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5;
+  ctx.fillRect(gx - 310, 440, 24, 580); ctx.strokeRect(gx - 310, 440, 24, 580);
+  ctx.fillRect(gx + 286, 440, 24, 580); ctx.strokeRect(gx + 286, 440, 24, 580);
+
+  // Blue-striped tarp canopy gently billowing
+  const billow = Math.sin(t * 2.1) * 5;
+  ctx.beginPath();
+  ctx.moveTo(gx - 390, 445 + billow); ctx.lineTo(gx + 390, 435 - billow);
+  ctx.lineTo(gx + 335, 315); ctx.lineTo(gx - 335, 325);
+  ctx.closePath();
+  ctx.fillStyle = '#1D4ED8'; ctx.fill(); ctx.stroke();
+  for (let s = 0; s < 6; s++) {
+    ctx.fillStyle = 'rgba(241, 245, 249, 0.65)';
+    const sx = gx - 315 + s * 116;
+    ctx.fillRect(sx, 325, 42, 114);
+  }
+
+  // Cart Counter Box
+  ctx.fillStyle = '#784826'; ctx.fillRect(gx - 320, 745, 640, 285); ctx.strokeRect(gx - 320, 745, 640, 285);
+  ctx.fillStyle = '#9A6338'; ctx.fillRect(gx - 340, 730, 680, 24); ctx.strokeRect(gx - 340, 730, 680, 24);
+
+  // Charcoal Brazier (Anglo) + Glowing Embers + 2 Aluminum Kettles (Ceret) puffing Steam!
+  ctx.fillStyle = '#9A3412'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(gx - 150, 730); ctx.lineTo(gx - 30, 730); ctx.lineTo(gx - 46, 650); ctx.lineTo(gx - 134, 650); ctx.closePath(); ctx.fill(); ctx.stroke();
+  const ember = 0.7 + 0.3 * Math.sin(t * 9);
+  ctx.fillStyle = `rgba(251, 146, 60, ${ember})`;
+  ctx.fillRect(gx - 116, 692, 52, 22);
+  for (const [kx, ky, ks] of [[gx - 122, 650, 1.0], [gx - 58, 650, 0.82]]) {
+    ctx.save();
+    ctx.translate(kx, ky);
+    ctx.scale(ks, ks);
+    ctx.fillStyle = '#CBD5E1';
+    ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    // Kettle spout
+    ctx.beginPath(); ctx.moveTo(-22, -16); ctx.lineTo(-40, -34); ctx.lineTo(-34, -38); ctx.lineTo(-16, -24); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Kettle body (flat-bottom traditional ceret)
+    roundRectPath(ctx, -24, -44, 48, 44, 12); ctx.fill(); ctx.stroke();
+    // Specular shine strip
+    ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(-14, -38, 7, 32);
+    // Lid dome + knob
+    ctx.fillStyle = '#94A3B8';
+    ctx.fillRect(-16, -50, 32, 8); ctx.strokeRect(-16, -50, 32, 8);
+    ctx.beginPath(); ctx.arc(0, -54, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Top wire handle
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, -44, 24, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+    ctx.restore();
+  }
+  drawSteamWisps(t, [[gx - 158, 610], [gx - 88, 616]], 140, 0.38);
+
+  // Nasi Kucing wrapped triangular packets & Satay trays
+  for (let n = 0; n < 4; n++) {
+    ctx.fillStyle = n % 2 === 0 ? '#D6C7A9' : '#6B8E55';
+    ctx.beginPath();
+    ctx.moveTo(gx + 25 + n * 48, 730); ctx.lineTo(gx + 48 + n * 48, 678); ctx.lineTo(gx + 72 + n * 48, 730);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  ctx.fillStyle = '#B45309';
+  ctx.fillRect(gx + 225, 704, 78, 26); ctx.strokeRect(gx + 225, 704, 78, 26);
+
+  // Hanging glowing yellow Edison bulb warming the cart
+  const bSway = Math.sin(t * 2.2) * 8;
+  ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(gx + 12, 438); ctx.lineTo(gx + 12 + bSway, 520); ctx.stroke();
+  const gl = ctx.createRadialGradient(gx + 12 + bSway, 540, 10, gx + 12 + bSway, 560, 420);
+  gl.addColorStop(0, 'rgba(255, 240, 165, 0.85)');
+  gl.addColorStop(0.35, 'rgba(255, 190, 85, 0.28)');
+  gl.addColorStop(1, 'rgba(255, 170, 60, 0)');
+  ctx.fillStyle = gl;
+  ctx.fillRect(gx - 420, 380, 840, 620);
+  ctx.fillStyle = '#FEF08A';
+  ctx.beginPath(); ctx.arc(gx + 12 + bSway, 540, 18, 0, Math.PI * 2); ctx.fill();
+
+  drawBokeh(t, 10, ['255, 205, 100', '255, 145, 70'], 620, 960);
+  ctx.restore();
+}
+
+function drawAnimeWorld(worldType, t, localT) {
+  switch (worldType) {
+    case 'teras_night_live': drawWorld_TerasNight(t); break;
+    case 'malioboro_traffic': drawWorld_MalioboroTraffic(t); break;
+    case 'solo_fireworks_live': drawWorld_SoloFireworks(t); break;
+    case 'highway_traffic': drawWorld_HighwayMerapi(t); break;
+    case 'krl_arrival': drawWorld_KrlArrival(t, localT); break;
+    case 'angkringan_night_traffic': drawWorld_AngkringanNight(t); break;
+    default: drawWorld_TerasNight(t); break;
+  }
+}
+
+// =========================================================================
+// 24 FPS RIGGED MOVING CHARACTERS (18-STRIP MESH + LIP-SYNC + BLINK)
+// =========================================================================
+
+function drawRiggedCharacter(charKey, pose, anchorX, anchorY, scale, t, localT, walkIn, charAmp, isSpeaking, phase) {
+  const img = (charImages[charKey] && charImages[charKey][pose]) || (charImages[charKey] && charImages[charKey].idle);
+  const rig = rigConfig && rigConfig[charKey];
+  if (!img || !rig) return;
+
+  // Track pose transition for snappy 0.15s anime bounce pop
+  const ps = poseState[charKey];
+  if (ps.cur !== pose) {
+    ps.cur = pose;
+    ps.changeT = t;
+  }
+  const sincePose = t - ps.changeT;
+  let popSy = 1.0, popSx = 1.0;
+  if (sincePose >= 0 && sincePose < 0.16) {
+    const bp = sincePose / 0.16;
+    const bounce = Math.sin(bp * Math.PI) * 0.032;
+    popSy = 1.0 + bounce;
+    popSx = 1.0 - bounce * 0.65;
+  }
+
+  // Walk-in entrance (0..0.90s)
+  let walkDx = 0, walkDy = 0;
+  if (walkIn && localT < 0.90) {
+    const wp = easeOutCubic(localT / 0.90);
+    const dir = charKey === 'bagas' ? -1 : 1;
+    walkDx = dir * (1 - wp) * 110;
+    walkDy = -Math.abs(Math.sin(localT * 11.5)) * 16 * (1 - wp);
+  }
+
+  const drawW = img.width * scale * popSx;
+  const drawH = img.height * scale * popSy;
+  const destX = anchorX + walkDx - drawW / 2;
+  const destY = anchorY + walkDy - drawH;
+
+  // Listener gentle affirmative nod every ~3.0s
+  let listenNod = 0;
+  if (!isSpeaking) {
+    const nodCycle = (t + phase * 0.7) % 3.1;
+    if (nodCycle < 0.36) listenNod = Math.sin((nodCycle / 0.36) * Math.PI) * 6.5;
+  }
+
+  // 18 horizontal strips with smooth motion tapering to 0 at bottom (anchored feet/hips)
+  const strips = 18;
+  const srcStripH = img.height / strips;
+  const dstStripH = drawH / strips;
+
+  const getStripOffset = (normY) => {
+    // normY: 0=top of head, 1=bottom anchored thigh
+    const wgt = 1 - smoothstep(0.18, 0.96, normY);
+    const breathDy = -Math.sin(t * 2.3 + phase) * 4.5 * wgt;
+    const swayDx = Math.sin(t * 1.45 + phase) * 3.5 * wgt;
+    const talkDx = Math.sin(t * 8.8 + phase) * charAmp * 7.0 * wgt;
+    const talkDy = (-charAmp * 8.5 + listenNod) * wgt;
+    return { dx: swayDx + talkDx, dy: breathDy + talkDy };
+  };
+
+  // Subtle rim-shadow glow behind character for figure-ground pop
+  ctx.save();
+  for (let i = 0; i < strips; i++) {
+    const normY = (i + 0.5) / strips;
+    const { dx, dy } = getStripOffset(normY);
+    const sy = i * srcStripH;
+    const sh = (i === strips - 1) ? img.height - sy : srcStripH + 1.5;
+    const dyPx = destY + i * dstStripH + dy;
+    const dhPx = (i === strips - 1) ? (destY + drawH - (destY + i * dstStripH)) : dstStripH + 1.8;
+    ctx.drawImage(img, 0, sy, img.width, sh, destX + dx, dyPx, drawW, dhPx);
+  }
+  ctx.restore();
+
+  // Compute exact transformed screen coordinates of head features (locked to head strip!)
+  const headOff = getStripOffset(rig.eyeLY / img.height);
+  const toScreen = (lx, ly) => [
+    destX + headOff.dx + lx * scale * popSx,
+    destY + headOff.dy + ly * scale * popSy,
+  ];
+
+  // Asynchronous Natural Eye Blinking (Bagas every 3.2s, Danang every 4.0s)
+  const blinkPeriod = charKey === 'bagas' ? 3.2 : 4.0;
+  const blinkPhase = (t + (charKey === 'bagas' ? 0.8 : 2.1)) % blinkPeriod;
+  if (blinkPhase < 0.14) {
+    const bp = Math.sin((blinkPhase / 0.14) * Math.PI);
+    if (bp > 0.35) {
+      ctx.save();
+      const eyes = [
+        [rig.eyeLX, rig.eyeLY, rig.eyeLW],
+        [rig.eyeRX, rig.eyeRY, rig.eyeRW],
+      ];
+      for (const [ex, ey, ew] of eyes) {
+        const [sx, sy] = toScreen(ex, ey);
+        const rx = (ew * scale * popSx) / 2;
+        const ry = (rig.eyeH * scale * popSy) / 2;
+        ctx.fillStyle = rig.lidHex || rig.skinHex;
+        ctx.beginPath(); ctx.ellipse(sx, sy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = rig.lipOutline || '#1E1614';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(sx - rx + 2, sy + 1);
+        ctx.quadraticCurveTo(sx, sy + 4.5, sx + rx - 2, sy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  // 24 FPS Cel-Shaded Talking Mouth (leaves original AI smile untouched when silent!)
+  if (charAmp > 0.07) {
+    const [mx, my] = toScreen(rig.mouthX, rig.mouthY);
+    const pw = (rig.mouthPatchW || 74) * scale * popSx;
+    const ph = (rig.mouthPatchH || 20) * scale * popSy;
+    const mw = rig.mouthW * scale * popSx;
+    const syl = 0.72 + 0.28 * Math.sin(t * 19.0 + phase);
+    const openH = clamp((4 + charAmp * 18) * syl * scale * popSy, 4, 21);
+    const openW = (mw * (0.76 + 0.22 * charAmp)) / 2;
+
+    ctx.save();
+    // Cover original closed smile line cleanly with matched skin tone
+    ctx.fillStyle = rig.skinHex;
+    ctx.beginPath(); ctx.ellipse(mx, my, pw / 2, ph / 2, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Inner mouth dark cavity
+    const mouthCy = my + 3 * scale;
+    ctx.beginPath(); ctx.ellipse(mx, mouthCy, openW, openH / 2, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#581D1D'; ctx.fill();
+
+    // Clip teeth + tongue inside mouth
+    ctx.save();
+    ctx.clip();
+    // Crisp upper teeth strip when open enough
+    if (openH > 8) {
+      ctx.fillStyle = '#FFFDF8';
+      ctx.fillRect(mx - openW, mouthCy - openH / 2, openW * 2, Math.min(5.5, openH * 0.34));
+    }
+    // Warm tongue
+    ctx.fillStyle = '#D46A6A';
+    ctx.beginPath(); ctx.ellipse(mx, mouthCy + openH * 0.34, openW * 0.72, openH * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Clean anime ink outline
+    ctx.beginPath(); ctx.ellipse(mx, mouthCy, openW, openH / 2, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = rig.lipOutline || '#1E1614';
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+// =========================================================================
+// MINIMALIST V3/V4 UI (WATERMARK + TEMP LOCATION PIN + DIALOGUE PILL)
+// =========================================================================
+
+function drawSubtleVignette() {
+  const bot = ctx.createLinearGradient(0, 1280, 0, H);
+  bot.addColorStop(0, 'rgba(8, 10, 18, 0)');
+  bot.addColorStop(0.55, 'rgba(8, 10, 18, 0.28)');
+  bot.addColorStop(1, 'rgba(8, 10, 18, 0.56)');
+  ctx.fillStyle = bot;
+  ctx.fillRect(0, 1280, W, H - 1280);
+
+  const top = ctx.createLinearGradient(0, 0, 0, 210);
+  top.addColorStop(0, 'rgba(8, 10, 18, 0.30)');
+  top.addColorStop(1, 'rgba(8, 10, 18, 0)');
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, W, 210);
+}
+
+function drawWatermarkAndLocation(account, locationTag, sceneLocalT) {
+  ctx.save();
+  ctx.font = `600 23px ${FONT_UI}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
+  ctx.fillText(account || '@pov_jogja_solo', 54, 132);
+  ctx.shadowColor = 'transparent';
+
+  if (locationTag && sceneLocalT >= 0.15 && sceneLocalT <= 3.0) {
+    let alpha = 1.0;
+    if (sceneLocalT < 0.45) alpha = easeOutCubic((sceneLocalT - 0.15) / 0.30);
+    else if (sceneLocalT > 2.55) alpha = 1 - easeInOutSine((sceneLocalT - 2.55) / 0.45);
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.font = `600 22px ${FONT_UI}`;
+    const label = `📍 ${locationTag}`;
+    const pillW = Math.min(820, ctx.measureText(label).width + 34);
+    roundRectPath(ctx, 54, 162, pillW, 44, 16);
+    ctx.fillStyle = 'rgba(15, 18, 28, 0.62)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.fillText(label, 71, 185, pillW - 34);
+  }
+  ctx.restore();
+}
+
+function wrapStyledWords(words, maxWidth) {
+  ctx.font = `700 35px ${FONT_UI}`;
+  const spaceW = ctx.measureText(' ').width;
+  const lines = [];
+  let curLine = [], curW = 0;
+  for (const w of words) {
+    const ww = ctx.measureText(w.text).width;
+    const addW = curLine.length === 0 ? ww : spaceW + ww;
+    if (curLine.length > 0 && curW + addW > maxWidth) {
+      lines.push({ words: curLine, width: curW });
+      curLine = [{ ...w, w: ww }]; curW = ww;
+    } else {
+      curLine.push({ ...w, w: ww }); curW += addW;
+    }
+  }
+  if (curLine.length > 0) lines.push({ words: curLine, width: curW });
+  return lines;
+}
+
+function drawMinimalistSubtitlePill(captionChunk, currentTimeMs, activeSpeaker, activeAmp) {
+  if (!captionChunk || !captionChunk.words || captionChunk.words.length === 0) return;
+  const speaker = captionChunk.speaker || activeSpeaker || 'Mas Bagas';
+  const isDanang = speaker.toLowerCase().includes('danang');
+  const speakerColor = isDanang ? '#7DD3FC' : '#FF9248';
+
+  const padX = 22, padTop = 14, padBottom = 16, maxBoxW = 810, lineH = 46, headerH = 30;
+  const lines = wrapStyledWords(captionChunk.words, maxBoxW - padX * 2);
+  const maxLineW = lines.reduce((m, l) => Math.max(m, l.width), 0);
+
+  ctx.save();
+  ctx.font = `700 21px ${FONT_UI}`;
+  const speakerW = ctx.measureText(speaker).width + 26;
+  const boxW = clamp(Math.max(maxLineW, speakerW) + padX * 2, 220, maxBoxW);
+  const boxH = padTop + headerH + lines.length * lineH + padBottom;
+  const bx = 54, by = 1525 - boxH;
+
+  roundRectPath(ctx, bx, by, boxW, boxH, 20);
+  ctx.fillStyle = 'rgba(14, 17, 26, 0.72)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+  const dotR = 5.5 + clamp(activeAmp || 0, 0, 1) * 3.0;
+  const dotY = by + padTop + 12;
+  ctx.fillStyle = speakerColor;
+  ctx.beginPath(); ctx.arc(bx + padX + 7, dotY, dotR, 0, Math.PI * 2); ctx.fill();
+
+  ctx.font = `700 21px ${FONT_UI}`;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = speakerColor;
+  ctx.fillText(speaker, bx + padX + 22, dotY + 1);
+
+  ctx.font = `700 35px ${FONT_UI}`;
+  const spaceW = ctx.measureText(' ').width;
+  lines.forEach((line, li) => {
+    let lx = bx + padX;
+    const ly = by + padTop + headerH + li * lineH + lineH * 0.56;
+    line.words.forEach((w) => {
+      const isActive = currentTimeMs >= w.start_ms - 40 && currentTimeMs <= w.end_ms + 90;
+      ctx.fillStyle = isActive ? '#FDE68A' : '#FFFFFF';
+      ctx.fillText(w.text, lx, ly);
+      lx += w.w + spaceW;
+    });
+  });
+  ctx.restore();
+}
+
+// =========================================================================
+// MAIN FRAME ENTRYPOINT
+// =========================================================================
+
+window.renderFrame = function(state) {
+  const {
+    t, totalDuration, scene, prevScene, sceneLocalT, sceneDuration, sceneIndex,
+    bagasAmp, danangAmp, activeSpeaker, bagasPose, danangPose,
+    account, locationTag, captionChunk, currentTimeMs,
+  } = state;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#0A0C14';
+  ctx.fillRect(0, 0, W, H);
+
+  // Layer 0 & 1: Animated cel-shaded world with cross-dissolve transition
+  const fadeDur = 0.28;
+  if (sceneLocalT < fadeDur && sceneIndex > 0 && prevScene) {
+    drawAnimeWorld(prevScene.world, t, 8.0);
+    ctx.save();
+    ctx.globalAlpha = easeInOutSine(sceneLocalT / fadeDur);
+    drawAnimeWorld(scene.world, t, sceneLocalT);
+    ctx.restore();
+  } else {
+    drawAnimeWorld(scene.world, t, sceneLocalT);
+  }
+
+  // Layer 2: Rigged Moving Anime Characters (Mas Bagas Left, Mas Danang Right)
+  const spkLow = (activeSpeaker || '').toLowerCase();
+  const bagasTalking = spkLow.includes('bagas');
+  const danangTalking = spkLow.includes('danang');
+  const walkIn = scene.walkIn !== false;
+  const charScale = scene.charScale || 0.90;
+
+  drawRiggedCharacter('bagas', bagasPose || 'idle', 325, 1935, charScale, t, sceneLocalT, walkIn, bagasAmp || 0, bagasTalking, 0.0);
+  drawRiggedCharacter('danang', danangPose || 'idle', 785, 1935, charScale, t, sceneLocalT, walkIn, danangAmp || 0, danangTalking, 1.9);
+
+  // Layer 3: Subtle Vignette + Minimalist Watermark / Location Pin / Subtitle Pill
+  drawSubtleVignette();
+  drawWatermarkAndLocation(account, locationTag || scene.location, sceneLocalT);
+  const activeAmp = danangTalking ? (danangAmp || 0) : (bagasAmp || 0);
+  drawMinimalistSubtitlePill(captionChunk, currentTimeMs, activeSpeaker, activeAmp);
+
+  // Gentle fade-in / fade-out
+  if (t < 0.22) {
+    ctx.fillStyle = `rgba(8, 10, 18, ${1 - t / 0.22})`;
+    ctx.fillRect(0, 0, W, H);
+  } else if (totalDuration - t < 0.35) {
+    ctx.fillStyle = `rgba(8, 10, 18, ${1 - (totalDuration - t) / 0.35})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+};
+</script>
+</body>
+</html>

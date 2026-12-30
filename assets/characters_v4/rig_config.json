@@ -1,0 +1,42 @@
+{
+  "bagas": {
+    "width": 699,
+    "height": 960,
+    "headBottomY": 255,
+    "mouthX": 371,
+    "mouthY": 200,
+    "mouthW": 42,
+    "mouthPatchW": 74,
+    "mouthPatchH": 20,
+    "eyeLX": 346,
+    "eyeLY": 139,
+    "eyeLW": 36,
+    "eyeRX": 405,
+    "eyeRY": 139,
+    "eyeRW": 30,
+    "eyeH": 22,
+    "skinHex": "#e7b288",
+    "lidHex": "#e3af87",
+    "lipOutline": "#1E1614"
+  },
+  "danang": {
+    "width": 589,
+    "height": 960,
+    "headBottomY": 255,
+    "mouthX": 309,
+    "mouthY": 206,
+    "mouthW": 44,
+    "mouthPatchW": 78,
+    "mouthPatchH": 20,
+    "eyeLX": 276,
+    "eyeLY": 141,
+    "eyeLW": 42,
+    "eyeRX": 345,
+    "eyeRY": 141,
+    "eyeRW": 40,
+    "eyeH": 24,
+    "skinHex": "#ebb38a",
+    "lidHex": "#ebb38a",
+    "lipOutline": "#1E1614"
+  }
+}
