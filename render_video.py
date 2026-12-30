@@ -202,6 +202,384 @@ def build_caption_chunks(words: list, max_words: int = 5, max_chars: int = 34):
     return chunks
 
 
+TURN_GAP_SEC = 0.22
+SCENE_GAP_SEC_V3 = 0.30
+OUTRO_PAD_SEC_V3 = 0.55
+
+
+def generate_evening_ambience(duration_sec: float, sr: int = SAMPLE_RATE) -> np.ndarray:
+    """
+    Generate very soft warm Javanese evening breeze + gentle distant cricket shimmer
+    so the conversational V3 audio feels grounded and alive (100% copyright-free).
+    """
+    n_samples = int(math.ceil(duration_sec * sr))
+    rng = np.random.default_rng(2027)
+    t = np.arange(n_samples, dtype=np.float32) / sr
+
+    # Soft warm breeze via heavily smoothed pink-ish noise
+    raw = rng.standard_normal(n_samples).astype(np.float32)
+    kernel = np.ones(180, dtype=np.float32) / 180.0
+    breeze = np.convolve(raw, kernel, mode="same")
+    breeze *= (0.65 + 0.35 * np.sin(2.0 * np.pi * 0.14 * t))
+    breeze /= (np.max(np.abs(breeze)) + 1e-6)
+
+    # Very subtle distant cricket chirp pulse (~4.1 kHz soft harmonic shimmer)
+    env_slow = np.clip(np.sin(2.0 * np.pi * 0.45 * t), 0.0, 1.0) ** 2
+    env_pulse = np.clip(np.sin(2.0 * np.pi * 14.0 * t), 0.0, 1.0)
+    crickets = np.sin(2.0 * np.pi * 4120.0 * t) * env_slow * env_pulse * 0.10
+
+    amb = breeze * 0.72 + crickets * 0.28
+    fade_in = min(n_samples, int(0.6 * sr))
+    fade_out = min(n_samples, int(1.0 * sr))
+    amb[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)
+    amb[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
+    return amb
+
+
+def align_punctuation_to_words(words: list, source_text: str) -> list:
+    """Attach natural Indonesian punctuation from source_text onto edge-tts WordBoundary tokens."""
+    tokens = source_text.split()
+    t_idx = 0
+    out = []
+    for w in words:
+        w_clean = w["text"].strip()
+        w_low = "".join(ch for ch in w_clean.lower() if ch.isalnum())
+        display = w_clean
+        for look in range(t_idx, min(len(tokens), t_idx + 4)):
+            tok = tokens[look]
+            tok_low = "".join(ch for ch in tok.lower() if ch.isalnum())
+            if tok_low == w_low and w_low:
+                # Preserve exact casing & trailing punctuation from script
+                display = tok
+                t_idx = look + 1
+                break
+        out.append({
+            "text": display,
+            "start_ms": w["start_ms"],
+            "end_ms": w["end_ms"],
+            "speaker": w.get("speaker", "Mas POV"),
+        })
+    return out
+
+
+def build_caption_chunks_v3(words: list, max_words: int = 6, max_chars: int = 38):
+    """Group sentence-case dialogue words into natural chunks breaking on speaker change or sentence end."""
+    chunks = []
+    cur = []
+    cur_len = 0
+    cur_speaker = None
+    for w in words:
+        wlen = len(w["text"])
+        spk = w.get("speaker", "Mas POV")
+        spk_changed = cur_speaker is not None and spk != cur_speaker
+        if cur and (spk_changed or len(cur) >= max_words or cur_len + 1 + wlen > max_chars):
+            chunks.append({
+                "start_ms": cur[0]["start_ms"],
+                "end_ms": cur[-1]["end_ms"],
+                "speaker": cur_speaker,
+                "words": cur,
+            })
+            cur = [w]
+            cur_len = wlen
+            cur_speaker = spk
+        else:
+            cur.append(w)
+            cur_len += (1 if cur_len > 0 else 0) + wlen
+            cur_speaker = spk
+        if w["text"].endswith((".", "?", "!")):
+            chunks.append({
+                "start_ms": cur[0]["start_ms"],
+                "end_ms": cur[-1]["end_ms"],
+                "speaker": cur_speaker,
+                "words": cur,
+            })
+            cur = []
+            cur_len = 0
+            cur_speaker = None
+    if cur:
+        chunks.append({
+            "start_ms": cur[0]["start_ms"],
+            "end_ms": cur[-1]["end_ms"],
+            "speaker": cur_speaker,
+            "words": cur,
+        })
+    return chunks
+
+
+def render_episode_v3_anime(ep: dict, ep_path: Path, rate_override: str = None):
+    base_dir = ep_path.parent.parent
+    out_dir = base_dir / "output"
+    preview_dir = out_dir / "previews"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    preview_dir.mkdir(parents=True, exist_ok=True)
+
+    ep_id = ep["episode_id"]
+    default_voice = ep.get("voice", "id-ID-ArdiNeural")
+    default_rate = rate_override if rate_override else ep.get("voice_rate", "+0%")
+    default_pitch = ep.get("voice_pitch", "+0Hz")
+    scenes = ep["scenes"]
+
+    print(f"[1/4] [V3 Anime] Synthesizing multi-speaker dialogue for {len(scenes)} scenes...")
+    tmpdir = Path(tempfile.mkdtemp(prefix="pov_jogja_v3_"))
+
+    scene_timings = []
+    all_words = []
+    vo_segments = []
+    speaker_timeline = []
+    cur_time_sec = 0.25
+    vo_segments.append(np.zeros(int(cur_time_sec * SAMPLE_RATE), dtype=np.float32))
+
+    async def run_all_dialogue_tts():
+        nonlocal cur_time_sec
+        for s_idx, sc in enumerate(scenes):
+            sc_start = cur_time_sec
+            turns = sc.get("dialogue")
+            if not turns:
+                turns = [{
+                    "speaker": "Mas POV",
+                    "voice": default_voice,
+                    "rate": default_rate,
+                    "pitch": default_pitch,
+                    "text": sc.get("narration", ""),
+                }]
+
+            sc_voice_dur = 0.0
+            for t_idx, turn in enumerate(turns):
+                spk = turn.get("speaker", "Mas POV")
+                t_voice = turn.get("voice", default_voice)
+                t_rate = rate_override if rate_override else turn.get("rate", default_rate)
+                t_pitch = turn.get("pitch", default_pitch)
+                t_text = turn["text"]
+
+                mp3_file = str(tmpdir / f"scene_{s_idx}_turn_{t_idx}.mp3")
+                raw_words = await synthesize_scene_tts(t_text, t_voice, t_rate, t_pitch, mp3_file)
+                pcm = decode_mp3_to_float(mp3_file, SAMPLE_RATE)
+                dur_sec = len(pcm) / SAMPLE_RATE
+
+                turn_start = cur_time_sec
+                for w in raw_words:
+                    w["speaker"] = spk
+                aligned_words = align_punctuation_to_words(raw_words, t_text)
+                for w in aligned_words:
+                    all_words.append({
+                        "text": w["text"],
+                        "start_ms": w["start_ms"] + turn_start * 1000.0,
+                        "end_ms": w["end_ms"] + turn_start * 1000.0,
+                        "speaker": spk,
+                    })
+
+                speaker_timeline.append((turn_start, turn_start + dur_sec + TURN_GAP_SEC, spk))
+                vo_segments.append(pcm)
+                cur_time_sec += dur_sec
+                sc_voice_dur += dur_sec
+
+                if t_idx < len(turns) - 1:
+                    vo_segments.append(np.zeros(int(TURN_GAP_SEC * SAMPLE_RATE), dtype=np.float32))
+                    cur_time_sec += TURN_GAP_SEC
+                    sc_voice_dur += TURN_GAP_SEC
+
+            gap = OUTRO_PAD_SEC_V3 if s_idx == len(scenes) - 1 else SCENE_GAP_SEC_V3
+            vo_segments.append(np.zeros(int(gap * SAMPLE_RATE), dtype=np.float32))
+            cur_time_sec += gap
+
+            scene_timings.append({
+                "index": s_idx,
+                "scene": sc,
+                "start_sec": sc_start,
+                "end_sec": cur_time_sec,
+                "voice_dur_sec": sc_voice_dur,
+                "duration_sec": cur_time_sec - sc_start,
+            })
+            print(f"  - Scene {s_idx+1} ({sc['id']} | {len(turns)} turn): {sc_voice_dur:.2f}s (total {cur_time_sec - sc_start:.2f}s)")
+
+    asyncio.run(run_all_dialogue_tts())
+
+    total_duration = cur_time_sec
+    total_frames = int(math.ceil(total_duration * FPS))
+    print(f"Total V3 video duration: {total_duration:.2f}s ({total_frames} frames @ {FPS}fps)")
+
+    vo_full = np.concatenate(vo_segments)
+    vo_peak = np.max(np.abs(vo_full)) + 1e-6
+    vo_full = vo_full / vo_peak * 0.92
+
+    samples_per_frame = SAMPLE_RATE / FPS
+    frame_amps = []
+    for fi in range(total_frames):
+        s0 = int(fi * samples_per_frame)
+        s1 = min(len(vo_full), int((fi + 1) * samples_per_frame))
+        if s0 < s1:
+            rms = float(np.sqrt(np.mean(vo_full[s0:s1] ** 2)))
+            amp = min(1.0, rms * 4.2)
+        else:
+            amp = 0.0
+        frame_amps.append(amp)
+
+    smoothed_amps = []
+    prev = 0.0
+    for a in frame_amps:
+        val = prev * 0.35 + a * 0.65
+        smoothed_amps.append(val)
+        prev = val
+
+    print("[2/4] [V3 Anime] Mixing crisp dialogue + subtle Lo-Fi mood + evening ambience...")
+    scene_starts = [st["start_sec"] for st in scene_timings]
+    bgm = generate_lofi_bgm(len(vo_full) / SAMPLE_RATE, scene_starts, SAMPLE_RATE)
+    amb = generate_evening_ambience(len(vo_full) / SAMPLE_RATE, SAMPLE_RATE)
+    min_len = min(len(vo_full), len(bgm), len(amb))
+    mixed = vo_full[:min_len] * 0.96 + bgm[:min_len] * 0.11 + amb[:min_len] * 0.018
+    master_wav = str(tmpdir / "master_audio_v3.wav")
+    write_wav(master_wav, mixed, SAMPLE_RATE)
+
+    caption_chunks = build_caption_chunks_v3(all_words, max_words=6, max_chars=38)
+
+    def get_caption_chunk(t_ms: float):
+        for ch in caption_chunks:
+            if ch["start_ms"] - 60 <= t_ms <= ch["end_ms"] + 220:
+                return ch
+        return None
+
+    def get_active_speaker(t_sec: float):
+        for s0, s1, spk in speaker_timeline:
+            if s0 <= t_sec < s1:
+                return spk
+        return "Mas POV"
+
+    def get_scene_at(t_sec: float):
+        for st in scene_timings:
+            if st["start_sec"] <= t_sec < st["end_sec"]:
+                return st
+        return scene_timings[-1]
+
+    # Encode all scene images as data URLs once before Playwright render loop
+    image_map = {}
+    for sc in scenes:
+        img_path = base_dir / sc["image"]
+        raw = img_path.read_bytes()
+        mime = "image/png" if img_path.suffix.lower() == ".png" else "image/jpeg"
+        image_map[sc["id"]] = f"data:{mime};base64,{base64.b64encode(raw).decode('ascii')}"
+
+    # Save preview PNG near ~45% into each scene (and one near 1.2s for location pin check on scene 1)
+    preview_frames = {}
+    for st in scene_timings:
+        sample_t = st["start_sec"] + (1.4 if st["index"] == 0 else min(st["duration_sec"] * 0.55, 2.2))
+        preview_frames[int(sample_t * FPS)] = st["index"] + 1
+
+    print(f"[3/4] [V3 Anime] Rendering {total_frames} frames (1080x1920 @ {FPS}fps) via animator_v3.html -> FFmpeg...")
+    out_mp4 = str(out_dir / f"{ep_id}.mp4")
+
+    ffmpeg_cmd = [
+        "ffmpeg", "-y", "-v", "warning",
+        "-thread_queue_size", "64",
+        "-f", "image2pipe",
+        "-vcodec", "mjpeg",
+        "-r", str(FPS),
+        "-i", "pipe:0",
+        "-i", master_wav,
+        "-c:v", "libx264",
+        "-preset", "fast",
+        "-crf", "19",
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac",
+        "-b:a", "192k",
+        "-ar", "44100",
+        "-shortest",
+        "-movflags", "+faststart",
+        out_mp4
+    ]
+    ff_proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
+
+    animator_url = (base_dir / "animator_v3.html").as_uri()
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            executable_path="/usr/bin/google-chrome",
+            args=["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"]
+        )
+        page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
+        page.goto(animator_url, wait_until="load")
+        loaded_count = page.evaluate("(map) => window.preloadImages(map)", image_map)
+        print(f"  Preloaded {loaded_count}/{len(image_map)} anime scene illustrations.")
+
+        for fi in range(total_frames):
+            t_sec = fi / FPS
+            t_ms = t_sec * 1000.0
+            st = get_scene_at(t_sec)
+            idx = st["index"]
+            prev_scene = scenes[idx - 1] if idx > 0 else None
+            local_t = max(0.0, t_sec - st["start_sec"])
+
+            state = {
+                "t": t_sec,
+                "totalDuration": total_duration,
+                "scene": st["scene"],
+                "prevScene": prev_scene,
+                "sceneLocalT": local_t,
+                "sceneDuration": st["duration_sec"],
+                "sceneIndex": idx,
+                "amp": smoothed_amps[fi],
+                "account": ep.get("account", "@pov_jogja_solo"),
+                "locationTag": st["scene"].get("location", ""),
+                "captionChunk": get_caption_chunk(t_ms),
+                "currentTimeMs": t_ms,
+                "activeSpeaker": get_active_speaker(t_sec),
+            }
+
+            data_url = page.evaluate(
+                """(st) => {
+                    window.renderFrame(st);
+                    return document.getElementById('stage').toDataURL('image/jpeg', 0.92);
+                }""",
+                state
+            )
+            jpg_bytes = base64.b64decode(data_url.split(",", 1)[1])
+            ff_proc.stdin.write(jpg_bytes)
+
+            if fi in preview_frames:
+                sc_num = preview_frames[fi]
+                png_url = page.evaluate("() => document.getElementById('stage').toDataURL('image/png')")
+                png_bytes = base64.b64decode(png_url.split(",", 1)[1])
+                (preview_dir / f"{ep_id}_scene{sc_num}.png").write_bytes(png_bytes)
+
+            if (fi + 1) % 200 == 0 or fi == total_frames - 1:
+                print(f"  [{ep_id}] Rendered {fi + 1}/{total_frames} frames ({(fi + 1) * 100 / total_frames:.1f}%)", flush=True)
+
+        browser.close()
+
+    ff_proc.stdin.close()
+    ret = ff_proc.wait()
+    if ret != 0:
+        raise RuntimeError(f"FFmpeg exited with code {ret}")
+
+    print(f"[4/4] Writing TikTok + YouTube Shorts caption guide for {ep_id}...", flush=True)
+    cap = ep["tiktok_caption"]
+    yt = ep.get("youtube_shorts", {})
+    sched = ep.get("schedule_wib", "19:00 WIB")
+    pin_comment = cap.get("pinned_comment", "")
+    caption_text = (
+        f"=== CAPTION TIKTOK SIAP COPY-PASTE ({ep_id}) ===\n"
+        f"Jadwal Upload Disarankan: {sched}\n"
+        f"Tag Lokasi: Yogyakarta / Jalan Jogja-Solo\n"
+        f"Catatan: Aktifkan label 'Konten yang dihasilkan AI' saat upload di TikTok/YouTube.\n\n"
+        f"{cap['hook_line']}\n\n"
+        f"{cap['body']}\n\n"
+        f"{cap['hashtags']}\n\n"
+        f"=== JUDUL YOUTUBE SHORTS (@POVJOGJASOLO) ===\n"
+        f"{yt.get('title', ep.get('title', ''))}\n\n"
+        f"=== DESKRIPSI YOUTUBE SHORTS ===\n"
+        f"{cap['hook_line']}\n\n"
+        f"{cap['body']}\n\n"
+        f"{cap['hashtags']} #shorts #POVJOGJASOLO\n"
+        f"Tags: {yt.get('tags', '')}\n\n"
+        f"=== KOMENTAR PERTAMA UNTUK DI-PIN ===\n"
+        f"{pin_comment}\n"
+    )
+    cap_file = out_dir / f"{ep_id}_caption_tiktok.txt"
+    cap_file.write_text(caption_text, encoding="utf-8")
+
+    size_mb = os.path.getsize(out_mp4) / (1024 * 1024)
+    print(f"DONE! V3 Anime Video ready: {out_mp4} ({size_mb:.2f} MB)")
+    print(f"Caption ready: {cap_file}")
+
+
 def render_episode(episode_json_path: str, rate_override: str = None):
     ep_path = Path(episode_json_path).resolve()
     base_dir = ep_path.parent.parent
@@ -212,6 +590,10 @@ def render_episode(episode_json_path: str, rate_override: str = None):
 
     with open(ep_path, "r", encoding="utf-8") as f:
         ep = json.load(f)
+
+    if ep.get("engine") == "v3_anime":
+        render_episode_v3_anime(ep, ep_path, rate_override=rate_override)
+        return
 
     ep_id = ep["episode_id"]
     voice = ep.get("voice", "id-ID-ArdiNeural")

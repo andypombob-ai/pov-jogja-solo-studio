@@ -1,0 +1,149 @@
+{
+  "engine": "v3_anime",
+  "episode_id": "ep30_anime_tahun_baru_jogja_vs_solo",
+  "episode_number": 30,
+  "date": "2026-12-30",
+  "schedule_wib": "Rabu, 30 Desember 2026 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "GAYA BARU ANIME V3",
+  "title": "Malam Tahun Baru 2027: Malioboro Jogja Tetap Buka, Slamet Riyadi Solo Justru Ditutup!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+1%",
+  "voice_pitch": "-5Hz",
+  "scenes": [
+    {
+      "id": "s1",
+      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene1.jpg",
+      "camera": "zoom_in",
+      "fx": "porch_night",
+      "location": "Teras Kos Kalasan, Sleman",
+      "dialogue": [
+        {
+          "speaker": "Dimas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+5%",
+          "pitch": "+7Hz",
+          "text": "Mas, besok malam Tahun Baru jadi motoran ke Malioboro nggak? Katanya Malioboro ditutup total ya?"
+        },
+        {
+          "speaker": "Mas POV",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+1%",
+          "pitch": "-5Hz",
+          "text": "Eits, jangan salah info dulu, Dim! Malam Tahun Baru ini aturan Jogja sama Solo ternyata kebalikannya lho."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene2.jpg",
+      "camera": "pan_right",
+      "fx": "malioboro_bokeh",
+      "location": "Jl. Malioboro, Yogyakarta",
+      "dialogue": [
+        {
+          "speaker": "Mas POV",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+1%",
+          "pitch": "-5Hz",
+          "text": "Polresta Yogyakarta resmi memastikan nggak ada Car Free Night di Malioboro. Mobil dan motor masih boleh lewat, dijaga 791 personel polisi dengan buka tutup kalau padat."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene3.jpg",
+      "camera": "tilt_up",
+      "fx": "solo_fireworks",
+      "location": "CFN Jl. Slamet Riyadi – Balai Kota Solo",
+      "dialogue": [
+        {
+          "speaker": "Dimas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+5%",
+          "pitch": "+7Hz",
+          "text": "Walah, kirain ditutup! Lha terus kalau di Solo gimana Mas?"
+        },
+        {
+          "speaker": "Mas POV",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+1%",
+          "pitch": "-5Hz",
+          "text": "Nah kalau Solo justru gelar Car Free Night! Jalan Slamet Riyadi dari Gendengan sampai Balai Kota ditutup total buat kendaraan. Ada 13 titik hiburan plus kembang api!"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene4.jpg",
+      "camera": "pan_left",
+      "fx": "golden_sunbeams",
+      "location": "Akses Tol Fungsional Jogja–Solo",
+      "dialogue": [
+        {
+          "speaker": "Dimas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+5%",
+          "pitch": "+7Hz",
+          "text": "Pantesan jalur Jogja Solo udah rame pol ya Mas dari kemarin!"
+        },
+        {
+          "speaker": "Mas POV",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+1%",
+          "pitch": "-5Hz",
+          "text": "Iya, tol fungsional Jogja Solo aja udah tembus 116 ribu kendaraan dan masih gratis sampai 5 Januari. Tapi waspada puncak arus balik tanggal 3 Januari nanti!"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene5.jpg",
+      "camera": "zoom_in",
+      "fx": "station_glow",
+      "location": "Stasiun Tugu – KRL Jogja–Solo",
+      "dialogue": [
+        {
+          "speaker": "Mas POV",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+1%",
+          "pitch": "-5Hz",
+          "text": "Makanya kalau mau bolak balik Jogja Solo pas malam Tahun Baru tanpa pusing cari parkir, paling santai naik KRL delapan ribu rupiah, jadwalnya juga lagi ditambah!"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "image": "assets/ep30_anime_tahun_baru_jogja_vs_solo/scene6.jpg",
+      "camera": "zoom_out",
+      "fx": "angkringan_steam",
+      "location": "Angkringan Jalur Jogja–Solo",
+      "dialogue": [
+        {
+          "speaker": "Dimas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+5%",
+          "pitch": "+7Hz",
+          "text": "Sip wis jelas! Kalau kalian malam Tahun Baru besok pilih nongkrong Malioboro Jogja atau jalan kaki di Slamet Riyadi Solo lur?"
+        },
+        {
+          "speaker": "Mas POV",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+1%",
+          "pitch": "-5Hz",
+          "text": "Tulis di komentar ya, dan ikuti terus cerita jalanan kita di POV Jogja Solo!"
+        }
+      ]
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Jangan salah info lur! Malam Tahun Baru 2027 ini aturan Malioboro Jogja sama Slamet Riyadi Solo ternyata kebalikannya! 🎆🛵",
+    "body": "Biar nggak salah jalan pas malam pergantian tahun 31 Desember 2026:\n\n📍 YOGYAKARTA (Malioboro):\n• Polresta Yogyakarta memastikan TIDAK ADA Car Free Night di Malioboro — mobil & motor tetap boleh lewat!\n• 791 personel disiagakan dengan skema buka-tutup situasional kalau padat.\n\n📍 SOLO (Jl. Slamet Riyadi):\n• Justru digelar Car Free Night! Ruas Simpang Gendengan sampai Balai Kota ditutup total untuk kendaraan.\n• Ada 13 titik hiburan & pesta kembang api di Balai Kota + Taman Balekambang!\n\n🛣️ Update jalur Jogja–Solo:\n• Tol fungsional Jogja–Solo sudah tembus 116.931 kendaraan & masih GRATIS s.d. 5 Januari 2027\n• Waspada puncak arus balik 3 Januari 2027\n• Paling santai tanpa pusing parkir: naik KRL Jogja–Solo (Rp 8.000), jadwalnya juga ditambah selama Nataru!\n\nMalam Tahun Baru besok kamu tim Malioboro Jogja atau CFN Slamet Riyadi Solo nih? 👇",
+    "hashtags": "#povjogjasolo #tahunbaru2027 #malioboro #slametriyadi #infojogja #infosolo #toljogjasolo #krljogjasolo #carfreenightsolo #fypjogja #fypsolo",
+    "pinned_comment": "Gimana lur sama tampilan visual anime baru Mas POV & Dimas ngobrol santai kayak gini? Lebih enak dilihat nggak? Sekalian absen malam Tahun Baru tim Jogja atau tim Solo! 🎆👇"
+  },
+  "youtube_shorts": {
+    "title": "Jangan Salah Info! Malioboro Jogja Buka, Slamet Riyadi Solo Ditutup Tahun Baru 2027 🎆 #shorts",
+    "tags": "malam tahun baru 2027 jogja, malioboro tidak car free night, car free night solo slamet riyadi, tol jogja solo gratis, krl jogja solo tahun baru, info jogja, info solo, pov jogja solo, shorts"
+  }
+}

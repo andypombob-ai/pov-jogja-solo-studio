@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>POV Jogja-Solo V3 Anime Cinema Renderer (1080x1920)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; overflow: hidden; width: 1080px; height: 1920px; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920;
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+
+const FONT_UI = '"Noto Sans", "DejaVu Sans", "Liberation Sans", sans-serif';
+const loadedImages = {};
+
+// Easing helpers
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+const easeInOutSine = t => -(Math.cos(Math.PI * clamp(t, 0, 1)) - 1) / 2;
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+function roundRectPath(c, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+
+// Preload all scene images from data URLs or file URIs
+window.preloadImages = async function(imageMap) {
+  const entries = Object.entries(imageMap || {});
+  await Promise.all(entries.map(([key, src]) => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      if (img.decode) {
+        img.decode().then(() => {
+          loadedImages[key] = img;
+          resolve(true);
+        }).catch(() => {
+          loadedImages[key] = img;
+          resolve(true);
+        });
+      } else {
+        loadedImages[key] = img;
+        resolve(true);
+      }
+    };
+    img.onerror = (err) => reject(new Error(`Failed to load image for ${key}: ${err}`));
+    img.src = src;
+  })));
+  return Object.keys(loadedImages).length;
+};
+
+// =========================================================================
+// 2.5D CAMERA TRANSFORM + HANDHELD BREATHING
+// =========================================================================
+
+function drawAnimeLayer(img, camType, progress, t, alpha = 1.0) {
+  if (!img) return;
+  const p = easeInOutSine(clamp(progress, 0, 1));
+
+  let scale = 1.06;
+  let tx = 0;
+  let ty = 0;
+
+  switch (camType) {
+    case 'zoom_in':
+      scale = lerp(1.04, 1.12, p);
+      ty = lerp(8, -14, p);
+      break;
+    case 'zoom_out':
+      scale = lerp(1.12, 1.04, p);
+      ty = lerp(-12, 8, p);
+      break;
+    case 'pan_right':
+      scale = 1.10;
+      tx = lerp(28, -28, p);
+      break;
+    case 'pan_left':
+      scale = 1.10;
+      tx = lerp(-28, 28, p);
+      break;
+    case 'tilt_up':
+      scale = 1.09;
+      ty = lerp(26, -22, p);
+      break;
+    default:
+      scale = lerp(1.04, 1.10, p);
+      break;
+  }
+
+  // Subtle organic handheld camera breathing so every frame feels filmed live
+  tx += Math.sin(t * 1.35) * 3.5;
+  ty += Math.cos(t * 0.95) * 2.5;
+
+  // Compute safe draw dimensions preserving aspect ratio
+  const imgRatio = img.width / Math.max(1, img.height);
+  const canvasRatio = W / H;
+  let drawW = W, drawH = H;
+  if (imgRatio > canvasRatio) {
+    drawH = H;
+    drawW = H * imgRatio;
+  } else {
+    drawW = W;
+    drawH = W / imgRatio;
+  }
+
+  // Clamp shift so edges never show black bars
+  const maxShiftX = Math.max(0, (drawW * scale - W) / 2 - 1);
+  const maxShiftY = Math.max(0, (drawH * scale - H) / 2 - 1);
+  tx = clamp(tx, -maxShiftX, maxShiftX);
+  ty = clamp(ty, -maxShiftY, maxShiftY);
+
+  ctx.save();
+  ctx.globalAlpha = clamp(alpha, 0, 1);
+  ctx.translate(W / 2 + tx, H / 2 + ty);
+  ctx.scale(scale, scale);
+  ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+  ctx.restore();
+}
+
+// =========================================================================
+// LIVE ATMOSPHERIC FX OVERLAYS
+// =========================================================================
+
+function drawSteamWisps(t, anchors, height = 120, alphaScale = 0.24) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  anchors.forEach(([ax, ay], i) => {
+    for (let s = 0; s < 3; s++) {
+      const cycle = ((t * 0.42 + i * 0.31 + s * 0.33) % 1);
+      const yOff = cycle * height;
+      const sway = Math.sin(t * 2.4 + s * 2.1 + i) * 14;
+      const a = Math.sin(cycle * Math.PI) * alphaScale;
+      ctx.strokeStyle = `rgba(255, 250, 240, ${a})`;
+      ctx.lineWidth = 4 + (1 - cycle) * 4;
+      ctx.beginPath();
+      ctx.moveTo(ax + (s - 1) * 12, ay - yOff * 0.15);
+      ctx.quadraticCurveTo(ax + sway, ay - yOff * 0.55, ax - sway * 0.7, ay - yOff);
+      ctx.stroke();
+    }
+  });
+  ctx.restore();
+}
+
+function drawFloatingMotes(t, count, rgb, yMin, yMax, alphaMax, speed = 16) {
+  ctx.save();
+  for (let i = 0; i < count; i++) {
+    const seed = i * 137.508;
+    const baseX = (seed * 7.3) % W;
+    const baseY = yMin + ((seed * 11.7) % Math.max(10, yMax - yMin));
+    const x = (baseX + Math.sin(t * 0.65 + i * 1.9) * 28 + W) % W;
+    const y = yMin + (((baseY - yMin - t * speed * (0.6 + (i % 3) * 0.25)) % (yMax - yMin) + (yMax - yMin)) % (yMax - yMin));
+    const pulse = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.8 + i * 2.3));
+    const r = 1.8 + (i % 4) * 1.3;
+    ctx.fillStyle = `rgba(${rgb}, ${pulse * alphaMax})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawBokehOrbs(t, count, colors, yMin, yMax) {
+  ctx.save();
+  for (let i = 0; i < count; i++) {
+    const seed = i * 91.7;
+    const x = ((seed * 13.1 + Math.sin(t * 0.45 + i) * 42 + t * (10 + (i % 3) * 6)) % (W + 120)) - 60;
+    const y = yMin + ((seed * 5.9 + Math.cos(t * 0.5 + i * 1.3) * 18) % Math.max(10, yMax - yMin));
+    const r = 16 + (i % 5) * 11;
+    const a = 0.05 + 0.08 * Math.abs(Math.sin(t * 1.4 + i * 1.7));
+    const rgb = colors[i % colors.length];
+    const g = ctx.createRadialGradient(x, y, r * 0.1, x, y, r);
+    g.addColorStop(0, `rgba(${rgb}, ${a * 1.5})`);
+    g.addColorStop(0.7, `rgba(${rgb}, ${a * 0.7})`);
+    g.addColorStop(1, `rgba(${rgb}, 0)`);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawFireworkBurst(cx, cy, cycle, colorRgb, sparkCount = 18) {
+  if (cycle < 0 || cycle > 1) return;
+  const expand = easeOutCubic(cycle);
+  const fade = 1 - Math.pow(cycle, 1.8);
+  ctx.save();
+  // Soft core halo
+  const halo = ctx.createRadialGradient(cx, cy, 4, cx, cy, 90 + expand * 70);
+  halo.addColorStop(0, `rgba(${colorRgb}, ${fade * 0.25})`);
+  halo.addColorStop(1, `rgba(${colorRgb}, 0)`);
+  ctx.fillStyle = halo;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 160, 0, Math.PI * 2);
+  ctx.fill();
+
+  for (let i = 0; i < sparkCount; i++) {
+    const ang = (i / sparkCount) * Math.PI * 2;
+    const dist = expand * (65 + (i % 3) * 28);
+    const sx = cx + Math.cos(ang) * dist;
+    const sy = cy + Math.sin(ang) * dist + cycle * cycle * 26;
+    const r = 2.0 + (1 - cycle) * 2.5;
+    ctx.fillStyle = `rgba(${colorRgb}, ${fade * 0.78})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawAtmosphereFX(fxType, t) {
+  ctx.save();
+  switch (fxType) {
+    case 'porch_night': {
+      // Warm pulsing overhead bulb glow
+      const pulse = 0.14 + 0.05 * Math.sin(t * 2.6);
+      const bulb = ctx.createRadialGradient(310, 180, 15, 310, 180, 420);
+      bulb.addColorStop(0, `rgba(255, 224, 130, ${pulse})`);
+      bulb.addColorStop(0.5, `rgba(255, 190, 90, ${pulse * 0.45})`);
+      bulb.addColorStop(1, 'rgba(255, 180, 70, 0)');
+      ctx.fillStyle = bulb;
+      ctx.fillRect(0, 0, W, 820);
+      // Soft rising tea steam wisps near cups
+      drawSteamWisps(t, [[445, 1410], [675, 1390]], 115, 0.22);
+      // Gentle warm night dust / firefly motes
+      drawFloatingMotes(t, 12, '255, 232, 165', 260, 1420, 0.36, 12);
+      break;
+    }
+    case 'malioboro_bokeh': {
+      // Warm golden/amber bokeh drifting across the streetlamps
+      drawBokehOrbs(t, 14, ['255, 210, 110', '255, 165, 70', '255, 240, 180'], 520, 1320);
+      // Subtle horizontal headlight gleam sweep near road level
+      const sweepX = ((t * 170) % (W + 600)) - 300;
+      const gleam = ctx.createLinearGradient(sweepX - 180, 1080, sweepX + 180, 1080);
+      gleam.addColorStop(0, 'rgba(255, 235, 165, 0)');
+      gleam.addColorStop(0.5, 'rgba(255, 235, 165, 0.08)');
+      gleam.addColorStop(1, 'rgba(255, 235, 165, 0)');
+      ctx.fillStyle = gleam;
+      ctx.fillRect(0, 920, W, 380);
+      drawFloatingMotes(t, 10, '255, 224, 150', 300, 1250, 0.25, 10);
+      break;
+    }
+    case 'solo_fireworks': {
+      // Soft animated firework bursts blooming gently in upper sky
+      drawFireworkBurst(260, 290, (t * 0.42 + 0.1) % 1.35, '255, 214, 102', 20);
+      drawFireworkBurst(770, 230, (t * 0.38 + 0.65) % 1.45, '255, 138, 128', 18);
+      drawFireworkBurst(540, 390, (t * 0.35 + 1.05) % 1.55, '125, 211, 252', 16);
+      drawBokehOrbs(t, 10, ['255, 220, 130', '255, 140, 160', '140, 220, 255'], 420, 1050);
+      break;
+    }
+    case 'golden_sunbeams': {
+      // Diagonal warm golden-hour sunbeam rays from upper-right
+      ctx.save();
+      ctx.translate(880, 120);
+      ctx.rotate(0.42);
+      for (let i = 0; i < 4; i++) {
+        const bx = -180 - i * 190;
+        const pulse = 0.035 + 0.025 * Math.sin(t * 1.1 + i * 1.6);
+        const ray = ctx.createLinearGradient(0, 0, 0, 1450);
+        ray.addColorStop(0, `rgba(255, 228, 150, ${pulse * 1.8})`);
+        ray.addColorStop(0.65, `rgba(255, 200, 110, ${pulse})`);
+        ray.addColorStop(1, 'rgba(255, 200, 110, 0)');
+        ctx.fillStyle = ray;
+        ctx.fillRect(bx, 0, 95 + (i % 2) * 35, 1450);
+      }
+      ctx.restore();
+      drawFloatingMotes(t, 16, '255, 238, 175', 220, 1450, 0.38, 14);
+      break;
+    }
+    case 'station_glow': {
+      // Soft warm platform lamp shimmer + cool cyan train glint
+      const p1 = 0.08 + 0.04 * Math.sin(t * 2.1);
+      const topGlow = ctx.createRadialGradient(540, 520, 30, 540, 520, 560);
+      topGlow.addColorStop(0, `rgba(255, 230, 160, ${p1})`);
+      topGlow.addColorStop(1, 'rgba(255, 230, 160, 0)');
+      ctx.fillStyle = topGlow;
+      ctx.fillRect(0, 120, W, 860);
+      drawFloatingMotes(t, 12, '186, 230, 253', 280, 1300, 0.28, 11);
+      drawBokehOrbs(t, 8, ['255, 230, 170', '165, 220, 255'], 480, 1100);
+      break;
+    }
+    case 'angkringan_steam': {
+      // Warm amber lantern glow + gentle steam from anglo & tea mugs + street bokeh
+      const pulse = 0.13 + 0.05 * Math.sin(t * 2.3);
+      const lamp = ctx.createRadialGradient(780, 520, 20, 780, 520, 480);
+      lamp.addColorStop(0, `rgba(255, 210, 110, ${pulse})`);
+      lamp.addColorStop(0.55, `rgba(255, 165, 65, ${pulse * 0.4})`);
+      lamp.addColorStop(1, 'rgba(255, 160, 60, 0)');
+      ctx.fillStyle = lamp;
+      ctx.fillRect(0, 160, W, 980);
+      drawSteamWisps(t, [[580, 760], [720, 760], [455, 1085], [535, 1085]], 120, 0.20);
+      drawBokehOrbs(t, 10, ['255, 205, 100', '255, 150, 70'], 560, 960);
+      drawFloatingMotes(t, 10, '255, 225, 145', 300, 1400, 0.28, 12);
+      break;
+    }
+    default:
+      drawFloatingMotes(t, 10, '255, 240, 200', 260, 1400, 0.24, 10);
+      break;
+  }
+  ctx.restore();
+}
+
+// =========================================================================
+// SUBTLE CINEMA VIGNETTE + WATERMARK + TEMPORARY LOCATION PIN
+// =========================================================================
+
+function drawSubtleVignette() {
+  // Light bottom gradient only — zero boxed overlays covering the art
+  const bot = ctx.createLinearGradient(0, 1250, 0, H);
+  bot.addColorStop(0, 'rgba(8, 10, 18, 0)');
+  bot.addColorStop(0.55, 'rgba(8, 10, 18, 0.26)');
+  bot.addColorStop(1, 'rgba(8, 10, 18, 0.48)');
+  ctx.fillStyle = bot;
+  ctx.fillRect(0, 1250, W, H - 1250);
+
+  // Ultra-subtle top edge gradient so watermark stays legible on bright skies
+  const top = ctx.createLinearGradient(0, 0, 0, 220);
+  top.addColorStop(0, 'rgba(8, 10, 18, 0.28)');
+  top.addColorStop(1, 'rgba(8, 10, 18, 0)');
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, W, 220);
+}
+
+function drawWatermarkAndLocation(account, locationTag, sceneLocalT) {
+  ctx.save();
+  // Subtle watermark (no banner box!)
+  ctx.font = `600 23px ${FONT_UI}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 2;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+  ctx.fillText(account || '@pov_jogja_solo', 54, 132);
+  ctx.shadowColor = 'transparent';
+
+  // Temporary Location Pin (appears 0.15s..3.0s only, then disappears cleanly!)
+  if (locationTag && sceneLocalT >= 0.15 && sceneLocalT <= 3.0) {
+    let alpha = 1.0;
+    if (sceneLocalT < 0.48) alpha = easeOutCubic((sceneLocalT - 0.15) / 0.33);
+    else if (sceneLocalT > 2.55) alpha = 1 - easeInOutSine((sceneLocalT - 2.55) / 0.45);
+    alpha = clamp(alpha, 0, 1);
+
+    ctx.globalAlpha = alpha;
+    ctx.font = `600 22px ${FONT_UI}`;
+    const label = `📍 ${locationTag}`;
+    const textW = ctx.measureText(label).width;
+    const pillW = Math.min(820, textW + 34);
+    const pillH = 44;
+    const px = 54;
+    const py = 162;
+
+    roundRectPath(ctx, px, py, pillW, pillH, 16);
+    ctx.fillStyle = 'rgba(15, 18, 28, 0.58)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    ctx.fillText(label, px + 17, py + pillH / 2 + 1, pillW - 34);
+  }
+  ctx.restore();
+}
+
+// =========================================================================
+// MINIMALIST DIALOGUE SUBTITLE PILL (LOWER-LEFT SAFE ZONE)
+// =========================================================================
+
+function wrapStyledWords(words, maxWidth) {
+  ctx.font = `700 35px ${FONT_UI}`;
+  const spaceW = ctx.measureText(' ').width;
+  const lines = [];
+  let curLine = [];
+  let curW = 0;
+
+  for (const w of words) {
+    const ww = ctx.measureText(w.text).width;
+    const addW = curLine.length === 0 ? ww : spaceW + ww;
+    if (curLine.length > 0 && curW + addW > maxWidth) {
+      lines.push({ words: curLine, width: curW });
+      curLine = [{ ...w, w: ww }];
+      curW = ww;
+    } else {
+      curLine.push({ ...w, w: ww });
+      curW += addW;
+    }
+  }
+  if (curLine.length > 0) {
+    lines.push({ words: curLine, width: curW });
+  }
+  return lines;
+}
+
+function drawMinimalistSubtitlePill(captionChunk, currentTimeMs, activeSpeaker, amp) {
+  if (!captionChunk || !captionChunk.words || captionChunk.words.length === 0) return;
+
+  const speaker = captionChunk.speaker || activeSpeaker || 'Mas POV';
+  const isDimas = speaker.toLowerCase().includes('dimas');
+  const speakerColor = isDimas ? '#7DD3FC' : '#FF9248';
+
+  const padX = 22;
+  const padTop = 14;
+  const padBottom = 16;
+  const maxBoxW = 810;
+  const innerMaxW = maxBoxW - padX * 2;
+  const lineH = 46;
+  const headerH = 30;
+
+  const lines = wrapStyledWords(captionChunk.words, innerMaxW);
+  const maxLineW = lines.reduce((m, l) => Math.max(m, l.width), 0);
+
+  ctx.save();
+  ctx.font = `700 21px ${FONT_UI}`;
+  const speakerW = ctx.measureText(speaker).width + 26;
+  const boxW = clamp(Math.max(maxLineW, speakerW) + padX * 2, 220, maxBoxW);
+  const boxH = padTop + headerH + lines.length * lineH + padBottom;
+
+  const bx = 54;
+  const by = 1480 - boxH; // Bottom anchors cleanly at y=1480, left of TikTok/Shorts icons
+
+  // Subtle dark frosted pill
+  roundRectPath(ctx, bx, by, boxW, boxH, 20);
+  ctx.fillStyle = 'rgba(14, 17, 26, 0.68)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Small inline speaker badge + audio-reactive speaking dot
+  const dotR = 5.5 + clamp(amp || 0, 0, 1) * 3.0;
+  const dotX = bx + padX + 7;
+  const dotY = by + padTop + 12;
+  ctx.fillStyle = speakerColor;
+  ctx.beginPath();
+  ctx.arc(dotX, dotY, dotR, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.font = `700 21px ${FONT_UI}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = speakerColor;
+  ctx.fillText(speaker, bx + padX + 22, dotY + 1);
+
+  // Natural sentence-case dialogue words
+  ctx.font = `700 35px ${FONT_UI}`;
+  const spaceW = ctx.measureText(' ').width;
+  lines.forEach((line, li) => {
+    let lx = bx + padX;
+    const ly = by + padTop + headerH + li * lineH + lineH * 0.56;
+    line.words.forEach((w) => {
+      const isActive = currentTimeMs >= w.start_ms - 40 && currentTimeMs <= w.end_ms + 90;
+      ctx.fillStyle = isActive ? '#FDE68A' : '#FFFFFF';
+      ctx.fillText(w.text, lx, ly);
+      lx += w.w + spaceW;
+    });
+  });
+
+  ctx.restore();
+}
+
+// =========================================================================
+// MAIN FRAME RENDER ENTRYPOINT (CALLED BY render_video.py)
+// =========================================================================
+
+window.renderFrame = function(state) {
+  const {
+    t,
+    totalDuration,
+    scene,
+    prevScene,
+    sceneLocalT,
+    sceneDuration,
+    sceneIndex,
+    amp,
+    account,
+    locationTag,
+    captionChunk,
+    currentTimeMs,
+    activeSpeaker,
+  } = state;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#0A0C14';
+  ctx.fillRect(0, 0, W, H);
+
+  const curProgress = sceneLocalT / Math.max(0.1, sceneDuration || 6.0);
+  const curImg = loadedImages[scene.id];
+  const fadeDur = 0.32;
+
+  if (sceneLocalT < fadeDur && sceneIndex > 0 && prevScene && loadedImages[prevScene.id]) {
+    const prevImg = loadedImages[prevScene.id];
+    drawAnimeLayer(prevImg, prevScene.camera || 'zoom_in', 1.0, t, 1.0);
+    drawAnimeLayer(curImg, scene.camera || 'zoom_in', curProgress, t, easeInOutSine(sceneLocalT / fadeDur));
+  } else {
+    drawAnimeLayer(curImg, scene.camera || 'zoom_in', curProgress, t, 1.0);
+  }
+
+  // Live atmospheric FX matching scene mood
+  drawAtmosphereFX(scene.fx, t);
+
+  // Subtle bottom vignette + watermark + temporary location pin
+  drawSubtleVignette();
+  drawWatermarkAndLocation(account, locationTag || scene.location, sceneLocalT);
+
+  // Minimalist lower-left frosted dialogue subtitle pill
+  drawMinimalistSubtitlePill(captionChunk, currentTimeMs, activeSpeaker, amp);
+
+  // Gentle fade-in at video start & fade-out at end
+  if (t < 0.25) {
+    ctx.fillStyle = `rgba(8, 10, 18, ${1 - t / 0.25})`;
+    ctx.fillRect(0, 0, W, H);
+  } else if (totalDuration - t < 0.38) {
+    ctx.fillStyle = `rgba(8, 10, 18, ${1 - (totalDuration - t) / 0.38})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+};
+</script>
+</body>
+</html>

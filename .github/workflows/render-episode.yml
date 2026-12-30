@@ -38,6 +38,7 @@ on:
           - episodes/ep27_krl_tambah_4_perjalanan_puncak_27_des.json
           - episodes/ep28_diskon_tol_30_persen_28_des_arus_balik.json
           - episodes/ep29_waspada_hujan_wisata_prambanan_klaten_solo.json
+          - episodes/ep30_anime_tahun_baru_jogja_vs_solo.json
       voice_rate:
         description: 'Kecepatan suara narator (+0% = normal santai, -5% = lebih pelan)'
         required: false
