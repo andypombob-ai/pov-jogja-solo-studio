@@ -1,0 +1,150 @@
+{
+  "engine": "v5_colab_clips",
+  "episode_id": "ep32_puncak_tahun_baru_25_kembang_api_arus_balik",
+  "episode_number": 32,
+  "date": "2026-12-31",
+  "schedule_wib": "Kamis, 31 Desember 2026 — 12:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "CINEMATIC V5",
+  "title": "25 Titik Kembang Api Jogja, Tol Jogja–Solo Naik 76% & Waspada Arus Balik 3 Januari!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+3%",
+  "voice_pitch": "-4Hz",
+  "colab_job_dir": "ep32",
+  "scenes": [
+    {
+      "id": "s1",
+      "clip_file": "scene_01.mp4",
+      "keyframe": "scene_01.jpg",
+      "location": "Tugu Pal Putih, Yogyakarta",
+      "wan_prompt": "Two young Indonesian men standing near Tugu Yogyakarta monument at golden sunset, left man with glasses talking and gesturing naturally with his hand, right man smiling and nodding, motorcycles and cars driving smoothly around the monument in background, warm sunlight rays, natural hair and clothing motion, cinematic anime film, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Gas, malam ini pergantian tahun nih! Di Jogja ada kembang api di mana aja?"
+        },
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Banyak banget, Nang! Polda DIY udah petakan 25 titik pesta kembang api malam ini!"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "clip_file": "scene_02.mp4",
+      "keyframe": "scene_02.jpg",
+      "location": "25 Titik Kembang Api DIY",
+      "wan_prompt": "Young Indonesian man with glasses and orange-navy jacket standing on stone terrace at night, smiling and pointing upward toward bright colorful fireworks bursting and sparkling continuously in the night sky over Prambanan temple silhouette, gentle breeze moving leaves, smooth cinematic anime film motion, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Mulai jam dua belas malam selama lima sampai lima belas menit, dijaga lebih dari dua ribu personel polisi biar tetap aman dan tertib."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "clip_file": "scene_03.mp4",
+      "keyframe": "scene_03.jpg",
+      "location": "Tol Jogja–Solo (+76,31%)",
+      "wan_prompt": "Young Indonesian man in navy denim shirt standing on pedestrian overpass at dusk looking amazed and speaking with hand gesture, continuous stream of cars with glowing headlights and red taillights driving smoothly along highway below, twilight clouds drifting slowly, cinematic anime film, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Pantesan jalur Jogja Solo padat banget ya, Tol Purwomartani aja rame terus!"
+        },
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Iya, Tol Solo Jogja catat lonjakan tertinggi tembus 76 persen! Gerbang Tol Purwomartani udah dilewati 88 ribu kendaraan."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "clip_file": "scene_04.mp4",
+      "keyframe": "scene_04.jpg",
+      "location": "Puncak Arus Balik 3 Jan 2027",
+      "wan_prompt": "Two young Indonesian men standing at a bright highway rest area in morning sunlight, left man holding coffee cup and glancing at his wristwatch while speaking, right man nodding attentively, clouds drifting slowly in blue sky, subtle breeze, cinematic anime film, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Catat juga ya: puncak arus balik diprediksi hari Minggu tiga Januari, soalnya Senin udah mulai masuk kerja lagi."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "clip_file": "scene_05.mp4",
+      "keyframe": "scene_05.jpg",
+      "location": "Zero ODOL 1 Januari 2027",
+      "wan_prompt": "Young Indonesian man with glasses and orange-navy jacket standing beside bright arterial highway speaking calmly and gesturing toward neat trucks and cars driving smoothly in their lanes, fluffy clouds drifting in blue sky, rice fields swaying gently in breeze, cinematic anime film, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Terus mulai satu Januari besok ada aturan baru di jalan juga ya?"
+        },
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Betul, Zero ODOL mulai serentak satu Januari 2027 biar jalan makin aman dan nggak cepat rusak!"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "clip_file": "scene_06.mp4",
+      "keyframe": "scene_06.jpg",
+      "location": "Warung Jalur Klaten–Jogja",
+      "wan_prompt": "Two young Indonesian men standing side by side outside a warm cozy roadside warung at night, both smiling warmly and waving gently at the camera, warm lanterns glowing, steam rising from hot kitchen behind them, starry sky, cinematic anime film closing shot, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Selamat Tahun Baru 2027 lur! Kalian malam ini tahun baruan di mana nih?"
+        },
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Tulis di komentar, hati-hati di jalan, dan follow POV Jogja Solo!"
+        }
+      ]
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Malam Tahun Baru 2027 di Jogja–Solo! Ada 25 titik kembang api, Tol naik 76%, & catat puncak arus balik! 🎆🚗",
+    "body": "Update resmi menyambut Malam Tahun Baru 2027 jalur Jogja–Solo:\n\n🎆 MALAM TAHUN BARU (31 Des 2026):\n• Polda DIY petakan 25 titik pesta kembang api mulai pukul 24.00 WIB (durasi 5–15 menit) dengan pengamanan 2.063 personel!\n• Malioboro tetap dibuka untuk kendaraan (buka-tutup situasional), Solo Jl. Slamet Riyadi gelar Car Free Night.\n\n🛣️ TOL JOGJA–SOLO & ARUS BALIK:\n• Tol Solo–Yogyakarta catat lonjakan lalu lintas tertinggi (+76,31%), GT Purwomartani sudah tembus 88.192 kendaraan!\n• Waspada puncak arus balik libur Tahun Baru: Minggu, 3 Januari 2027.\n• Mulai 1 Januari 2027, aturan Zero ODOL juga mulai diterapkan serentak.\n\nSelamat Tahun Baru 2027 lur! Malam ini kamu tahun baruan di titik mana nih? 👇",
+    "hashtags": "#povjogjasolo #tahunbaru2027 #kembangapijogja #toljogjasolo #gtpurwomartani #arusbalik2027 #zeroodol #infojogja #infosolo #fypjogja",
+    "pinned_comment": "Selamat Tahun Baru 2027 lur! Malam ini nonton kembang api di Jogja, Solo, atau santai di rumah aja nih? Absen di bawah! 🎆👇"
+  },
+  "youtube_shorts": {
+    "title": "25 Titik Kembang Api Jogja, Tol Naik 76% & Puncak Arus Balik 3 Jan 2027! 🎆🚗 #shorts",
+    "tags": "malam tahun baru 2027 jogja, kembang api jogja 2027, tol jogja solo naik 76 persen, gt purwomartani, puncak arus balik 3 januari 2027, zero odol 2027, pov jogja solo, shorts"
+  }
+}
