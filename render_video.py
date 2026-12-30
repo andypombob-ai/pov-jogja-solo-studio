@@ -908,21 +908,24 @@ def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = 
     ep_id = ep["episode_id"]
     job_dir_name = ep.get("colab_job_dir", ep_id)
     clips_dir = base_dir / "assets" / "colab_clips" / job_dir_name
+    keyframes_dir = base_dir / "assets" / f"{job_dir_name}_keyframes"
     scenes = ep["scenes"]
 
-    # Verify all Colab clips exist
-    missing = [sc["clip_file"] for sc in scenes if not (clips_dir / sc["clip_file"]).exists()]
-    if missing:
-        raise FileNotFoundError(
-            f"Colab clips belum ada di {clips_dir}: {missing}. "
-            f"Jalankan notebook Colab lalu download dari Drive Tiktok/colab_jobs/{job_dir_name}/clips/"
-        )
+    use_colab_clips = all((clips_dir / sc["clip_file"]).exists() for sc in scenes)
+    if not use_colab_clips:
+        missing_kf = [sc.get("keyframe", "") for sc in scenes if not (keyframes_dir / sc.get("keyframe", "")).exists()]
+        if missing_kf:
+            raise FileNotFoundError(
+                f"Colab clips belum ada di {clips_dir} dan keyframe tidak lengkap di {keyframes_dir}: {missing_kf}"
+            )
+        print(f"[INFO] Colab clips belum ada — menggunakan mode V5 Cinematic Semi-Realistic Anime dari {keyframes_dir}")
 
     default_voice = ep.get("voice", "id-ID-ArdiNeural")
     default_rate = rate_override if rate_override else ep.get("voice_rate", "+3%")
     default_pitch = ep.get("voice_pitch", "-4Hz")
 
-    print(f"[1/4] [V5 Colab AI Video] Synthesizing multi-speaker dialogue for {len(scenes)} scenes...")
+    mode_label = "V5 Colab AI Video" if use_colab_clips else "V5 Cinematic Semi-Realistic Anime"
+    print(f"[1/4] [{mode_label}] Synthesizing multi-speaker dialogue for {len(scenes)} scenes...")
     tmpdir = Path(tempfile.mkdtemp(prefix="pov_jogja_v5_"))
 
     scene_timings = []
@@ -988,6 +991,18 @@ def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = 
     total_duration = len(vo_full) / SAMPLE_RATE
     total_frames = int(math.ceil(total_duration * FPS))
 
+    # Compute per-frame RMS amplitude for audio-reactive UI
+    samples_per_frame = SAMPLE_RATE / FPS
+    frame_amps = []
+    prev_amp = 0.0
+    for fi in range(total_frames):
+        s0 = int(fi * samples_per_frame)
+        s1 = min(len(vo_full), int((fi + 1) * samples_per_frame))
+        rms = float(np.sqrt(np.mean(vo_full[s0:s1] ** 2))) if s0 < s1 else 0.0
+        amp = min(1.0, rms * 4.2)
+        prev_amp = prev_amp * 0.35 + amp * 0.65
+        frame_amps.append(prev_amp)
+
     print("[2/4] Generating Lo-Fi Roadtrip BGM & mixing master audio...")
     scene_starts = [st["start_sec"] for st in scene_timings]
     bgm = generate_lofi_bgm(total_duration, scene_starts, SAMPLE_RATE)
@@ -1004,30 +1019,52 @@ def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = 
                 return ch
         return None
 
-    # Load all scene video frames into ping-pong buffers (1080x1920 BGR)
     scene_frames = []
-    for st in scene_timings:
-        clip_path = str(clips_dir / st["scene"]["clip_file"])
-        cap = cv2.VideoCapture(clip_path)
-        frames = []
-        while True:
-            ok, frm = cap.read()
-            if not ok:
-                break
-            frm = cv2.resize(frm, (WIDTH, HEIGHT), interpolation=cv2.INTER_LANCZOS4)
-            frames.append(frm)
-        cap.release()
-        if not frames:
-            raise RuntimeError(f"Empty video clip: {clip_path}")
-        # Create smooth ping-pong loop so longer scenes have zero jump cuts
-        ping_pong = frames + frames[-2:0:-1] if len(frames) > 2 else frames
-        scene_frames.append(ping_pong)
+    keyframe_imgs = []
+    if use_colab_clips:
+        for st in scene_timings:
+            clip_path = str(clips_dir / st["scene"]["clip_file"])
+            cap = cv2.VideoCapture(clip_path)
+            frames = []
+            while True:
+                ok, frm = cap.read()
+                if not ok:
+                    break
+                frm = cv2.resize(frm, (WIDTH, HEIGHT), interpolation=cv2.INTER_LANCZOS4)
+                frames.append(frm)
+            cap.release()
+            if not frames:
+                raise RuntimeError(f"Empty video clip: {clip_path}")
+            ping_pong = frames + frames[-2:0:-1] if len(frames) > 2 else frames
+            scene_frames.append(ping_pong)
+    else:
+        for st in scene_timings:
+            kf_path = str(keyframes_dir / st["scene"]["keyframe"])
+            kf = cv2.imread(kf_path)
+            if kf is None:
+                raise RuntimeError(f"Failed to load keyframe: {kf_path}")
+            # Pre-scale slightly larger (1220x2168) for ultra-smooth Ken Burns subpixel pan/zoom
+            kf_large = cv2.resize(kf, (1220, 2168), interpolation=cv2.INTER_LANCZOS4)
+            keyframe_imgs.append(kf_large)
 
-    # Fonts for HUD
+    # Pre-seed atmospheric particles per scene
+    rng = np.random.default_rng(20261230)
+    particles = [
+        {
+            "x": rng.uniform(0.05, 0.95),
+            "y": rng.uniform(0.08, 0.85),
+            "r": rng.uniform(2.5, 6.5),
+            "vx": rng.uniform(-0.015, 0.015),
+            "vy": rng.uniform(-0.04, -0.01),
+            "phase": rng.uniform(0, 6.28),
+        }
+        for _ in range(28)
+    ]
+
     try:
         font_bold = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 40)
         font_sub = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
-        font_wm = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
+        font_wm = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 23)
     except Exception:
         font_bold = ImageFont.load_default()
         font_sub = font_bold
@@ -1061,52 +1098,111 @@ def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = 
                 return st
         return scene_timings[-1]
 
+    def render_ken_burns(idx: int, local_t: float, dur: float) -> np.ndarray:
+        src = keyframe_imgs[idx]
+        sh, sw = src.shape[:2]
+        prog = min(1.0, max(0.0, local_t / max(1.0, dur)))
+        # Smooth ease-in-out
+        ease = 0.5 - 0.5 * math.cos(math.pi * prog)
+        if idx % 2 == 0:
+            zoom = 1.0 + 0.085 * ease
+            dx = 0.5 + 0.025 * math.sin(local_t * 0.7)
+            dy = 0.48 - 0.02 * ease
+        else:
+            zoom = 1.085 - 0.075 * ease
+            dx = 0.5 - 0.025 * math.sin(local_t * 0.65)
+            dy = 0.46 + 0.025 * ease
+        crop_w = int(WIDTH / zoom * (sw / WIDTH))
+        crop_h = int(HEIGHT / zoom * (sh / HEIGHT))
+        # Clamp inside 1220x2168
+        crop_w = min(sw, max(WIDTH, int(sw / zoom)))
+        crop_h = min(sh, max(HEIGHT, int(sh / zoom)))
+        x0 = int(max(0, min(sw - crop_w, (sw - crop_w) * dx)))
+        y0 = int(max(0, min(sh - crop_h, (sh - crop_h) * dy)))
+        crop = src[y0:y0 + crop_h, x0:x0 + crop_w]
+        return cv2.resize(crop, (WIDTH, HEIGHT), interpolation=cv2.INTER_LINEAR)
+
     account = ep.get("account", "@pov_jogja_solo")
-    badge = ep.get("badge", "AI VIDEO V5")
+    badge = ep.get("badge", "CINEMATIC V5") if not use_colab_clips else ep.get("badge", "AI VIDEO V5")
 
     for fi in range(total_frames):
         t_sec = fi / FPS
         t_ms = t_sec * 1000.0
         st = get_scene_at(t_sec)
+        s_idx = st["index"]
         local_t = max(0.0, t_sec - st["start_sec"])
-        buf = scene_frames[st["index"]]
-        frame_idx = int(local_t * FPS) % len(buf)
-        bgr = buf[frame_idx]
+        scene_dur = max(0.5, st["end_sec"] - st["start_sec"])
 
-        # Convert to PIL RGBA for crisp semi-transparent HUD & karaoke pill
+        if use_colab_clips:
+            buf = scene_frames[s_idx]
+            frame_idx = int(local_t * FPS) % len(buf)
+            bgr = buf[frame_idx]
+        else:
+            bgr = render_ken_burns(s_idx, local_t, scene_dur)
+            # Smooth 0.32s cross-dissolve from previous scene
+            if s_idx > 0 and local_t < 0.32:
+                prev_st = scene_timings[s_idx - 1]
+                prev_bgr = render_ken_burns(s_idx - 1, prev_st["end_sec"] - prev_st["start_sec"], prev_st["end_sec"] - prev_st["start_sec"])
+                alpha = local_t / 0.32
+                bgr = cv2.addWeighted(bgr, alpha, prev_bgr, 1.0 - alpha, 0.0)
+
         rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
         img = Image.fromarray(rgb).convert("RGBA")
         overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
 
+        # Subtle living atmospheric motes / sparks
+        loc_lower = st["scene"].get("location", "").lower()
+        is_fireworks = "solo" in loc_lower or "cfn" in loc_lower
+        for pt in particles:
+            px_f = ((pt["x"] + pt["vx"] * t_sec) % 1.0) * WIDTH
+            py_f = ((pt["y"] + pt["vy"] * t_sec) % 0.88) * HEIGHT
+            twinkle = 0.45 + 0.55 * math.sin(t_sec * 3.5 + pt["phase"])
+            rad = pt["r"] * (1.2 if is_fireworks else 0.9)
+            if is_fireworks:
+                col_pt = (255, int(190 + 60 * twinkle), 90, int(150 * twinkle))
+            elif "malam" in loc_lower or "malioboro" in loc_lower or "angkringan" in loc_lower:
+                col_pt = (255, 225, 150, int(110 * twinkle))
+            else:
+                col_pt = (255, 245, 210, int(90 * twinkle))
+            draw.ellipse([px_f - rad, py_f - rad, px_f + rad, py_f + rad], fill=col_pt)
+
         # Top location pill
         loc = st["scene"].get("location", "")
         if loc:
-            loc_txt = f"📍 {loc}"
-            bbox = draw.textbbox((0, 0), loc_txt, font=font_sub)
+            bbox = draw.textbbox((0, 0), loc, font=font_sub)
             tw = bbox[2] - bbox[0]
-            px = (WIDTH - tw - 48) // 2
-            draw.rounded_rectangle([px, 92, px + tw + 48, 148], radius=26, fill=(15, 23, 42, 185), outline=(251, 146, 60, 210), width=2)
-            draw.text((px + 24, 105), loc_txt, font=font_sub, fill=(255, 255, 255, 245))
+            px = (WIDTH - tw - 74) // 2
+            draw.rounded_rectangle([px, 92, px + tw + 74, 148], radius=26, fill=(15, 23, 42, 185), outline=(251, 146, 60, 210), width=2)
+            draw.ellipse([px + 20, 110, px + 38, 128], fill=(251, 146, 60, 255))
+            draw.ellipse([px + 25, 115, px + 33, 123], fill=(255, 255, 255, 255))
+            draw.text((px + 48, 105), loc, font=font_sub, fill=(255, 255, 255, 245))
 
         # Top-left watermark + badge
-        draw.rounded_rectangle([36, 34, 330, 78], radius=18, fill=(15, 23, 42, 170))
-        draw.text((52, 43), f"{account} • {badge}", font=font_wm, fill=(253, 186, 116, 245))
+        wm_txt = f"{account} • {badge}"
+        wb_m = draw.textbbox((0, 0), wm_txt, font=font_wm)
+        draw.rounded_rectangle([36, 34, 68 + (wb_m[2] - wb_m[0]), 78], radius=18, fill=(15, 23, 42, 170))
+        draw.text((52, 43), wm_txt, font=font_wm, fill=(253, 186, 116, 245))
 
-        # Bottom karaoke subtitle pill
+        # Bottom karaoke subtitle pill + audio-reactive speaker badge
         chunk = get_caption_chunk(t_ms)
         if chunk:
             words = chunk["words"]
             spk = chunk.get("speaker") or words[0].get("speaker", "Mas Bagas")
             spk_color = (251, 146, 60, 255) if "Bagas" in spk else (56, 189, 248, 255)
-            # Speaker tag
+            amp = frame_amps[fi]
             sb = draw.textbbox((0, 0), spk, font=font_sub)
             sw = sb[2] - sb[0]
-            sx = (WIDTH - sw - 36) // 2
-            draw.rounded_rectangle([sx, 1475, sx + sw + 36, 1518], radius=16, fill=(15, 23, 42, 220), outline=spk_color, width=2)
-            draw.text((sx + 18, 1482), spk, font=font_sub, fill=spk_color)
+            sx = (WIDTH - sw - 76) // 2
+            draw.rounded_rectangle([sx, 1472, sx + sw + 76, 1518], radius=16, fill=(15, 23, 42, 225), outline=spk_color, width=2)
+            # 3 mini audio-reactive equalizer bars on left of speaker name
+            for bi in range(3):
+                bh = int(6 + (14 * amp * (0.6 + 0.4 * math.sin(t_sec * 18 + bi * 1.7))))
+                bx_bar = sx + 16 + bi * 8
+                by_mid = 1495
+                draw.rounded_rectangle([bx_bar, by_mid - bh // 2, bx_bar + 5, by_mid + bh // 2], radius=2, fill=spk_color)
+            draw.text((sx + 46, 1481), spk, font=font_sub, fill=spk_color)
 
-            # Words line
             full_line = " ".join(w["text"] for w in words)
             lb = draw.textbbox((0, 0), full_line, font=font_bold)
             lw = lb[2] - lb[0]
