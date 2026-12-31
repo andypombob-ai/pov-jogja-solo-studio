@@ -1151,9 +1151,55 @@ def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = 
         overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
 
-        # Subtle living atmospheric motes / sparks
+        # Scene-aware living atmospheric effects (sunbeams, light streaks, steam, fireworks)
         loc_lower = st["scene"].get("location", "").lower()
-        is_fireworks = "solo" in loc_lower or "cfn" in loc_lower
+        is_fireworks = "solo" in loc_lower or "cfn" in loc_lower or "kembang api" in loc_lower
+        is_road = "tol" in loc_lower or "malioboro" in loc_lower or "jalan" in loc_lower or "odol" in loc_lower or "simpang" in loc_lower or "tugu" in loc_lower
+        is_warm_food = "angkringan" in loc_lower or "warung" in loc_lower or "kuliner" in loc_lower or "soto" in loc_lower
+        is_day_sun = not ("malam" in loc_lower or "cfn" in loc_lower or is_warm_food or is_fireworks)
+
+        if is_day_sun:
+            # Gentle drifting volumetric sunbeams
+            beam_shift = 45.0 * math.sin(t_sec * 0.45)
+            for bi in range(3):
+                bx = 160 + bi * 290 + beam_shift
+                alpha_b = int(18 + 10 * math.sin(t_sec * 0.9 + bi))
+                draw.polygon([(bx, 0), (bx + 150, 0), (bx + 540, 1280), (bx + 360, 1280)], fill=(255, 244, 200, alpha_b))
+
+        if is_road:
+            # Subtle passing headlight/taillight bokeh streaks near lower-mid road area
+            for li in range(5):
+                prog_l = ((t_sec * (0.28 + li * 0.05) + li * 0.21) % 1.0)
+                lx = int(prog_l * (WIDTH + 220) - 110) if li % 2 == 0 else int((1.0 - prog_l) * (WIDTH + 220) - 110)
+                ly = 1020 + (li % 3) * 85
+                lcol = (255, 235, 175, 75) if li % 2 == 0 else (255, 95, 95, 70)
+                draw.rounded_rectangle([lx, ly, lx + 88, ly + 8], radius=4, fill=lcol)
+
+        if is_warm_food:
+            # Soft rising steam wisps
+            for si in range(6):
+                sp = ((t_sec * 0.35 + si * 0.17) % 1.0)
+                sx_w = 430 + si * 48 + 18 * math.sin(t_sec * 2.1 + si)
+                sy_w = 1080 - sp * 260
+                sa = int(75 * math.sin(math.pi * sp))
+                sr = 18 + sp * 16
+                draw.ellipse([sx_w - sr, sy_w - sr, sx_w + sr, sy_w + sr], fill=(255, 248, 235, sa))
+
+        if is_fireworks:
+            # Animated bursting firework sparks in upper sky
+            for fi_b in range(3):
+                cycle = (t_sec * 0.65 + fi_b * 0.33) % 1.0
+                cx_f = 230 + fi_b * 300
+                cy_f = 290 + (fi_b % 2) * 120
+                alpha_f = int(170 * max(0.0, 1.0 - cycle))
+                fcol = [(255, 215, 90, alpha_f), (255, 130, 180, alpha_f), (120, 235, 255, alpha_f)][fi_b]
+                for ray in range(12):
+                    ang = ray * (2 * math.pi / 12) + fi_b
+                    dist = 20 + cycle * 155
+                    rx = cx_f + math.cos(ang) * dist
+                    ry = cy_f + math.sin(ang) * dist + (cycle * cycle * 35)
+                    draw.ellipse([rx - 4, ry - 4, rx + 4, ry + 4], fill=fcol)
+
         for pt in particles:
             px_f = ((pt["x"] + pt["vx"] * t_sec) % 1.0) * WIDTH
             py_f = ((pt["y"] + pt["vy"] * t_sec) % 0.88) * HEIGHT
@@ -1161,7 +1207,7 @@ def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = 
             rad = pt["r"] * (1.2 if is_fireworks else 0.9)
             if is_fireworks:
                 col_pt = (255, int(190 + 60 * twinkle), 90, int(150 * twinkle))
-            elif "malam" in loc_lower or "malioboro" in loc_lower or "angkringan" in loc_lower:
+            elif "malam" in loc_lower or "malioboro" in loc_lower or is_warm_food:
                 col_pt = (255, 225, 150, int(110 * twinkle))
             else:
                 col_pt = (255, 245, 210, int(90 * twinkle))
