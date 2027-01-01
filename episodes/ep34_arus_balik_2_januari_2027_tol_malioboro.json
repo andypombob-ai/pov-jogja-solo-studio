@@ -17,7 +17,10 @@
       "clip_file": "scene_01.mp4",
       "keyframe": "scene_01.jpg",
       "location": "Jl. Malioboro, Yogyakarta (2 Jan)",
-      "char_focus": [0.5, 0.56],
+      "char_focus": [
+        0.5,
+        0.56
+      ],
       "dialogue": [
         {
           "speaker": "Mas Danang",
@@ -33,14 +36,18 @@
           "pitch": "-4Hz",
           "text": "Iya Nang! Banyak wisatawan yang sengaja pulang hari ini biar nggak kena puncak arus balik besok."
         }
-      ]
+      ],
+      "wan_prompt": "Two young Indonesian men standing on sunny Jalan Malioboro Yogyakarta sidewalk in morning light, left man with glasses gesturing naturally while speaking, right man nodding and holding travel bag, tourists walking and becak and cars driving smoothly on the street behind them, volumetric sunbeams, cinematic anime film, 24fps"
     },
     {
       "id": "s2",
       "clip_file": "scene_02.mp4",
       "keyframe": "scene_02.jpg",
       "location": "GT Purwomartani – Tol Jogja–Solo",
-      "char_focus": [0.36, 0.55],
+      "char_focus": [
+        0.36,
+        0.55
+      ],
       "dialogue": [
         {
           "speaker": "Mas Bagas",
@@ -49,14 +56,18 @@
           "pitch": "-4Hz",
           "text": "Buat yang balik hari ini, jalur fungsional Tol Jogja Solo dan Jogja Bawen masih gratis sampai lima Januari! Masuk Purwomartani sampai jam enam sore ya."
         }
-      ]
+      ],
+      "wan_prompt": "Young Indonesian man with glasses and orange-navy jacket standing at toll road viewpoint pointing toward modern toll gate, family cars driving smoothly through toll lanes below, clouds drifting slowly across Mount Merapi sky, gentle breeze moving grass, cinematic anime film, 24fps"
     },
     {
       "id": "s3",
       "clip_file": "scene_03.mp4",
       "keyframe": "scene_03.jpg",
       "location": "Pantau Arus Balik 3 Jan 2027",
-      "char_focus": [0.62, 0.52],
+      "char_focus": [
+        0.62,
+        0.52
+      ],
       "dialogue": [
         {
           "speaker": "Mas Danang",
@@ -65,14 +76,18 @@
           "pitch": "+6Hz",
           "text": "Ingat, Korlantas prediksi puncak arus balik itu besok Minggu tiga Januari. Cek CCTV live di Travoy dulu sebelum berangkat!"
         }
-      ]
+      ],
+      "wan_prompt": "Young Indonesian man in navy denim shirt standing on highway overpass checking his smartphone and looking down at busy return traffic, cars and buses driving continuously along the highway below in golden afternoon light, clouds drifting, cinematic anime film, 24fps"
     },
     {
       "id": "s4",
       "clip_file": "scene_04.mp4",
       "keyframe": "scene_04.jpg",
       "location": "Stasiun Tugu – KRL Jogja–Solo",
-      "char_focus": [0.5, 0.58],
+      "char_focus": [
+        0.5,
+        0.58
+      ],
       "dialogue": [
         {
           "speaker": "Mas Bagas",
@@ -81,14 +96,18 @@
           "pitch": "-4Hz",
           "text": "Yang jalan-jalan antar kota tetap paling santai naik KRL Jogja Solo delapan ribu rupiah, rombongan study tour masih dibatasi sampai tiga Januari."
         }
-      ]
+      ],
+      "wan_prompt": "Two young Indonesian men with backpacks standing cheerfully on Yogyakarta railway platform, sleek red-and-white KRL electric train arriving smoothly on tracks behind them with glowing headlights, subtle breeze moving hair and jackets, cinematic anime film, 24fps"
     },
     {
       "id": "s5",
       "clip_file": "scene_05.mp4",
       "keyframe": "scene_05.jpg",
       "location": "Oleh-Oleh Jalan Solo–Jogja",
-      "char_focus": [0.5, 0.58],
+      "char_focus": [
+        0.5,
+        0.58
+      ],
       "dialogue": [
         {
           "speaker": "Mas Danang",
@@ -97,14 +116,18 @@
           "pitch": "+6Hz",
           "text": "Sebelum pulang jangan lupa beli oleh-oleh bakpia dulu, dan pastikan saldo e-toll cukup!"
         }
-      ]
+      ],
+      "wan_prompt": "Two young Indonesian men standing outside a warm traditional Jogja bakpia souvenir shop at golden hour, left man holding colorful gift boxes and smiling while talking, right man nodding, cars passing gently on the street behind them, warm glowing lanterns, cinematic anime film, 24fps"
     },
     {
       "id": "s6",
       "clip_file": "scene_06.mp4",
       "keyframe": "scene_06.jpg",
       "location": "Jalur Jogja–Solo • Hati-Hati di Jalan",
-      "char_focus": [0.5, 0.58],
+      "char_focus": [
+        0.5,
+        0.58
+      ],
       "dialogue": [
         {
           "speaker": "Mas Bagas",
@@ -113,7 +136,8 @@
           "pitch": "-4Hz",
           "text": "Kalian pulang tanggal dua hari ini atau besok tiga Januari nih? Tulis di komentar dan follow POV Jogja Solo!"
         }
-      ]
+      ],
+      "wan_prompt": "Two young Indonesian men standing side by side at scenic Jogja-Solo roadside overlook at glowing sunset with Mount Merapi silhouette, both smiling warmly and waving goodbye toward camera, golden clouds drifting slowly, subtle lens flare, cinematic anime film closing shot, 24fps"
     }
   ],
   "tiktok_caption": {

@@ -32,7 +32,8 @@
           "pitch": "-4Hz",
           "text": "Selamat Tahun Baru, Nang! Boleh banget wisata Jogja Solo, asal tahu titik macet hari ini."
         }
-      ]
+      ],
+      "wan_prompt": "Two young Indonesian men standing on a sunny Jogja balcony overlooking lush hills and Mount Merapi on New Year morning, right man stretching cheerfully while holding hot steaming coffee cup, left man smiling while holding smartphone, mist drifting over green valley, cinematic anime film, 24fps"
     },
     {
       "id": "s2",
@@ -47,7 +48,8 @@
           "pitch": "-4Hz",
           "text": "Tiga simpang pintu timur Jogja arah Prambanan ke Klaten rawan padat wisatawan, plus kawasan Tugu dan Malioboro."
         }
-      ]
+      ],
+      "wan_prompt": "Young Indonesian man with glasses and orange-navy jacket standing beside Prambanan intersection pointing toward holiday cars and tourist buses driving smoothly along Jalan Jogja-Solo, Candi Prambanan spires in background, clouds drifting in blue sky, cinematic anime film, 24fps"
     },
     {
       "id": "s3",
@@ -69,7 +71,8 @@
           "pitch": "-4Hz",
           "text": "Masih gratis sampai lima Januari! Masuk jam tujuh pagi sampai enam sore, keluar maksimal jam lima sore, wajib tap e-toll ya."
         }
-      ]
+      ],
+      "wan_prompt": "Young Indonesian man in navy denim shirt standing by elevated Jogja-Solo toll road holding an e-toll card and smiling while speaking, cars cruising smoothly on toll highway below toward Mount Merapi, sunbeams, cinematic anime film, 24fps"
     },
     {
       "id": "s4",
@@ -84,7 +87,8 @@
           "pitch": "-4Hz",
           "text": "Kalau mau bebas macet total, naik KRL Jogja Solo aja! Cuma delapan ribu rupiah, ada tiga jadwal tambahan, dan rombongan study tour dibatasi sampai tiga Januari."
         }
-      ]
+      ],
+      "wan_prompt": "Two young Indonesian men standing on Stasiun Tugu Yogyakarta platform in bright morning light, left man pointing toward red-and-white KRL commuter train on tracks, sunlight streaming through station roof trusses, cinematic anime film, 24fps"
     },
     {
       "id": "s5",
@@ -99,7 +103,8 @@
           "pitch": "+6Hz",
           "text": "Wah nyaman banget! Jangan lupa mampir sarapan Soto Klaten dulu sebelum lanjut keliling Solo."
         }
-      ]
+      ],
+      "wan_prompt": "Two young Indonesian men sitting happily at a traditional Javanese wooden warung eating steaming hot bowls of Soto Klaten, steam rising gently from bowls, warm hanging lanterns swaying slightly, green trees outside, cinematic anime film, 24fps"
     },
     {
       "id": "s6",
@@ -114,7 +119,8 @@
           "pitch": "-4Hz",
           "text": "Hari ini satu Januari, liburan kalian ke Jogja atau ke Solo nih? Tulis di komentar dan follow POV Jogja Solo!"
         }
-      ]
+      ],
+      "wan_prompt": "Two young Indonesian men standing side by side at a scenic Javanese heritage pendopo plaza in golden afternoon light, both smiling warmly and waving toward camera, tourists walking in background, palm trees swaying gently, cinematic anime film closing shot, 24fps"
     }
   ],
   "tiktok_caption": {
