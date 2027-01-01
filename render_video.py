@@ -1122,6 +1122,30 @@ def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = 
         crop = src[y0:y0 + crop_h, x0:x0 + crop_w]
         return cv2.resize(crop, (WIDTH, HEIGHT), interpolation=cv2.INTER_LINEAR)
 
+    # Precompute base pixel grid for fast Live2D-style character breathing & speaking nod
+    base_y, base_x = np.mgrid[0:HEIGHT, 0:WIDTH].astype(np.float32)
+    mask_cache = {}
+
+    def get_char_mask(cx_norm: float, cy_norm: float) -> np.ndarray:
+        key = (round(cx_norm, 2), round(cy_norm, 2))
+        if key not in mask_cache:
+            cx_px = cx_norm * WIDTH
+            cy_px = cy_norm * HEIGHT
+            sx_r = WIDTH * 0.24
+            sy_r = HEIGHT * 0.22
+            m = np.exp(-(((base_x - cx_px) ** 2) / (2 * sx_r ** 2) + ((base_y - cy_px) ** 2) / (2 * sy_r ** 2))).astype(np.float32)
+            mask_cache[key] = m
+        return mask_cache[key]
+
+    def apply_live_character_motion(bgr: np.ndarray, t_sec: float, amp: float, cx_norm: float, cy_norm: float) -> np.ndarray:
+        m = get_char_mask(cx_norm, cy_norm)
+        # Gentle breathing (0.42 Hz) + micro body sway + audio-reactive speaking nod
+        dx = (2.8 * math.sin(t_sec * 1.9) + 1.6 * amp * math.sin(t_sec * 9.5))
+        dy = (-3.4 * math.sin(t_sec * 2.6) - 4.8 * amp * abs(math.sin(t_sec * 11.0)))
+        map_x = base_x - m * dx
+        map_y = base_y - m * dy
+        return cv2.remap(bgr, map_x, map_y, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+
     account = ep.get("account", "@pov_jogja_solo")
     badge = ep.get("badge", "CINEMATIC V5") if not use_colab_clips else ep.get("badge", "AI VIDEO V5")
 
@@ -1132,6 +1156,7 @@ def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = 
         s_idx = st["index"]
         local_t = max(0.0, t_sec - st["start_sec"])
         scene_dur = max(0.5, st["end_sec"] - st["start_sec"])
+        amp = frame_amps[fi]
 
         if use_colab_clips:
             buf = scene_frames[s_idx]
@@ -1145,6 +1170,8 @@ def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = 
                 prev_bgr = render_ken_burns(s_idx - 1, prev_st["end_sec"] - prev_st["start_sec"], prev_st["end_sec"] - prev_st["start_sec"])
                 alpha = local_t / 0.32
                 bgr = cv2.addWeighted(bgr, alpha, prev_bgr, 1.0 - alpha, 0.0)
+            cf = st["scene"].get("char_focus", [0.5, 0.56])
+            bgr = apply_live_character_motion(bgr, t_sec, amp, cf[0], cf[1])
 
         rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
         img = Image.fromarray(rgb).convert("RGBA")
