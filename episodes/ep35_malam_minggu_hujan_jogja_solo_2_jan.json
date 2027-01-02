@@ -1,0 +1,135 @@
+{
+  "engine": "v5_colab_clips",
+  "episode_id": "ep35_malam_minggu_hujan_jogja_solo_2_jan",
+  "episode_number": 35,
+  "date": "2027-01-02",
+  "schedule_wib": "Sabtu, 2 Januari 2027 — 19:00 WIB",
+  "account": "@pov_jogja_solo",
+  "badge": "AI FILM V5",
+  "title": "Malam Minggu Hujan di Jogja–Solo 2 Jan: Jam Tutup Tol Purwomartani & Siaga Arus Balik Besok!",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+3%",
+  "voice_pitch": "-4Hz",
+  "colab_job_dir": "ep35",
+  "scenes": [
+    {
+      "id": "s1",
+      "clip_file": "scene_01.mp4",
+      "keyframe": "scene_01.jpg",
+      "location": "Malam Minggu Hujan • Jogja–Solo",
+      "char_focus": [0.42, 0.56],
+      "wan_prompt": "Dynamic anime film cinematography, smooth subtle camera push-in, two young Indonesian men under wooden porch at night, left man actively pointing toward falling rain and turning head to talk, right man nodding with surprised expression, heavy raindrops falling fast outside, warm porch lamp swaying gently, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Wah, Malam Minggu dua Januari ini Jogja hujan, Gas!"
+        },
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Betul Nang, BMKG ingatkan potensi hujan di Sleman dan Jogja!"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "clip_file": "scene_02.mp4",
+      "keyframe": "scene_02.jpg",
+      "location": "Jalan Arteri Jogja–Solo",
+      "char_focus": [0.45, 0.56],
+      "wan_prompt": "Dynamic anime film cinematography, young Indonesian man holding clear umbrella actively waving his left hand while speaking, cars and motorcycles driving fast forward along wet illuminated street behind him, rain falling steadily, bright headlight reflections on wet asphalt, hair moving in breeze, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Kalau nyetir saat hujan, nyalakan lampu utama, jangan pakai lampu hazard!"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "clip_file": "scene_03.mp4",
+      "keyframe": "scene_03.jpg",
+      "location": "GT Purwomartani (Tutup Malam)",
+      "char_focus": [0.5, 0.54],
+      "wan_prompt": "Dynamic anime film cinematography, young Indonesian man in navy denim shirt looking down at his wristwatch then looking up speaking expressively with hand gestures, cars driving forward smoothly on highway behind him at dusk, clouds drifting, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Ingat ya, Tol Purwomartani malam tutup! Masuk maks jam enam sore, keluar jam lima."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "clip_file": "scene_04.mp4",
+      "keyframe": "scene_04.jpg",
+      "location": "Stasiun Tugu – KRL Jogja–Solo",
+      "char_focus": [0.42, 0.56],
+      "wan_prompt": "Dynamic anime film cinematography, two young Indonesian men standing on dry train platform talking and turning toward each other, red-and-white KRL electric train gliding forward into station behind them, heavy rain falling outside canopy, headlights glowing on wet rails, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Malam Minggu bebas kehujanan dan anti macet, naik KRL Jogja Solo delapan ribu aja!"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "clip_file": "scene_05.mp4",
+      "keyframe": "scene_05.jpg",
+      "location": "Wedang Ronde Malam • Jogja–Solo",
+      "char_focus": [0.5, 0.55],
+      "wan_prompt": "Dynamic anime film cinematography, two young Indonesian men sitting at cozy covered stall smiling and lifting spoons to enjoy hot wedang ronde, steam rising continuously from bowls and boiling kettle, rain falling outside, passing car headlights in background, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Danang",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+7%",
+          "pitch": "+6Hz",
+          "text": "Hujan-hujan gini paling pas nyeruput wedang ronde hangat sebelum puncak arus balik besok!"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "clip_file": "scene_06.mp4",
+      "keyframe": "scene_06.jpg",
+      "location": "Siaga Puncak Arus Balik 3 Jan",
+      "char_focus": [0.5, 0.56],
+      "wan_prompt": "Dynamic anime film cinematography, two young Indonesian men standing under street awning actively waving both hands and smiling warmly at camera while talking, cars with glowing headlights driving forward on wet street behind them, raindrops twinkling, 24fps",
+      "dialogue": [
+        {
+          "speaker": "Mas Bagas",
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz",
+          "text": "Besok Minggu tiga Januari puncak arus balik! Kalian tim pulang besok atau lanjut? Follow POV Jogja Solo!"
+        }
+      ]
+    }
+  ],
+  "tiktok_caption": {
+    "hook_line": "Malam Minggu hujan di jalur Jogja–Solo (2 Jan 2027)! 🌧️🚗 Cek jam tutup Tol Purwomartani & siap-siap puncak arus balik besok!",
+    "body": "Update Sabtu malam, 2 Januari 2027 jalur Jogja–Solo:\n\n🌧️ INFO CUACA BMKG:\n• Potensi hujan mengguyur Sleman, Kota Jogja & sekitarnya — nyalakan LAMPU UTAMA (jangan hazard!), jaga jarak aman & waspada jalan licin.\n\n🛣️ TOL FUNGSIONAL JOGJA–SOLO:\n• Malam hari tutup! GT Purwomartani buka masuk 07.00–18.00 WIB & keluar 07.00–17.00 WIB (masih GRATIS s.d. 5 Jan 2027).\n• Lewat jam 18.00 WIB langsung gunakan jalur arteri Jogja–Klaten–Solo.\n\n🚆 ANTI KEHUJANAN & MACET: Naik KRL Jogja–Solo cuma Rp 8.000!\n⚠️ Besok Minggu, 3 Januari 2027 prediksi PUNCAK ARUS BALIK!\n\nMalam Minggu ini lagi nyeruput wedang ronde di mana nih lur? 👇",
+    "hashtags": "#povjogjasolo #malamminggu #cuacajogja #bmkg #toljogjasolo #gtpurwomartani #arusbalik2027 #krljogjasolo #wedangronde #fypjogja",
+    "pinned_comment": "Hati-hati jalan licin malam ini ya lur! Besok Minggu 3 Januari puncak arus balik — kalian balik besok atau masih di Jogja–Solo? 👇🌧️"
+  },
+  "youtube_shorts": {
+    "title": "Malam Minggu Hujan Jogja–Solo 2 Jan: Jam Tutup Tol Purwomartani & Arus Balik Besok! 🌧️🚗 #shorts",
+    "tags": "cuaca jogja 2 januari 2027, tol jogja solo malam, gt purwomartani tutup malam, puncak arus balik 3 januari 2027, krl jogja solo, wedang ronde jogja, pov jogja solo, shorts"
+  }
+}

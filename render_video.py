@@ -1035,8 +1035,18 @@ def render_episode_v5_colab_clips(ep: dict, ep_path: Path, rate_override: str = 
             cap.release()
             if not frames:
                 raise RuntimeError(f"Empty video clip: {clip_path}")
-            ping_pong = frames + frames[-2:0:-1] if len(frames) > 2 else frames
-            scene_frames.append(ping_pong)
+            # Forward-only smooth crossfade loop (NEVER reverse/rewind so cars & trains always move forward!)
+            n_f = len(frames)
+            fade_n = min(10, n_f // 4)
+            if fade_n >= 2 and n_f > fade_n * 2:
+                looped = list(frames[:-fade_n])
+                for k in range(fade_n):
+                    alpha = k / float(fade_n)
+                    blended = cv2.addWeighted(frames[n_f - fade_n + k], 1.0 - alpha, frames[k], alpha, 0.0)
+                    looped.append(blended)
+                scene_frames.append(looped)
+            else:
+                scene_frames.append(frames)
     else:
         for st in scene_timings:
             kf_path = str(keyframes_dir / st["scene"]["keyframe"])
